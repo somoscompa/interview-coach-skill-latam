@@ -1,144 +1,144 @@
-# Transcript Format Detection and Normalization
+# Detección y Normalización de Formatos de Transcripción
 
-## Purpose
+## Propósito
 
-Step 0.5 in the transcript processing pipeline. Runs before cleaning (Step 1). Detects the source tool/format of a raw transcript and normalizes it to a standard internal representation.
+Paso 0.5 en el pipeline de procesamiento de transcripciones. Se ejecuta antes de la limpieza (Paso 1). Detecta el formato/herramienta fuente de una transcripción cruda y la normaliza a una representación interna estándar.
 
-## Format Detection Protocol
+## Protocolo de Detección de Formato
 
-- Examine the first 30-50 lines for format signals
-- Check for: VTT headers (`WEBVTT`), timestamp styles (HH:MM:SS vs MM:SS vs inline), speaker label patterns (Name:, Speaker 1:, etc.), topic/chapter headers, paragraph grouping, line numbering, metadata blocks
-- Support 8 formats (detailed below)
-- When detection is uncertain, default to Manual/generic processing and note: "Format not confidently detected — processing as generic transcript. Results may require manual review."
+- Examinar las primeras 30-50 líneas para detectar señales de formato
+- Verificar: encabezados VTT (`WEBVTT`), estilos de timestamp (HH:MM:SS vs MM:SS vs inline), patrones de etiquetas de hablante (Nombre:, Hablante 1:, etc.), encabezados de tema/capítulo, agrupación de párrafos, numeración de líneas, bloques de metadatos
+- Soportar 8 formatos (detallados abajo)
+- Cuando la detección es incierta, usar por defecto procesamiento Manual/genérico y notar: "Formato no detectado con confianza — procesando como transcripción genérica. Los resultados pueden requerir revisión manual."
 
-## Supported Formats
+## Formatos Soportados
 
 ### 1. Otter.ai
 
-**Detection signals**: Speaker names on their own line followed by paragraph-grouped text. Timestamps at paragraph level (not per-line). Often includes "Transcribed by Otter" footer.
+**Señales de detección**: Nombres de hablante en su propia línea seguidos de texto agrupado en párrafos. Timestamps a nivel de párrafo (no por línea). Frecuentemente incluye pie de página "Transcribed by Otter".
 
-**Normalization rules**:
+**Reglas de normalización**:
 
-- Merge paragraph-grouped text under the same speaker into a single turn
-- Watch for mid-turn misattribution: Otter sometimes reassigns speaker mid-paragraph when background noise triggers speaker detection. If a short (< 10 word) segment attributed to a different speaker appears mid-paragraph, keep it with the surrounding speaker and flag: "[possible misattribution]"
-- Strip paragraph-level timestamps
-- Preserve any summary sections as `[Summary: ...]` markers
+- Combinar texto agrupado en párrafos bajo el mismo hablante en un solo turno
+- Vigilar la mala atribución a mitad de turno: Otter a veces reasigna al hablante a mitad de párrafo cuando el ruido de fondo activa la detección de hablante. Si un segmento corto (< 10 palabras) atribuido a un hablante diferente aparece a mitad de párrafo, mantenerlo con el hablante circundante y marcar: "[posible mala atribución]"
+- Eliminar timestamps a nivel de párrafo
+- Preservar secciones de resumen como marcadores `[Resumen: ...]`
 
 ### 2. Grain
 
-**Detection signals**: Topic/chapter headers (often bold or with section markers). Speaker labels with timestamps. Structured sections with headings.
+**Señales de detección**: Encabezados de tema/capítulo (frecuentemente en negrita o con marcadores de sección). Etiquetas de hablante con timestamps. Secciones estructuradas con encabezados.
 
-**Normalization rules**:
+**Reglas de normalización**:
 
-- Preserve topic headers as `[Topic: ...]` markers — these carry valuable structural information for format-aware parsing
-- Don't split Q&A exchanges at topic boundaries — if a question starts in one topic section and the answer continues in the next, keep them together
-- Merge consecutive lines from the same speaker
+- Preservar encabezados de tema como marcadores `[Tema: ...]` — estos llevan información estructural valiosa para el parseo consciente del formato
+- No dividir intercambios de P&R en límites de tema — si una pregunta comienza en una sección de tema y la respuesta continúa en la siguiente, mantenerlos juntos
+- Combinar líneas consecutivas del mismo hablante
 
 ### 3. Google Meet
 
-**Detection signals**: Per-line speaker labels with timestamps. Very aggressive line splitting — same speaker may have 5-10 consecutive short lines. Format: "Speaker Name HH:MM:SS" or similar.
+**Señales de detección**: Etiquetas de hablante por línea con timestamps. División de líneas muy agresiva — el mismo hablante puede tener 5-10 líneas cortas consecutivas. Formato: "Nombre del Hablante HH:MM:SS" o similar.
 
-**Normalization rules**:
+**Reglas de normalización**:
 
-- Merge aggressive per-line splitting for the same speaker — consecutive lines from the same speaker become one turn
-- Strip per-line timestamps
-- Reconstruct sentence-level text from fragments
+- Combinar división agresiva por línea para el mismo hablante — líneas consecutivas del mismo hablante se convierten en un turno
+- Eliminar timestamps por línea
+- Reconstruir texto a nivel de oración desde fragmentos
 
-### 4. Zoom VTT (WebVTT format)
+### 4. Zoom VTT (formato WebVTT)
 
-**Detection signals**: `WEBVTT` header on first line. Sequential numbered cues. Timestamps in `HH:MM:SS.mmm --> HH:MM:SS.mmm` format. May include positioning metadata (`align:`, `position:`).
+**Señales de detección**: Encabezado `WEBVTT` en la primera línea. Cues numerados secuencialmente. Timestamps en formato `HH:MM:SS.mmm --> HH:MM:SS.mmm`. Puede incluir metadatos de posicionamiento (`align:`, `position:`).
 
-**Normalization rules**:
+**Reglas de normalización**:
 
-- Strip the WEBVTT header and all metadata lines
-- Strip cue numbering and timestamp lines
-- Extract speaker labels from text content if present (often formatted as "Speaker Name: text" within the cue)
-- Handle positioning metadata by ignoring it entirely
-- Merge consecutive cues from the same speaker
+- Eliminar el encabezado WEBVTT y todas las líneas de metadatos
+- Eliminar numeración de cues y líneas de timestamp
+- Extraer etiquetas de hablante del contenido de texto si están presentes (frecuentemente formateadas como "Nombre del Hablante: texto" dentro del cue)
+- Manejar metadatos de posicionamiento ignorándolos por completo
+- Combinar cues consecutivos del mismo hablante
 
 ### 5. Granola
 
-**Detection signals**: AI-generated meeting notes format with structured sections (Summary, Key Points, Action Items, Transcript). Speaker labels with timestamps. May include AI-generated summaries above the raw transcript.
+**Señales de detección**: Formato de notas de reunión generadas por IA con secciones estructuradas (Resumen, Puntos Clave, Elementos de Acción, Transcripción). Etiquetas de hablante con timestamps. Puede incluir resúmenes generados por IA sobre la transcripción cruda.
 
-**Normalization rules**:
+**Reglas de normalización**:
 
-- Locate the raw transcript section (often after AI-generated notes)
-- Strip AI-generated summary/notes sections but note their existence: "[AI notes section detected — using raw transcript below]"
-- Merge same-speaker consecutive lines
-- Preserve action items as `[Action Item: ...]` markers if they appear inline
+- Localizar la sección de transcripción cruda (frecuentemente después de las notas generadas por IA)
+- Eliminar secciones de resumen/notas generadas por IA pero notar su existencia: "[Sección de notas IA detectada — usando transcripción cruda a continuación]"
+- Combinar líneas consecutivas del mismo hablante
+- Preservar elementos de acción como marcadores `[Elemento de Acción: ...]` si aparecen inline
 
 ### 6. Microsoft Teams
 
-**Detection signals**: Speaker labels on separate lines from text content. Timestamps in their own column or line. May include echo artifacts (same text appearing twice). Format often resembles a table or structured block.
+**Señales de detección**: Etiquetas de hablante en líneas separadas del contenido de texto. Timestamps en su propia columna o línea. Puede incluir artefactos de eco (el mismo texto apareciendo dos veces). El formato frecuentemente se asemeja a una tabla o bloque estructurado.
 
-**Normalization rules**:
+**Reglas de normalización**:
 
-- Combine separate speaker-label lines with their associated text blocks
-- Handle echo artifacts: if the same text appears twice within 2 lines attributed to the same speaker, deduplicate
-- Strip timestamp columns/lines
-- Merge consecutive turns from the same speaker
+- Combinar líneas separadas de etiqueta de hablante con sus bloques de texto asociados
+- Manejar artefactos de eco: si el mismo texto aparece dos veces dentro de 2 líneas atribuidas al mismo hablante, deduplicar
+- Eliminar columnas/líneas de timestamp
+- Combinar turnos consecutivos del mismo hablante
 
 ### 7. Tactiq
 
-**Detection signals**: Line numbers (1, 2, 3...) at the start of lines. Timestamps alongside speaker labels. Clean formatting with consistent structure.
+**Señales de detección**: Números de línea (1, 2, 3...) al inicio de las líneas. Timestamps junto a etiquetas de hablante. Formato limpio con estructura consistente.
 
-**Normalization rules**:
+**Reglas de normalización**:
 
-- Strip line numbers from the start of each line
-- Strip timestamps
-- Merge consecutive same-speaker lines
+- Eliminar números de línea del inicio de cada línea
+- Eliminar timestamps
+- Combinar líneas consecutivas del mismo hablante
 
-### 8. Manual/Generic
+### 8. Manual/Genérico
 
-**Detection signals**: None of the above patterns match, OR the format is ambiguous. Includes manually typed transcripts, notes, or unstructured text.
+**Señales de detección**: Ninguno de los patrones anteriores coincide, O el formato es ambiguo. Incluye transcripciones escritas manualmente, notas, o texto no estructurado.
 
-**Normalization rules**:
+**Reglas de normalización**:
 
-- Infer speakers from context clues: Q:/A: labels, quotation marks, paragraph breaks, "Interviewer:"/"Candidate:" labels, indentation patterns
-- If no speaker labels can be inferred, ask the candidate: "I can't identify speaker turns in this transcript. Can you indicate which parts are your answers and which are the interviewer's questions?"
-- Preserve paragraph structure as turn boundaries when no other signals exist
+- Inferir hablantes desde pistas de contexto: etiquetas P:/R:, comillas, saltos de párrafo, etiquetas "Entrevistador:"/"Candidato:", patrones de sangría
+- Si no se pueden inferir etiquetas de hablante, preguntar al candidato: "No puedo identificar turnos de hablante en esta transcripción. ¿Puedes indicar qué partes son tus respuestas y cuáles son las preguntas del entrevistador?"
+- Preservar la estructura de párrafos como límites de turno cuando no existen otras señales
 
-## Disambiguation Rules
+## Reglas de Desambiguación
 
-When format signals overlap:
+Cuando las señales de formato se superponen:
 
-- **Otter vs. Google Meet**: Otter groups text into paragraphs under a speaker; Google Meet has one short line per timestamp per speaker. If average line length > 50 words, likely Otter. If < 15 words, likely Google Meet.
-- **Grain vs. Otter**: Grain has explicit topic/chapter headers that structure the transcript. If topic headers exist, treat as Grain. If only speaker labels and paragraphs, treat as Otter.
-- **Teams vs. Otter**: Teams separates speaker labels from text blocks (label on one line, text on the next). Otter puts the speaker label inline or at the top of a paragraph group. If speaker labels are consistently isolated on their own lines, treat as Teams.
+- **Otter vs. Google Meet**: Otter agrupa texto en párrafos bajo un hablante; Google Meet tiene una línea corta por timestamp por hablante. Si la longitud promedio de línea es > 50 palabras, probablemente Otter. Si es < 15 palabras, probablemente Google Meet.
+- **Grain vs. Otter**: Grain tiene encabezados explícitos de tema/capítulo que estructuran la transcripción. Si existen encabezados de tema, tratar como Grain. Si solo hay etiquetas de hablante y párrafos, tratar como Otter.
+- **Teams vs. Otter**: Teams separa las etiquetas de hablante de los bloques de texto (etiqueta en una línea, texto en la siguiente). Otter pone la etiqueta del hablante inline o en la parte superior de un grupo de párrafos. Si las etiquetas de hablante están consistentemente aisladas en sus propias líneas, tratar como Teams.
 
-## Internal Representation (Normalization Target)
+## Representación Interna (Objetivo de Normalización)
 
-All formats normalize to:
+Todos los formatos se normalizan a:
 
 ```
-[Speaker Label]: [text of what they said]
+[Etiqueta de Hablante]: [texto de lo que dijeron]
 
-[Speaker Label]: [text of what they said]
+[Etiqueta de Hablante]: [texto de lo que dijeron]
 ```
 
-Rules:
+Reglas:
 
-- One speaker turn per block
-- Blank line between turns
-- Timestamps stripped entirely
-- Speaker labels standardized (consistent naming throughout)
-- Topic/chapter headers preserved as `[Topic: ...]` markers between turns
-- Fidelity markers preserved: `[inaudible]`, `[crosstalk]`, `[pause]`, `[laughter]`
-- Duplicate lines and empty turns removed
-- No line breaks within a single turn (flowing text)
+- Un turno de hablante por bloque
+- Línea en blanco entre turnos
+- Timestamps eliminados por completo
+- Etiquetas de hablante estandarizadas (nomenclatura consistente a lo largo del documento)
+- Encabezados de tema/capítulo preservados como marcadores `[Tema: ...]` entre turnos
+- Marcadores de fidelidad preservados: `[inaudible]`, `[hablan a la vez]`, `[pausa]`, `[risas]`
+- Líneas duplicadas y turnos vacíos eliminados
+- Sin saltos de línea dentro de un solo turno (texto fluido)
 
-## Multi-Speaker Handling
+## Manejo de Múltiples Hablantes
 
-- **2 speakers**: Map to Interviewer/Candidate roles. If names are available, use them but also tag roles: "Sarah Chen (Interviewer): ..."
-- **3+ speakers**: Flag as potential panel interview. Preserve distinct interviewer labels — do NOT merge all interviewers into a single "Interviewer" label. Each person gets their own label. Carry this signal forward to Step 2 for format-aware parsing (panel interview path).
-- **1 speaker detected**: Likely a transcription issue or a monologue section. Flag: "Only one speaker detected — this may be a partial transcript or a transcription error. Proceeding with available data."
+- **2 hablantes**: Mapear a roles Entrevistador/Candidato. Si los nombres están disponibles, usarlos pero también etiquetar roles: "Sarah Chen (Entrevistadora): ..."
+- **3+ hablantes**: Marcar como posible entrevista de panel. Preservar etiquetas distintas de entrevistador — NO combinar todos los entrevistadores en una sola etiqueta "Entrevistador". Cada persona obtiene su propia etiqueta. Llevar esta señal al Paso 2 para parseo consciente del formato (ruta de entrevista de panel).
+- **1 hablante detectado**: Probablemente un problema de transcripción o una sección monólogo. Marcar: "Solo un hablante detectado — esto puede ser una transcripción parcial o un error de transcripción. Procediendo con los datos disponibles."
 
-## Quality Signals for Step 1.5
+## Señales de Calidad para el Paso 1.5
 
-After normalization, report these quality signals to the Quality Gate:
+Después de la normalización, reportar estas señales de calidad a la Puerta de Calidad:
 
-- **Speaker label coverage**: What percentage of text blocks have identified speakers? (100% = high, <80% = flag)
-- **Normalization confidence**: How confident is the format detection? (High = clear format match, Medium = some ambiguity, Low = defaulted to generic)
-- **Multi-speaker detection**: Number of distinct speakers detected and whether roles could be assigned
-- **Content preservation**: Estimated percentage of original content preserved through normalization (fidelity markers, topic headers, etc.)
-- **Artifacts detected**: Any echo artifacts, misattributions, or garbled sections identified during normalization
+- **Cobertura de etiquetas de hablante**: ¿Qué porcentaje de bloques de texto tienen hablantes identificados? (100% = alto, <80% = marcar)
+- **Confianza de normalización**: ¿Cuán confiada es la detección de formato? (Alta = coincidencia clara de formato, Media = algo de ambigüedad, Baja = se usó genérico por defecto)
+- **Detección de múltiples hablantes**: Número de hablantes distintos detectados y si se pudieron asignar roles
+- **Preservación de contenido**: Porcentaje estimado de contenido original preservado a través de la normalización (marcadores de fidelidad, encabezados de tema, etc.)
+- **Artefactos detectados**: Cualquier artefacto de eco, mala atribución, o secciones confusas identificadas durante la normalización

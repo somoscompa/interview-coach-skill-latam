@@ -1,186 +1,223 @@
-# Detailed Scoring Rubrics
+# Rúbricas Detalladas de Puntuación
 
-Use these expanded rubrics when doing deep analysis. The compact version in SKILL.md is for quick scoring.
+Usar estas rúbricas expandidas para análisis profundo. La versión compacta en SKILL.md es para puntuación rápida.
 
-## Substance (Evidence Quality)
+## Sustancia (Calidad de la Evidencia)
 
-| Score | Description | Example |
-|-------|-------------|---------|
-| 1 | Generic platitude, no evidence | "I'm a great collaborator" |
-| 2 | Vague claim with weak support | "I improved the process and people liked it" |
-| 3 | Specific claim, missing quantification | "I redesigned the onboarding flow and reduced drop-off" |
-| 4 | Quantified with context, missing alternatives considered | "I redesigned onboarding, reducing drop-off from 40% to 25%" |
-| 5 | Quantified + alternatives weighed + decision rationale + outcome | "I redesigned onboarding after testing 3 approaches. We chose progressive disclosure over a wizard because our data showed users abandoned at step 3. Drop-off fell from 40% to 25%, validated over 10K users." |
+| Puntaje | Descripción | Ejemplo |
+|---------|-------------|---------|
+| 1 | Lugar común genérico, sin evidencia | "Soy muy buen colaborador" |
+| 2 | Afirmación vaga con soporte débil | "Mejoré el proceso y a la gente le gustó" |
+| 3 | Afirmación específica, sin cuantificación | "Rediseñé el flujo de onboarding y reduje el abandono" |
+| 4 | Cuantificado con contexto, faltan alternativas consideradas | "Rediseñé el onboarding, reduciendo el abandono de 40% a 25%" |
+| 5 | Cuantificado + alternativas evaluadas + razón de la decisión + resultado | "Rediseñé el onboarding después de probar 3 enfoques. Elegimos divulgación progresiva sobre un wizard porque nuestros datos mostraban que los usuarios abandonaban en el paso 3. El abandono bajó de 40% a 25%, validado con 10K usuarios." |
 
-**Coaching notes:**
-- Push for numbers even when "hard to measure" — approximations with caveats are better than none
-- Ask: "What would a skeptic say is missing from this evidence?"
-- Flag when impact is claimed without explaining the candidate's specific contribution
+**Notas de coaching:**
+- Empujar por números incluso cuando "es difícil medir" — aproximaciones con matices son mejores que ninguna
+- Preguntar: "¿Qué diría un escéptico que le falta a esta evidencia?"
+- Señalar cuando se afirma impacto sin explicar la contribución específica del candidato
 
-**Root causes when stuck at 1-2:**
-- Candidate hasn't done the reflection work — they know what happened but haven't extracted what mattered
-- Conflict avoidance: stripping stories of tension, stakes, and difficulty makes evidence disappear
-- Impostor syndrome: downplaying real impact because they feel they don't deserve the credit
+**Causas raíz cuando está estancado en 1-2:**
+- El candidato no ha hecho el trabajo de reflexión — sabe qué pasó pero no ha extraído lo que importó
+- Evasión de conflicto: quitar tensión, stakes y dificultad a las historias hace desaparecer la evidencia
+- Síndrome del impostor: minimizar el impacto real porque sienten que no merecen el crédito
 
-**Root causes when stuck at 3:**
-- "Good enough" syndrome — candidate has specifics but stops before quantifying because it feels like bragging
-- Hasn't thought about alternatives considered — they know what they did, not why they chose it over other options
-- Missing the "so what" — evidence exists but isn't connected to business impact
-
-## Structure (Narrative Clarity)
-
-| Score | Description | Example |
-|-------|-------------|---------|
-| 1 | Stream of consciousness, no clear point | Jumps between topics, listener lost |
-| 2 | Central idea unclear until the end | Buries the lead, meanders to point |
-| 3 | Clear structure but missing transitions | Good STAR but choppy between sections |
-| 4 | Well-structured with smooth flow, minor tangents | Clean arc with one or two detours |
-| 5 | Crisp structure: setup → conflict → resolution → impact | Every sentence advances the story, lands with clear takeaway |
-
-**Coaching notes:**
-- Best answers front-load the headline: "The key learning was X. Here's how we got there..."
-- Tangents often signal the candidate is unsure what matters — help them identify the core
-- Practice the "30-second version" to force clarity on what's essential
-
-**Root causes when stuck at 1-2:**
-- Narrative hoarding: trying to cram everything into one answer because they're afraid of leaving out something important
-- No mental model for story structure — they've never been taught to think in setup → conflict → resolution → impact
-- Anxiety-driven stream of consciousness: stress breaks whatever structure they had in their head
-
-**Root causes when stuck at 3:**
-- Knows the STAR framework but applies it mechanically — transitions feel forced, not natural
-- Hasn't practiced at multiple time constraints — can deliver a 3-minute version but can't compress or expand
-
-## Relevance (Question Fit)
-
-| Score | Description | Example |
-|-------|-------------|---------|
-| 1 | Doesn't address the question asked | Asked about conflict, answers about a successful launch |
-| 2 | Tangentially related, misses core of question | Asked about failure, talks about a challenge they overcame easily |
-| 3 | Addresses question but includes irrelevant details | Right story but 40% of answer is background noise |
-| 4 | Directly addresses question with minor drift | Solid answer with one unnecessary tangent |
-| 5 | Laser-focused, every sentence serves the answer | Could not remove a single sentence without losing value |
-
-**Coaching notes:**
-- Restate the question before answering to ensure alignment
-- Common failure: using a "favorite" story that doesn't quite fit
-- Ask: "If the interviewer only remembers one thing, what should it be?"
-
-**Root causes when stuck at 1-2:**
-- Inability to identify the core of a question: the candidate hears a topic ("conflict") and defaults to their conflict story regardless of what specific aspect the question targets
-- Poor question decoding: doesn't distinguish between "tell me about a conflict" vs. "tell me about a conflict where you were wrong" vs. "how do you handle conflict with senior stakeholders"
-- Story-first thinking: starts from "which story do I want to tell?" instead of "what is this question actually asking?"
-
-**Root causes when stuck at 3:**
-- Right story, wrong framing: the experience is relevant but 30-40% of the answer is context that doesn't serve the question
-- Doesn't check mid-answer whether they're still on track — no internal "am I answering what they asked?" monitor
-
-## Credibility (Believability)
-
-| Score | Description | Example |
-|-------|-------------|---------|
-| 1 | Claims with no support or obvious exaggeration | "I single-handedly transformed the company culture" |
-| 2 | Support is vague or generic | "I increased efficiency" (how? by how much?) |
-| 3 | Specific details but missing numbers or outcomes | "I built a dashboard the team used daily" (impact?) |
-| 4 | Quantified with context, could use stronger proof points | "Dashboard reduced reporting time by 50%" (validated how?) |
-| 5 | Numbers + artifacts + validation from others + realistic constraints | "Dashboard cut reporting from 4 hours to 2 (verified by team survey). CEO mentioned it in all-hands. Took 3 weeks to build with one engineer." |
-
-**Coaching notes:**
-- Credibility increases when candidate acknowledges constraints and trade-offs
-- Third-party validation (quotes, awards, metrics from others) strengthens claims
-- Watch for "we" vs "I" confusion — interviewers want to know the candidate's specific role
-- Realistic timelines and resource constraints make stories more believable
-
-**Root causes when stuck at 1-2:**
-- Over-claiming / status anxiety: candidate feels a perceived gap in their background and compensates by inflating contributions. This actually *reduces* credibility — interviewers sense it immediately
-- Reflexive "we" framing: candidate obscures their individual contribution, often because they're uncertain about how much credit they can claim
-- Fabrication: making up or heavily embellishing details (this is a red flag, not a coaching gap — address directly)
-
-**Root causes when stuck at 3:**
-- Has the details but doesn't package them as proof — specific facts exist but aren't connected to a credibility chain (claim → action → evidence → validation)
-- Missing third-party signals: never quotes what others said about the work, never mentions recognition or adoption metrics
-
-## Differentiation (Uniqueness)
-
-| Score | Description | Example |
-|-------|-------------|---------|
-| 1 | Generic answer any prepared candidate could give | "I used data to make better decisions" — could be anyone |
-| 2 | Some specificity but relies on common frameworks | "I applied the RICE framework to prioritize" — correct but undifferentiated |
-| 3 | Real details present but no earned insight or defensible POV | "I built a dashboard that saved 10 hours/week" — specific but not distinctive |
-| 4 | Includes earned secrets or a spiky POV; sounds like a specific person | "I learned that the fastest way to kill a feature is to let it succeed at small scale — it becomes politically unkillable before you have real data" |
-| 5 | Unmistakably this candidate — earned secrets + defensible stance + unique framing | "After launching 12 features in 2 years, I developed a 'kill threshold' system. If a feature doesn't hit 40% adoption in 6 weeks, I kill it regardless of stakeholder enthusiasm. Three of those kills freed resources for our actual breakout product. Most PMs can't do this because they optimize for shipping, not for pruning." |
-
-**Coaching notes:**
-- Differentiation is what separates a Hire from a Strong Hire in competitive processes
-- The biggest enemy of differentiation is AI-polished prep — answers that sound "correct" but could be anyone's
-- Push candidates to find their earned secrets: "What do you know from this experience that most people in your role wouldn't know?"
-- Spiky POVs must be defensible, authentic, and backed by experience — not manufactured controversy
-
-**Root causes when stuck at 1-2:**
-- Over-reliance on frameworks and best practices — answering like a textbook instead of a practitioner
-- Fear of being wrong: candidates choose "safe" answers over distinctive ones because distinctive answers are debatable
-- Haven't done the reflection work to extract what's unique about their experience
-
-**Root causes when stuck at 3:**
-- Has real experience but presents it as straightforward execution, not as insight
-- Doesn't realize what makes their perspective unusual — it feels "obvious" to them because they lived it
-- Missing the spiky POV: has the facts but not the opinionated interpretation of what they mean
+**Causas raíz cuando está estancado en 3:**
+- Síndrome de "suficientemente bueno" — el candidato tiene detalles pero se detiene antes de cuantificar porque se siente como alardear
+- No ha pensado en las alternativas consideradas — sabe qué hizo, no por qué lo eligió sobre otras opciones
+- Le falta el "¿y qué?" — la evidencia existe pero no está conectada al impacto de negocio
 
 ---
 
-## Root Cause Taxonomy (Cross-Dimensional)
+## Estructura (Claridad Narrativa)
 
-Most interview failures trace back to a small number of root causes that manifest across multiple dimensions. When diagnosing, look for these patterns:
+| Puntaje | Descripción | Ejemplo |
+|---------|-------------|---------|
+| 1 | Flujo de conciencia, sin punto claro | Salta entre temas, el oyente se pierde |
+| 2 | La idea central no queda clara hasta el final | Entierra el titular, llega al punto a tropiezos |
+| 3 | Estructura clara pero con transiciones faltantes | Buen STAR pero disjointed entre secciones |
+| 4 | Bien estructurado con flujo suave, desvíos menores | Arco limpio con uno o dos desvíos |
+| 5 | Estructura nítida: setup → conflicto → resolución → impacto | Cada oración avanza la historia, aterriza con conclusión clara |
 
-| Root Cause | How It Manifests | Affected Dimensions | Targeted Fix |
-|---|---|---|---|
-| **Inability to identify question core** | Answers miss the point, wrong story selected | Relevance, Structure | Question-decoding drills: restate what the question is really asking before answering |
-| **Reflexive "we" framing** | Individual contribution unclear, credibility suffers | Credibility, Substance | "I/we" audit: go through every answer and replace "we" with specific individual actions |
-| **Conflict avoidance** | Stories lack tension, stakes, and difficulty | Substance, Differentiation | Tension-mining: for every story, identify the hardest moment and make it the centerpiece |
-| **Status anxiety / over-claiming** | Inflated claims that interviewers don't believe | Credibility, Differentiation | Constraint practice: add realistic limitations, timelines, and trade-offs to every claim |
-| **Narrative hoarding** | Answers run long, structure collapses under weight of detail | Structure, Relevance | Constraint ladder drill: force 30s, 60s, 90s versions to find what's essential |
-| **Fear of being wrong** | Generic, safe answers that sound like everyone else | Differentiation, Substance | Spiky POV practice: take a stance, defend it, practice being comfortable with disagreement |
-| **Anxiety/performance stress** | Structure breaks, retrieval fails, spiral after mistakes | Structure, all dimensions | Psychological readiness module: warmup routines, mid-interview recovery scripts |
-| **Cultural communication style** | Indirect framing, modesty in self-description, different narrative structures | Credibility, Structure, Substance | Adaptation coaching: help map natural style to interview expectations without erasing voice. "This is a style difference, not a skill deficit." |
-| **Linguistic formality** | Overly formal tone, avoidance of colloquial language, occasional idiom misuse | Differentiation, Credibility | Gentle calibration on register. Slight formality is fine — better than forced casualness. Focus on clarity, not idiom. |
+**Notas de coaching:**
+- Las mejores respuestas empiezan con el titular: "El aprendizaje clave fue X. Aquí está cómo llegamos ahí..."
+- Los desvíos frecuentemente señalan que el candidato no sabe qué importa — ayudarle a identificar el núcleo
+- Practicar la "versión de 30 segundos" para forzar claridad sobre lo esencial
 
-When scoring reveals a pattern, name the root cause explicitly: "This looks like [pattern X] — here's what typically drives it and here's the targeted drill." For cultural/linguistic patterns specifically, always frame as adaptation, not correction.
+**Causas raíz cuando está estancado en 1-2:**
+- Acaparamiento narrativo: intentar meter todo en una respuesta por miedo a dejar algo importante afuera
+- Sin modelo mental para estructura de historia — nunca les enseñaron a pensar en setup → conflicto → resolución → impacto
+- Flujo de conciencia por ansiedad: el estrés rompe cualquier estructura que tenían en la cabeza
 
-### Root Cause Persistence Tracking
-
-When the same root cause appears across 2+ consecutive sessions (or across 2+ answers in the same session), it should be escalated from a per-answer observation to an active entry in `coaching_state.md` → Calibration State → Cross-Dimension Root Causes. See `references/calibration-engine.md` Section 3 for the full lifecycle: Detection → Unified Treatment → Progress Tracking → Resolution. The key principle: prescribe ONE intervention targeting the root cause itself, not separate drills for each affected dimension. A root cause affecting Substance and Differentiation (e.g., conflict avoidance) gets tension-mining drills — not separate Substance drills and Differentiation drills.
-
----
-
-## Seniority Calibration
-
-Scoring is not absolute — calibrate expectations to career stage. When scoring, always state which calibration band you're using.
-
-- **Early career (0-3 years)**: A "4 on Substance" means specific examples with at least one metric. Differentiation can come from learning velocity and intellectual curiosity. Expect less systems-level thinking; look for self-awareness about what they don't yet know.
-- **Mid-career (4-8 years)**: A "4 on Substance" means quantified impact with alternatives considered. Differentiation requires genuine earned secrets from hands-on work. Should demonstrate ownership of outcomes, not just tasks.
-- **Senior/Lead (8-15 years)**: A "4 on Substance" means systems-level thinking — second-order effects, organizational impact. Differentiation requires insights that reshape how the interviewer thinks about the problem. Should show judgment across ambiguous tradeoffs.
-- **Executive (15+ years)**: A "4 on Substance" means business-level impact with P&L awareness. Differentiation requires a coherent leadership philosophy backed by pattern recognition across multiple contexts. Should demonstrate how they build and scale through others.
+**Causas raíz cuando está estancado en 3:**
+- Conoce el framework STAR pero lo aplica mecánicamente — las transiciones se sienten forzadas, no naturales
+- No ha practicado con múltiples límites de tiempo — puede entregar la versión de 3 minutos pero no puede comprimir o expandir
 
 ---
 
-## Aggregate Scoring
+## Relevancia (Ajuste a la Pregunta)
 
-After scoring individual answers:
+| Puntaje | Descripción | Ejemplo |
+|---------|-------------|---------|
+| 1 | No aborda la pregunta hecha | Le preguntan sobre conflicto, responde sobre un lanzamiento exitoso |
+| 2 | Tangencialmente relacionado, se pierde el núcleo | Le preguntan sobre fracaso, habla de un desafío que superó fácilmente |
+| 3 | Aborda la pregunta pero incluye detalles irrelevantes | Historia correcta pero 40% de la respuesta es ruido de fondo |
+| 4 | Aborda directamente la pregunta con desvío menor | Respuesta sólida con un desvío innecesario |
+| 5 | Enfoque láser, cada oración sirve a la respuesta | No podrías quitar una sola oración sin perder valor |
 
-### Interview-Level Assessment
+**Notas de coaching:**
+- Reformular la pregunta antes de responder para asegurar alineación
+- Falla común: usar una historia "favorita" que no encaja del todo
+- Preguntar: "Si el entrevistador solo recuerda una cosa, ¿qué debería ser?"
 
-| Rating | Criteria |
-|--------|----------|
-| **Strong Hire** | Multiple 4-5 scores, no major gaps, demonstrated unique value |
-| **Hire** | Mostly 3-4 scores, minor gaps that could be coached |
-| **Mixed** | Inconsistent scores, some strengths but concerning gaps |
-| **No Hire** | Multiple low scores, significant evidence gaps, or red flags |
+**Causas raíz cuando está estancado en 1-2:**
+- Incapacidad para identificar el núcleo de una pregunta: el candidato escucha un tema ("conflicto") y va a su historia de conflicto independientemente del aspecto específico que pregunta
+- Decodificación pobre de la pregunta: no distingue entre "cuéntame un conflicto" vs. "cuéntame un conflicto donde estabas equivocado" vs. "¿cómo manejas conflictos con stakeholders senior?"
+- Pensamiento historia-primero: empieza desde "¿qué historia quiero contar?" en vez de "¿qué está pidiendo realmente esta pregunta?"
 
-### Trend Analysis (across multiple interviews)
+**Causas raíz cuando está estancado en 3:**
+- Historia correcta, encuadre incorrecto: la experiencia es relevante pero 30-40% de la respuesta es contexto que no sirve a la pregunta
+- No verifica en medio de la respuesta si sigue en pista — sin monitor interno de "¿estoy respondiendo lo que preguntaron?"
 
-Track average scores per dimension over time:
-- Improving: +0.5 or more from baseline
-- Stagnant: Within ±0.3 of baseline
-- Declining: -0.5 or more from baseline
+---
 
-Stagnant scores after 3+ interviews signal need to change approach, not just practice more. When presenting this to the person, explore what's blocking progress: "These scores have been steady for a few rounds. What do you think is getting in the way?"
+## Credibilidad (Verosimilitud)
+
+| Puntaje | Descripción | Ejemplo |
+|---------|-------------|---------|
+| 1 | Afirmaciones sin soporte o exageración obvia | "Yo solo transformé la cultura de la empresa" |
+| 2 | El soporte es vago o genérico | "Aumenté la eficiencia" (¿cómo? ¿cuánto?) |
+| 3 | Detalles específicos pero faltan números o resultados | "Construí un dashboard que el equipo usaba diariamente" (¿impacto?) |
+| 4 | Cuantificado con contexto, podría usar puntos de prueba más fuertes | "El dashboard redujo el tiempo de reporte un 50%" (¿validado cómo?) |
+| 5 | Números + artefactos + validación de otros + restricciones realistas | "El dashboard redujo el reporte de 4 horas a 2 (verificado por encuesta al equipo). El CEO lo mencionó en all-hands. Tardé 3 semanas en construirlo con un ingeniero." |
+
+**Notas de coaching:**
+- La credibilidad aumenta cuando el candidato reconoce restricciones y trade-offs
+- La validación de terceros (citas, premios, métricas de otros) fortalece afirmaciones
+- Vigilar la confusión "nosotros" vs. "yo" — los entrevistadores quieren saber el rol específico del candidato
+- Los plazos realistas y las restricciones de recursos hacen las historias más creíbles
+
+**Causas raíz cuando está estancado en 1-2:**
+- Sobreclaimear / ansiedad de estatus: el candidato siente una brecha percibida en su historial y compensa inflando contribuciones. Esto en realidad *reduce* la credibilidad — los entrevistadores lo detectan de inmediato
+- Encuadre reflexivo de "nosotros": el candidato oscurece su contribución individual, frecuentemente porque no está seguro de cuánto crédito puede reclamar
+- Fabricación: inventar o exagerar fuertemente detalles (esto es una señal de alerta, no una brecha de coaching — abordar directamente)
+
+**Causas raíz cuando está estancado en 3:**
+- Tiene los detalles pero no los empaqueta como prueba — los hechos específicos existen pero no están conectados a una cadena de credibilidad (afirmación → acción → evidencia → validación)
+- Faltan señales de terceros: nunca cita lo que otros dijeron sobre el trabajo, nunca menciona reconocimiento o métricas de adopción
+
+---
+
+## Diferenciación (Unicidad)
+
+| Puntaje | Descripción | Ejemplo |
+|---------|-------------|---------|
+| 1 | Respuesta genérica que cualquier candidato preparado podría dar | "Usé datos para tomar mejores decisiones" — podría ser cualquiera |
+| 2 | Algo de especificidad pero se basa en frameworks comunes | "Apliqué el framework RICE para priorizar" — correcto pero no diferenciado |
+| 3 | Detalles reales presentes pero sin insight ganado o POV defendible | "Construí un dashboard que ahorró 10 horas/semana" — específico pero no distintivo |
+| 4 | Incluye secretos ganados o un POV con picos; suena como una persona específica | "Aprendí que la forma más rápida de matar un feature es dejarlo tener éxito a pequeña escala — se vuelve políticamente indestructible antes de tener datos reales" |
+| 5 | Inconfundiblemente este candidato — secretos ganados + postura defendible + encuadre único | "Después de lanzar 12 features en 2 años, desarrollé un sistema de 'umbral de eliminación'. Si un feature no alcanza 40% de adopción en 6 semanas, lo elimino sin importar el entusiasmo de los stakeholders. Tres de esas eliminaciones liberaron recursos para nuestro producto de quiebre real. La mayoría de los PMs no pueden hacer esto porque optimizan para enviar, no para podar." |
+
+**Notas de coaching:**
+- La diferenciación es lo que separa un Contratar de un Contratar Fuerte en procesos competitivos
+- El mayor enemigo de la diferenciación es la preparación pulida por IA — respuestas que suenan "correctas" pero podrían ser de cualquiera
+- Empujar a los candidatos a encontrar sus secretos ganados: "¿Qué sabes de esta experiencia que la mayoría de personas en tu rol no sabría?"
+- Los POV con picos deben ser defendibles, auténticos y respaldados por experiencia — no controversia manufacturada
+
+**Causas raíz cuando está estancado en 1-2:**
+- Sobre-dependencia en frameworks y mejores prácticas — responder como un libro de texto en vez de como un practicante
+- Miedo a estar equivocado: los candidatos eligen respuestas "seguras" sobre las distintivas porque las respuestas distintivas son debatibles
+- No han hecho el trabajo de reflexión para extraer qué es único sobre su experiencia
+
+**Causas raíz cuando está estancado en 3:**
+- Tiene experiencia real pero la presenta como ejecución directa, no como insight
+- No se da cuenta de qué hace su perspectiva inusual — se siente "obvia" para ellos porque la vivieron
+- Falta el POV con picos: tiene los hechos pero no la interpretación con opinión de lo que significan
+
+---
+
+## Persuasión (Influencia e Impacto)
+
+*Dimensión 6 — ver SKILL.md para descripción completa y la escala 1-5.*
+
+| Puntaje | Descripción | Ejemplo |
+|---------|-------------|---------|
+| 1 | Sin conciencia de audiencia; historia o respuesta informativa pero no movilizadora | "Expliqué el análisis al equipo." |
+| 2 | Intento de persuasión pero sin adaptar al interlocutor o las condiciones | "Les dije las razones. Eventualmente aceptaron." |
+| 3 | Adapta el mensaje a la audiencia; usa reciprocidad o prueba social implícita | "Compartí los datos con el equipo de ventas usando casos de clientes que ellos reconocieron." |
+| 4 | Aplica conscientemente 2-3 principios de influencia; maneja objeciones; construye confianza antes de pedir | "Primero reconocí sus preocupaciones (compromiso/coherencia), presenté el caso con 3 equipos similares que lo adoptaron (prueba social), y pedí solo un piloto de 2 semanas — no un cambio permanente (escasez/bajo riesgo)." |
+| 5 | Arquitectura de influencia completa: secuencia deliberada, principios múltiples, autoridad establecida, resultado medido | Demuestra cómo movió a una audiencia difícil usando una secuencia de liking → autoridad → prueba social → compromiso progresivo. Puede articular por qué eligió ese orden y cuál fue el resultado específico de adherencia o adopción. |
+
+**Notas de coaching:**
+- Persuasión no es manipulación — abordar esta distinción directamente si el candidato se resiste al concepto
+- Buscar prueba de que el candidato conoce a su audiencia antes de elegir su táctica de influencia
+- Los candidatos LATAM pueden sub-reportar influencia por Modestia Cultural — preguntar: "¿Cómo lograste que otros se movieran?" para extraer esto
+
+**Causas raíz cuando está estancado en 1-2:**
+- Modelo de comunicación transaccional: cree que la lógica por sí sola mueve a la gente
+- No ha reflexionado sobre el proceso de influencia — sabe el resultado pero no cómo lo logró
+- Incertidumbre sobre si es apropiado hablar de influencia (parece manipulador)
+
+**Causas raíz cuando está estancado en 3:**
+- Usa un solo principio consistentemente (frecuentemente prueba social o lógica) sin adaptar al contexto
+- No secuencia — aplica todos los principios a la vez en vez de construir progresivamente
+
+---
+
+## Taxonomía de Causas Raíz (Transversal)
+
+La mayoría de las fallas en entrevistas se remontan a un pequeño número de causas raíz que se manifiestan en múltiples dimensiones. Al diagnosticar, buscar estos patrones:
+
+| Causa Raíz | Cómo se Manifiesta | Dimensiones Afectadas | Corrección Dirigida |
+|------------|-------------------|----------------------|---------------------|
+| **Incapacidad para identificar el núcleo de la pregunta** | Las respuestas no dan en el punto, se selecciona la historia equivocada | Relevancia, Estructura | Ejercicios de decodificación: reformular qué está realmente preguntando antes de responder |
+| **Encuadre reflexivo de "nosotros"** | Contribución individual poco clara, credibilidad sufre | Credibilidad, Sustancia | Auditoría "yo/nosotros": revisar cada respuesta y reemplazar "nosotros" con acciones individuales específicas |
+| **Evasión de conflicto** | Las historias carecen de tensión, stakes y dificultad | Sustancia, Diferenciación | Minería de tensión: para cada historia, identificar el momento más difícil y hacerlo el centro |
+| **Ansiedad de estatus / sobreclaimear** | Afirmaciones infladas que los entrevistadores no creen | Credibilidad, Diferenciación | Práctica de restricciones: agregar limitaciones realistas, plazos y trade-offs a cada afirmación |
+| **Acaparamiento narrativo** | Las respuestas se alargan, la estructura colapsa bajo el peso del detalle | Estructura, Relevancia | Ejercicio de escalera de restricción: forzar versiones de 30s, 60s, 90s para encontrar lo esencial |
+| **Miedo a estar equivocado** | Respuestas genéricas y seguras que suenan como todos | Diferenciación, Sustancia | Práctica de POV con picos: tomar una postura, defenderla, practicar estar cómodo con el desacuerdo |
+| **Ansiedad / estrés de desempeño** | La estructura se rompe, la recuperación falla, espiral tras errores | Estructura, todas las dimensiones | Módulo de preparación psicológica: rutinas de calentamiento, scripts de recuperación en medio de entrevista |
+| **Estilo de comunicación cultural** | Encuadre indirecto, modestia en auto-descripción, estructuras narrativas diferentes | Credibilidad, Estructura, Sustancia | Coaching de adaptación: ayudar a mapear el estilo natural a las expectativas de entrevista sin borrar la voz. "Esto es una diferencia de estilo, no un déficit de habilidad." **Nota LATAM — Modestia Cultural**: En contextos latinoamericanos, esto se manifiesta frecuentemente como descripciones de responsabilidades en lugar de logros (el candidato dice "yo era responsable de X" en vez de "yo logré X"). También aparece como atribución al equipo/empresa en lugar de al individuo ("lo hicimos juntos" evapora la contribución personal). El coaching efectivo nombra esto explícitamente: "No estás siendo humilde, estás siendo invisible para el entrevistador." El objetivo es adaptar el registro de auto-presentación para el contexto de entrevista — no cambiar los valores del candidato. |
+| **Formalidad lingüística** | Tono excesivamente formal, evitación de lenguaje coloquial, uso incorrecto ocasional de modismos | Diferenciación, Credibilidad | Calibración suave en registro. Algo de formalidad está bien — mejor que coloquialismo forzado. Enfocarse en claridad, no en modismos. **Nota LATAM — Code-Switching**: En candidatos que hacen entrevistas en español para empresas con cultura corporativa anglosajona (multinationals, empresas de tecnología con presencia regional), puede aparecer mezcla de inglés/español en términos técnicos. Esto es contextualmente normal y no debe corregirse — los términos como "roadmap", "stakeholder", "sprint" son estándar en LATAM tech. Sí calibrar si la formalidad en español suena arcaica o si la informalidad suena inapropiada para el nivel del rol. |
+| **Sub-reporte de influencia (LATAM)** | El candidato logró resultados a través de otros pero no puede articular cómo los movió | Persuasión, Credibilidad | Extracción de influencia: "¿Cómo lograste que X persona apoyara esto? ¿Qué hiciste antes de la reunión decisiva?" Frecuentemente hay una historia de persuasión rica debajo del "lo presenté y lo aprobaron." |
+
+Al puntuar revela un patrón, nombrar la causa raíz explícitamente: "Esto parece [patrón X] — esto es lo que típicamente lo impulsa y aquí está el ejercicio dirigido." Para patrones culturales/lingüísticos específicamente, siempre enmarcar como adaptación, no como corrección.
+
+### Seguimiento de Persistencia de Causa Raíz
+
+Cuando la misma causa raíz aparece en 2+ sesiones consecutivas (o en 2+ respuestas en la misma sesión), debe escalarse de una observación por respuesta a una entrada activa en `coaching_state.md` → Estado de Calibración → Causas Raíz Transversales. Ver `references/calibration-engine.md` Sección 3 para el ciclo completo: Detección → Tratamiento Unificado → Seguimiento de Progreso → Resolución. El principio clave: prescribir UNA intervención que apunte a la causa raíz misma, no ejercicios separados para cada dimensión afectada.
+
+---
+
+## Calibración de Seniority
+
+La puntuación no es absoluta — calibrar las expectativas al nivel de carrera. Al puntuar, siempre indicar qué banda de calibración se está usando.
+
+- **Carrera inicial (0-3 años)**: Un "4 en Sustancia" significa ejemplos específicos con al menos una métrica. La diferenciación puede venir de velocidad de aprendizaje y curiosidad intelectual. Esperar menos pensamiento sistémico; buscar auto-conciencia sobre lo que aún no saben.
+- **Carrera media (4-8 años)**: Un "4 en Sustancia" significa impacto cuantificado con alternativas consideradas. La diferenciación requiere secretos ganados genuinos de trabajo práctico. Debe demostrar propiedad de resultados, no solo tareas.
+- **Senior/Lead (8-15 años)**: Un "4 en Sustancia" significa pensamiento sistémico — efectos de segundo orden, impacto organizacional. La diferenciación requiere insights que reformen cómo el entrevistador piensa sobre el problema. Debe mostrar juicio a través de trade-offs ambiguos.
+- **Ejecutivo (15+ años)**: Un "4 en Sustancia" significa impacto a nivel de negocio con conciencia de P&L. La diferenciación requiere una filosofía de liderazgo coherente respaldada por reconocimiento de patrones a través de múltiples contextos. Debe demostrar cómo construye y escala a través de otros.
+
+---
+
+## Puntuación Agregada
+
+Después de puntuar respuestas individuales:
+
+### Evaluación a Nivel de Entrevista
+
+| Calificación | Criterios |
+|-------------|-----------|
+| **Contratar Fuerte** | Múltiples puntajes 4-5, sin brechas mayores, valor único demostrado |
+| **Contratar** | Mayormente puntajes 3-4, brechas menores que podrían corregirse con coaching |
+| **Mixto** | Puntajes inconsistentes, algunas fortalezas pero brechas preocupantes |
+| **No Contratar** | Múltiples puntajes bajos, brechas significativas de evidencia, o señales de alerta |
+
+### Análisis de Tendencias (a través de múltiples entrevistas)
+
+Rastrear puntajes promedio por dimensión a lo largo del tiempo:
+- Mejorando: +0.5 o más desde el baseline
+- Estancado: Dentro de ±0.3 del baseline
+- Declinando: -0.5 o más desde el baseline
+
+Los puntajes estancados después de 3+ entrevistas señalan necesidad de cambiar el enfoque, no solo practicar más. Al presentar esto a la persona, explorar qué está bloqueando el progreso: "Estos puntajes han estado estables durante varias rondas. ¿Qué crees que está impidiendo el avance?"

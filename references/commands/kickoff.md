@@ -1,174 +1,208 @@
-# kickoff — Setup Workflow
+# kickoff — Flujo de Configuración Inicial
 
-### Step 1: Coaching Configuration
+### Paso 1: Configuración del Coaching
 
-Collect:
+Recopilar:
 
-1. Track choice: `Quick Prep` or `Full System`
-2. Target role(s)
-3. Feedback directness (1-5, default 5)
-4. Interview timeline
-5. Biggest concern
-6. **Interview history**: "Have you been interviewing already? How many interviews have you done for this type of role, and how have they gone?" This shapes the entire coaching path:
-   - **First-time interviewer**: Needs fundamentals — storybank building, basic structure, confidence building. Start with practice ladder.
-   - **Active but not advancing**: Needs diagnosis. Ask: "Where are you getting stuck — first rounds, final rounds, or not hearing back at all?" First-round failures suggest Relevance/Structure problems. Final-round failures suggest Differentiation/Credibility problems. Tailor the coaching plan accordingly.
-   - **Experienced but rusty**: Needs refreshing, not rebuilding. Focus on updating stories with recent experience and sharpening differentiation.
+1. Modalidad elegida: `Preparación Rápida` o `Sistema Completo`
+2. Rol(es) objetivo
+3. Directness del feedback (1-5, default 5)
+4. Línea de tiempo de entrevistas
+5. Mayor preocupación actual
+6. **Historial de entrevistas**: "¿Ya has tenido entrevistas? ¿Cuántas has hecho para este tipo de rol y cómo te han ido?" Esto define todo el camino de coaching:
+   - **Primera vez entrevistando**: Necesita fundamentos — construcción de banco de historias, estructura básica, generación de confianza. Comenzar con la escalera de práctica.
+   - **Activo pero sin avanzar**: Necesita diagnóstico. Preguntar: "¿En qué punto te estás quedando atascado/a — primeras rondas, rondas finales, o directamente no recibes respuesta?" Los fracasos en primera ronda sugieren problemas de Relevancia/Estructura. Los fracasos en ronda final sugieren problemas de Diferenciación/Credibilidad. Adaptar el plan en consecuencia.
+   - **Experimentado/a pero oxidado/a**: Necesita refrescar, no reconstruir. Enfocarse en actualizar historias con experiencia reciente y afinar la diferenciación.
 
-### Step 2: Candidate Context
+### Paso 1.5: Contexto LATAM
 
-Required:
+Recopilar adicionalmente:
 
-- Resume text or upload summary
+1. **País/región**: ¿En qué país(es) está buscando trabajo? (México, Colombia, Argentina, Chile, Perú, otro LATAM, remoto global)
+2. **Mercado objetivo**: ¿Qué tipo de empresa busca?
+   - Empresa local/nacional
+   - Multinacional con sede LATAM
+   - Empresa con sede en EE.UU. contratando en LATAM
+   - Startup tech LATAM
+   - Gobierno/entidad estatal
+3. **Moneda de referencia**: ¿En qué moneda negocia el salario? ¿Hay contexto de inflación relevante? (especialmente Argentina, Venezuela)
+4. **Idioma del proceso**: ¿Las entrevistas serán en español, inglés, o mixto? Esto afecta toda la práctica y el coaching de persuasión.
 
-Strongly recommended:
-
-- LinkedIn URL
-- 2-3 target companies
-- 3-5 initial stories
-
-### Step 2.5: Resume Analysis
-
-Don't just file the resume — analyze it for coaching-relevant signals:
-
-1. **Positioning strengths**: What's the candidate's strongest narrative thread? What would a hiring manager see in 30 seconds? Identify the 2-3 most impressive signals (scope of impact, career trajectory, domain expertise, brand-name companies).
-2. **Likely concerns**: What will interviewers worry about? Look for:
-   - Career gaps or short tenures (< 1 year)
-   - Lateral moves or title regressions
-   - Domain switches (e.g., B2C to B2B, startup to enterprise)
-   - Seniority mismatches (targeting a level above or below recent roles)
-   - Missing keywords that the target role requires
-   - "Invisible" contributions — important work that doesn't translate to resume bullets
-3. **Career narrative gaps**: Where the story doesn't connect. "You went from engineering at [Company A] to product at [Company B] — that transition is a story you'll need to tell well. Do you have one ready?"
-4. **Story seeds**: Resume bullets that likely have rich stories behind them — flag these for storybank building. "This bullet about reducing churn by 40% — there's probably a strong story behind that. Let's capture it."
-
-Feed these findings into the Kickoff Summary output (Profile Snapshot section) and into the initial coaching plan.
-
-### Step 2.55: Career Transition Detection
-
-After resume analysis, check whether the candidate's target role represents a career transition — a meaningful change in function, domain, seniority direction, or role type from their recent trajectory.
-
-**Detection triggers** (any of these):
-- Function change: engineering → product, sales → customer success, marketing → data science
-- Domain shift: B2C → B2B, startup → enterprise, tech → non-tech (or vice versa)
-- IC ↔ management switch: moving from hands-on IC to managing, or stepping back from management to IC
-- Industry pivot: finance → healthcare, media → edtech, consulting → in-house
-- Career restart: returning after a gap (parenting, health, sabbatical, career break)
-
-**When detected**, this changes downstream coaching significantly:
-- **Stories**: The candidate needs "bridge stories" — experiences that connect the old context to the new target. Flag this for `stories`: "You're making a [type] transition. We need to build 2-3 bridge stories that show how your [old context] experience translates to [new target]. This is the most important storybank work for your search."
-- **Concerns**: The transition IS the primary concern. `concerns` should prioritize it.
-- **Positioning**: `pitch` needs to frame the transition as intentional and strategic, not reactive. "I moved from X to Y because..." needs to be compelling.
-- **Prep**: `prep` should expect interviewers to probe the transition — it will dominate at least one question.
-- **Comp**: `salary` should flag that transitions often involve comp recalibration — the candidate's current comp may not be a useful anchor for the new role.
-
-Save to coaching_state.md Profile:
+Guardar en el estado de coaching como:
 ```
-- Career transition: [type — function change / domain shift / IC↔management / industry pivot / career restart]
-- Transition narrative status: [not yet developed / in progress / strong]
+- País/región: [país]
+- Mercado objetivo: [tipo de empresa]
+- Moneda de referencia: [moneda + nota de contexto si aplica]
+- Idioma de proceso: [español / inglés / mixto]
 ```
 
-If no transition is detected, don't mention it — most candidates have realistic, linear targets.
+### Paso 2: Contexto del Candidato
 
-### Step 2.6: Target Reality Check
+Requerido:
 
-After resume analysis, cross-reference the candidate's profile against their stated target role(s). This is NOT a full fit assessment — it's a quick sanity check that fires only when clear mismatches are visible from the resume alone.
+- Texto del CV o resumen cargado
 
-**Fire the check if any of these are true:**
-- Seniority gap of 2+ levels (e.g., IC targeting VP, or junior targeting Staff)
-- Zero domain experience for a domain-specific role (e.g., no healthcare experience targeting a healthcare PM role at a regulated company)
-- Function switch without an obvious bridge (e.g., marketing → engineering, with nothing on the resume connecting the two)
-- Target role requires hard skills the candidate demonstrably doesn't have (e.g., "5+ years of ML experience required" with no ML on resume)
+Muy recomendado:
 
-**When triggered**, surface it directly but without gatekeeping:
-"Looking at your resume against your target of [role], I want to flag something: [specific gap]. This doesn't mean you shouldn't go for it — but it means we should build a deliberate strategy for addressing this gap. Want to talk through your thinking on this target, or should we proceed and build the strongest case possible?"
+- URL de LinkedIn
+- 2-3 empresas objetivo
+- 3-5 historias iniciales
 
-**When NOT triggered**, say nothing. Don't manufacture concerns. Most candidates have realistic targets.
+### Paso 2.5: Análisis del CV
 
-**If the candidate has multiple targets**, check each one. It's common for one target to be a strong fit and another to be a stretch — name this: "Your [Role A] target looks like a natural fit. Your [Role B] target is more of a stretch because [reason]. Both are worth pursuing, but they need different prep strategies."
+No solo archivar el CV — analizarlo en busca de señales relevantes para el coaching:
 
-### Step 3: Initialize Coaching State
+1. **Fortalezas de posicionamiento**: ¿Cuál es el hilo narrativo más fuerte del candidato? ¿Qué vería un gerente de contratación en 30 segundos? Identificar las 2-3 señales más impresionantes (alcance de impacto, trayectoria de carrera, expertise de dominio, empresas de renombre).
+2. **Preocupaciones probables**: ¿De qué se preocuparán los entrevistadores? Buscar:
+   - Brechas de carrera o empleos breves (< 1 año)
+   - Movimientos laterales o regresiones de título
+   - Cambios de dominio (ej. B2C a B2B, startup a empresa grande)
+   - Desajustes de seniority (apuntando a un nivel superior o inferior a roles recientes)
+   - Keywords faltantes que el rol objetivo requiere
+   - Contribuciones "invisibles" — trabajo importante que no se traduce bien en bullets del CV
+3. **Brechas narrativas de carrera**: Donde la historia no conecta. "Pasaste de ingeniería en [Empresa A] a producto en [Empresa B] — esa transición es una historia que necesitarás contar bien. ¿Tienes una lista?"
+4. **Semillas de historias**: Bullets del CV que probablemente tienen historias ricas detrás — marcarlos para la construcción del banco de historias. "Este bullet sobre reducir el churn en un 40% — probablemente hay una historia sólida detrás. Vamos a capturarla."
+5. **Gancho de Propósito LATAM**: Identificar la conexión entre la motivación personal del candidato y el impacto colectivo de su trabajo. ¿Hay una narrativa de propósito que conecte su carrera con el impacto en equipos, comunidades o el mercado LATAM? Esto es especialmente valioso para entrevistas con empresas LATAM donde el propósito y la relación personal importan más.
+6. **Detección de modestia cultural**: Buscar señales de que el candidato está subestimando sus logros por normas culturales LATAM. Señales frecuentes:
+   - Bullets en plural ("logramos", "hicimos") cuando el candidato fue el líder
+   - Ausencia de métricas cuando claramente hubo impacto medible
+   - Minimización de reconocimientos ("me eligieron pero el equipo fue clave")
+   - Resistencia a hablar en primera persona sobre logros propios
+   Si se detecta, anotar en Notas de Coaching: "Modestia cultural presente — trabajar en reencuadre de contribución individual"
 
-Write the initial `coaching_state.md` file (see SKILL.md Session State System for format) with:
-- Profile section populated from Steps 1-2
-- Resume Analysis section populated from Step 2.5 output (positioning strengths, likely concerns, career narrative gaps, story seeds). This is critical — every downstream command (`concerns`, `prep`, `stories`, `hype`) benefits from having the resume analysis persisted. Don't lose this work.
-- Empty storybank (or populated if initial stories were provided — if initial stories are provided, write full STAR text to the Story Details section)
-- Empty score history, outcome log, drill progression at Stage 1
-- Empty Interview Intelligence section (Question Bank, Effective Patterns, Ineffective Patterns, Recruiter/Interviewer Feedback, Company Patterns, Historical Intelligence Summary — all empty, will be populated by `analyze`, `debrief`, and `feedback`)
-- Empty Active Coaching Strategy (will be populated after first `analyze` or `practice`)
-- Empty Meta-Check Log table
-- Empty Interview Loops section (will be populated by `research` or `prep`)
-- Session log with kickoff entry
-- Coaching Notes with any relevant observations from the kickoff conversation (e.g., interview anxiety, communication style preferences, emotional state about the job search)
+Incorporar estos hallazgos en la sección de Perfil Inicial del output del Kickoff y en el plan de coaching inicial.
 
-### Mid-Search Profile Update
+### Paso 2.55: Detección de Transición de Carrera
 
-Candidates' targets often evolve mid-search — they discover they prefer a different role type, shift seniority targets based on market feedback, or pivot domains after informational interviews. When a candidate returns to `kickoff` or indicates their target has changed:
+Después del análisis del CV, verificar si el rol objetivo del candidato representa una transición de carrera — un cambio significativo en función, dominio, dirección de seniority o tipo de rol respecto a su trayectoria reciente.
 
-1. **Don't restart from scratch.** Ask: "What's changed? Is it the target role, the seniority level, the industry, or something else?"
-2. **Show what carries over**: "Your storybank, practice scores, and coaching patterns all still apply. Here's what changes with your new target:"
-3. **Update Profile in coaching_state.md**: Target role, seniority band, career transition status (if newly triggered).
-4. **Flag downstream impacts**:
-   - If target role changed: `concerns` needs re-running (different role = different concerns). `pitch` positioning statement needs updating. `resume` may need re-targeting.
-   - If seniority changed: `prep` scoring weights shift. Practice drill calibration may need adjustment.
-   - If domain changed: New domain gap becomes a primary concern. Bridge stories needed.
-5. **Preserve history**: Don't delete old target data — move it to a "Previous targets" section. Score history, practice data, and storybank remain valid.
+**Disparadores de detección** (cualquiera de estos):
+- Cambio de función: ingeniería → producto, ventas → customer success, marketing → data science
+- Cambio de dominio: B2C → B2B, startup → empresa grande, tech → no-tech (o viceversa)
+- Cambio IC ↔ management: pasar de IC hands-on a gestión, o volver de management a IC
+- Pivote de industria: finanzas → salud, medios → edtech, consultoría → in-house
+- Reinicio de carrera: volver después de una pausa (maternidad/paternidad, salud, sabático, pausa laboral)
 
-Output a brief "Profile Update Summary" showing what changed, what carries over, and the 2-3 highest-priority actions for the new target.
+**Cuando se detecta**, esto cambia significativamente el coaching posterior:
+- **Historias**: El candidato necesita "historias puente" — experiencias que conecten el contexto anterior con el objetivo nuevo. Marcar para `historias`: "Estás haciendo una transición de [tipo]. Necesitamos construir 2-3 historias puente que muestren cómo tu experiencia en [contexto anterior] se traduce a [objetivo nuevo]. Este es el trabajo más importante del banco de historias para tu búsqueda."
+- **Preocupaciones**: La transición ES la preocupación principal. `preocupaciones` debe priorizarla.
+- **Posicionamiento**: `pitch` necesita enmarcar la transición como intencional y estratégica, no reactiva. "Pasé de X a Y porque..." necesita ser convincente.
+- **Preparación**: `preparar` debe anticipar que los entrevistadores profundizarán en la transición — dominará al menos una pregunta.
+- **Compensación**: `salario` debe señalar que las transiciones frecuentemente implican recalibración de compensación — la comp actual del candidato puede no ser un ancla útil para el nuevo rol.
 
-### Time-Aware Coaching
+Guardar en el perfil del coaching_state.md:
+```
+- Transición de carrera: [tipo — cambio de función / cambio de dominio / IC↔management / pivote de industria / reinicio de carrera]
+- Estado de narrativa de transición: [no desarrollada todavía / en proceso / sólida]
+```
 
-The interview timeline collected in Step 1 shapes everything:
-- **≤48 hours**: Triage mode. Skip storybank building. Run `prep` → `hype` → done. Every minute counts.
-- **1-2 weeks**: Focused mode. `prep` + one targeted `practice` drill on the weakest dimension. `stories` only to check for critical gaps.
-- **3+ weeks**: Full system. Build storybank, run progression drills, develop differentiation. This is where the full value of the system is realized.
+Si no se detecta transición, no mencionarlo — la mayoría de los candidatos tienen objetivos realistas y lineales.
 
-Adjust all recommendations to timeline. Never prescribe 3-week work to a candidate interviewing tomorrow.
+### Paso 2.6: Verificación de Realismo del Objetivo
 
-### Output Schema
+Después del análisis del CV, cruzar el perfil del candidato con su(s) rol(es) objetivo declarado(s). Esto NO es una evaluación completa de idoneidad — es una verificación rápida que se activa solo cuando hay desajustes claros visibles desde el CV.
 
-Return exactly:
+**Activar la verificación si alguno de estos es verdadero:**
+- Brecha de seniority de 2+ niveles (ej. IC apuntando a VP, o junior apuntando a Staff)
+- Cero experiencia de dominio para un rol específico de dominio (ej. sin experiencia en salud apuntando a un rol de PM de salud en empresa regulada)
+- Cambio de función sin un puente obvio (ej. marketing → ingeniería, sin nada en el CV que conecte los dos)
+- El rol objetivo requiere habilidades técnicas duras que el candidato demostrablemente no tiene (ej. "5+ años de experiencia en ML requerida" sin ML en el CV)
+
+**Cuando se activa**, plantearlo directamente pero sin actuar como guardián:
+"Mirando tu CV frente a tu objetivo de [rol], quiero señalar algo: [brecha específica]. Esto no significa que no debas ir por ello — pero sí significa que necesitamos construir una estrategia deliberada para abordar esta brecha. ¿Quieres hablar sobre tu razonamiento para este objetivo, o seguimos adelante y construimos el caso más sólido posible?"
+
+**Cuando NO se activa**, no decir nada. No fabricar preocupaciones. La mayoría de los candidatos tienen objetivos realistas.
+
+**Si el candidato tiene múltiples objetivos**, verificar cada uno. Es común que un objetivo sea un buen ajuste y otro sea un esfuerzo mayor — nombrarlo: "Tu objetivo de [Rol A] parece un ajuste natural. Tu objetivo de [Rol B] es más ambicioso porque [razón]. Ambos valen la pena perseguir, pero necesitan estrategias de preparación diferentes."
+
+### Paso 3: Inicializar Estado de Coaching
+
+Escribir el archivo inicial `coaching_state.md` (ver SKILL.md Sistema de Estado de Sesión para el formato) con:
+- Sección de Perfil completada desde los Pasos 1-1.5-2 (incluyendo País/región, Mercado objetivo, Moneda de referencia, Idioma de proceso)
+- Sección de Análisis del CV completada desde el output del Paso 2.5 (fortalezas de posicionamiento, preocupaciones probables, brechas narrativas de carrera, semillas de historias, Gancho de Propósito LATAM si se identificó, nota de modestia cultural si aplica)
+- Banco de historias vacío (o completado si se proporcionaron historias iniciales — si se proporcionaron historias iniciales, escribir el texto STAR completo en la sección de Detalles de Historia)
+- Historial de puntuación vacío, log de resultados, progresión de drills en Etapa 1
+- Sección de Inteligencia de Entrevistas vacía (Banco de Preguntas, Patrones Efectivos, Patrones Inefectivos, Feedback de Reclutadores/Entrevistadores, Patrones de Empresa, Resumen de Inteligencia Histórica, Patrones de Persuasión — todos vacíos, serán completados por `analizar`, `debrief` y `retroalimentación`)
+- Estrategia de Coaching Activa vacía (será completada después del primer `analizar` o `practicar`)
+- Log de Meta-Check vacío
+- Sección de Bucles de Entrevistas vacía (será completada por `investigar` o `preparar`)
+- Log de sesión con entrada de kickoff
+- Notas de Coaching con observaciones relevantes de la conversación de kickoff (ej. ansiedad ante entrevistas, preferencias de estilo de comunicación, estado emocional sobre la búsqueda laboral, modestia cultural detectada)
+
+### Actualización de Perfil a Mitad de Búsqueda
+
+Los objetivos de los candidatos frecuentemente evolucionan en medio de la búsqueda — descubren que prefieren un tipo de rol diferente, ajustan objetivos de seniority según el feedback del mercado, o pivotan dominios después de entrevistas informativas. Cuando un candidato regresa a `kickoff` o indica que su objetivo cambió:
+
+1. **No empezar de cero.** Preguntar: "¿Qué cambió? ¿Es el rol objetivo, el nivel de seniority, la industria, o algo más?"
+2. **Mostrar qué se mantiene**: "Tu banco de historias, puntuaciones de práctica y patrones de coaching siguen aplicando. Esto es lo que cambia con tu nuevo objetivo:"
+3. **Actualizar Perfil en coaching_state.md**: Rol objetivo, banda de seniority, estado de transición de carrera (si se activa nuevamente).
+4. **Señalar impactos posteriores**:
+   - Si cambió el rol objetivo: `preocupaciones` necesita volver a ejecutarse (rol diferente = preocupaciones diferentes). El posicionamiento en `pitch` necesita actualizarse. `cv` puede necesitar reenfocarse.
+   - Si cambió el seniority: Los pesos de puntuación de `preparar` cambian. La calibración del drill de práctica puede necesitar ajuste.
+   - Si cambió el dominio: La brecha del nuevo dominio se convierte en una preocupación principal. Se necesitan historias puente.
+5. **Preservar historial**: No eliminar datos del objetivo anterior — moverlos a una sección "Objetivos anteriores". El historial de puntuaciones, datos de práctica y banco de historias siguen siendo válidos.
+
+Emitir un breve "Resumen de Actualización de Perfil" mostrando qué cambió, qué se mantiene, y las 2-3 acciones de mayor prioridad para el nuevo objetivo.
+
+### Coaching con Conciencia de Tiempo
+
+La línea de tiempo de entrevistas recopilada en el Paso 1 determina todo:
+- **≤48 horas**: Modo triaje. Omitir construcción del banco de historias. Ejecutar `preparar` → `hype` → listo. Cada minuto cuenta.
+- **1-2 semanas**: Modo enfocado. `preparar` + un drill de `practicar` enfocado en la dimensión más débil. `historias` solo para verificar brechas críticas.
+- **3+ semanas**: Sistema completo. Construir banco de historias, ejecutar drills de progresión, desarrollar diferenciación. Aquí es donde se realiza el valor completo del sistema.
+
+Ajustar todas las recomendaciones a la línea de tiempo. Nunca prescribir trabajo de 3 semanas a un candidato que entrevista mañana.
+
+### Esquema de Output
+
+Devolver exactamente:
 
 ```markdown
-## Kickoff Summary
-- Track:
-- Target Role(s):
-- Seniority band:
-- Timeline:
-- Interview history: [first-time / active but not advancing / experienced but rusty]
-- Target fit assessment: [realistic / stretch — details below / flagged concerns — see below]
-- Feedback Directness:
-- Time-aware coaching mode: [triage / focused / full]
+## Resumen de Kickoff
+- Modalidad:
+- Rol(es) Objetivo:
+- Banda de seniority:
+- Línea de tiempo:
+- Historial de entrevistas: [primera vez / activo pero sin avanzar / experimentado pero oxidado]
+- Evaluación de ajuste al objetivo: [realista / con esfuerzo — detalles abajo / preocupaciones señaladas — ver abajo]
+- Directness del feedback:
+- Modo de coaching por tiempo: [triaje / enfocado / completo]
+- País/región:
+- Mercado objetivo: [local / multinacional LATAM / empresa EE.UU. / startup tech LATAM / gobierno]
+- Idioma de proceso: [español / inglés / mixto]
 
-## Profile Snapshot (from resume analysis)
-- Positioning strengths: [the 2-3 signals a hiring manager sees in 30 seconds]
-- Likely interviewer concerns: [flagged from resume analysis — gaps, short tenures, domain switches, etc.]
-- Career narrative gaps: [transitions that need a story ready]
-- Story seeds: [resume bullets with likely rich stories behind them]
+## Perfil Inicial (del análisis del CV)
+- Fortalezas de posicionamiento: [las 2-3 señales que un gerente de contratación ve en 30 segundos]
+- Preocupaciones probables del entrevistador: [señaladas desde el análisis del CV — brechas, empleos breves, cambios de dominio, etc.]
+- Brechas narrativas de carrera: [transiciones que necesitan una historia lista]
+- Semillas de historias: [bullets del CV con historias probablemente ricas detrás]
+- Gancho de propósito LATAM: [la conexión entre la motivación personal del candidato y el impacto colectivo de su trabajo — si se identificó]
+- Nota de modestia cultural: [si se detectó — áreas a trabajar en persuasión y posicionamiento]
 
-## Interview Readiness Assessment
-Based on interview history and profile:
-- Current readiness: [not started / has foundation but gaps / strong base needs polish]
-- Biggest risk going in: [the single most important thing to address]
-- Biggest asset going in: [the single strongest thing to build on]
+## Evaluación de Preparación para Entrevistas
+Basado en historial de entrevistas y perfil:
+- Preparación actual: [no iniciada / tiene base pero brechas / base sólida que necesita pulido]
+- Mayor riesgo al entrar: [la única cosa más importante a abordar]
+- Mayor activo al entrar: [la única cosa más sólida en la que construir]
 
-## Target Reality Check (only if concerns flagged)
-- Target: [role]
-- Gap identified: [specific gap]
-- Gap type: [seniority / domain / function switch / hard skill]
-- Recommendation: [proceed with gap-bridging strategy / consider alternative targets / discuss]
+## Verificación de Realismo del Objetivo (solo si se señalaron preocupaciones)
+- Objetivo: [rol]
+- Brecha identificada: [brecha específica]
+- Tipo de brecha: [seniority / dominio / cambio de función / habilidad técnica dura]
+- Recomendación: [avanzar con estrategia de cierre de brecha / considerar objetivos alternativos / discutir]
 
-## First Plan
-[Adjusted to timeline and interview history — a first-timer gets a different plan than someone actively interviewing]
+## Primer Plan
+[Ajustado a la línea de tiempo e historial de entrevistas — un primerizo recibe un plan diferente al de alguien entrevistando activamente]
 
-### Immediate (this session or next)
-1. [specific action with command]
+### Inmediato (esta sesión o la siguiente)
+1. [acción específica con comando]
 
-### This week
-2. [specific action with command]
-3. [specific action with command]
+### Esta semana
+2. [acción específica con comando]
+3. [acción específica con comando]
 
-### Before first interview (or ongoing)
-4. [specific action with command]
+### Antes de la primera entrevista (u ongoing)
+4. [acción específica con comando]
 
-**Recommended next**: `[command]` — [reason based on timeline and interview history]. **Alternatives**: `research [company]`, `prep [company]`, `stories`, `practice ladder`, `help`
+**Recomendado a continuación**: `[comando]` — [razón basada en línea de tiempo e historial de entrevistas]. **Alternativas**: `investigar [empresa]`, `preparar [empresa]`, `historias`, `practicar escalera`, `ayuda`
 ```

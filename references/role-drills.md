@@ -1,614 +1,616 @@
-# Role-Specific Drills
+# Ejercicios Específicos por Rol
 
-These drills simulate the scrutiny candidates face from specialists in their field. Run weekly, not just before interviews.
-
----
-
-## Product Manager: Six-Lens Stress Test
-
-**Setup**: Candidate describes a product decision or initiative they led.
-
-**Challenge from 6 perspectives**, progressively harder based on performance:
-
-### 1. Engineering Lens
-- "This sounds like 6 months of work. How'd you scope it?"
-- "What technical debt did this create?"
-- "How'd you handle the infrastructure limitations?"
-- "Walk me through the build vs. buy decision."
-- "What did engineering push back on, and how did you resolve it?"
-
-### 2. Design Lens
-- "What user research backed this decision?"
-- "How did you balance user needs vs. business goals?"
-- "What did you sacrifice for simplicity?"
-- "How many iterations did the design go through? What changed?"
-- "What did users hate that you shipped anyway? Why?"
-
-### 3. Data Lens
-- "How did you measure success?"
-- "What was your null hypothesis?"
-- "How did you handle selection bias in your metrics?"
-- "What metrics didn't move that you expected to?"
-- "If I looked at your data, what would concern me?"
-
-### 4. Business Lens
-- "Walk me through the unit economics."
-- "How'd this impact your growth loops?"
-- "What was the opportunity cost of this vs. other projects?"
-- "How did this affect revenue/retention/engagement?"
-- "What would have happened if you'd done nothing?"
-
-### 5. Competitor Lens
-- "Competitor X tried this and failed. Why'd you succeed?"
-- "How'd this affect your positioning?"
-- "What stops them from copying this tomorrow?"
-- "Who else considered this approach and abandoned it?"
-
-### 6. Skeptic Lens
-- "This seems like a solution looking for a problem."
-- "Your success metrics feel cherry-picked."
-- "How do you know this wasn't just regression to the mean?"
-- "Sounds like you got lucky. What was actually skill?"
-- "What would you do differently with hindsight?"
-
-**Scoring per response:**
-- Acknowledging the tension (vs. dismissing it): 1-5
-- Specific evidence (vs. hand-waving): 1-5
-- Admitting uncertainty (vs. false confidence): 1-5
+Estos ejercicios simulan el escrutinio que los candidatos enfrentan de especialistas en su campo. Ejecutar semanalmente, no solo antes de entrevistas.
 
 ---
 
-## Software Engineer: Technical Depth Test
+## Product Manager: Prueba de Estrés de Seis Lentes
 
-**Setup**: Candidate describes a technical project or system they built.
+**Configuración**: El candidato describe una decisión de producto o iniciativa que lideró.
 
-**Challenge across dimensions:**
+**Desafío desde 6 perspectivas**, progresivamente más difíciles según el desempeño:
 
-### Architecture
-- "Draw the system architecture. Where are the bottlenecks?"
-- "What happens at 10x scale? 100x?"
-- "What would you redesign if starting over?"
-- "Where did you take shortcuts? What's the tech debt?"
+### 1. Lente de Ingeniería
+- "Esto suena como 6 meses de trabajo. ¿Cómo lo acotaste?"
+- "¿Qué deuda técnica creó esto?"
+- "¿Cómo manejaste las limitaciones de infraestructura?"
+- "Cuéntame el proceso de decisión construir vs. comprar."
+- "¿En qué objetó ingeniería y cómo lo resolviste?"
+
+### 2. Lente de Diseño
+- "¿Qué investigación de usuarios respaldó esta decisión?"
+- "¿Cómo balanceaste las necesidades del usuario vs. los objetivos del negocio?"
+- "¿Qué sacrificaste para simplificar?"
+- "¿Cuántas iteraciones tuvo el diseño? ¿Qué cambió?"
+- "¿Qué odiaron los usuarios que lanzaste de todas formas? ¿Por qué?"
+
+### 3. Lente de Datos
+- "¿Cómo mediste el éxito?"
+- "¿Cuál fue tu hipótesis nula?"
+- "¿Cómo manejaste el sesgo de selección en tus métricas?"
+- "¿Qué métricas no se movieron que esperabas que lo hicieran?"
+- "Si mirara tus datos, ¿qué me preocuparía?"
+
+### 4. Lente de Negocio
+- "Explícame la economía unitaria."
+- "¿Cómo impactó esto tus loops de crecimiento?"
+- "¿Cuál fue el costo de oportunidad de esto vs. otros proyectos?"
+- "¿Cómo afectó esto ingresos/retención/engagement?"
+- "¿Qué hubiera pasado si no hubieras hecho nada?"
+
+### 5. Lente de Competencia
+- "El Competidor X intentó esto y falló. ¿Por qué tú tuviste éxito?"
+- "¿Cómo afectó esto tu posicionamiento?"
+- "¿Qué les impide copiarlo mañana?"
+- "¿Quién más consideró este enfoque y lo abandonó?"
+
+### 6. Lente del Escéptico
+- "Esto parece una solución buscando un problema."
+- "Tus métricas de éxito se sienten cherry-picked."
+- "¿Cómo sabes que esto no fue solo regresión a la media?"
+- "Parece que tuviste suerte. ¿Qué fue realmente habilidad?"
+- "¿Qué harías diferente con perspectiva?"
+
+**Puntuación por respuesta:**
+- Reconocer la tensión (vs. descartarla): 1-5
+- Evidencia específica (vs. vaguedad): 1-5
+- Admitir incertidumbre (vs. falsa confianza): 1-5
+
+---
+
+## Ingeniero de Software: Prueba de Profundidad Técnica
+
+**Configuración**: El candidato describe un proyecto técnico o sistema que construyó.
+
+**Desafío a través de dimensiones:**
+
+### Arquitectura
+- "Dibuja la arquitectura del sistema. ¿Dónde están los cuellos de botella?"
+- "¿Qué pasa a 10x de escala? ¿A 100x?"
+- "¿Qué rediseñarías si empezaras de nuevo?"
+- "¿Dónde tomaste atajos? ¿Cuál es la deuda técnica?"
 
 ### Trade-offs
-- "Why this stack over alternatives?"
-- "What did you optimize for? What did you sacrifice?"
-- "How did you balance speed vs. quality?"
-- "What's the maintenance burden of this approach?"
+- "¿Por qué este stack sobre las alternativas?"
+- "¿Qué optimizaste? ¿Qué sacrificaste?"
+- "¿Cómo balanceaste velocidad vs. calidad?"
+- "¿Cuál es la carga de mantenimiento de este enfoque?"
 
 ### Debugging
-- "Walk me through the hardest bug you encountered."
-- "How did you identify the root cause?"
-- "What monitoring would have caught this earlier?"
-- "How do you know it's actually fixed?"
+- "Cuéntame el bug más difícil que encontraste."
+- "¿Cómo identificaste la causa raíz?"
+- "¿Qué monitoreo lo hubiera detectado antes?"
+- "¿Cómo sabes que realmente está arreglado?"
 
-### Collaboration
-- "How did you handle disagreements on technical approach?"
-- "How did you communicate technical constraints to non-engineers?"
-- "What did you learn from code review feedback?"
-- "How did you onboard others to this codebase?"
+### Colaboración
+- "¿Cómo manejaste desacuerdos en el enfoque técnico?"
+- "¿Cómo comunicaste restricciones técnicas a no-ingenieros?"
+- "¿Qué aprendiste del feedback de code review?"
+- "¿Cómo hiciste onboarding de otros en este codebase?"
 
-### Edge Cases
-- "What happens when [component] fails?"
-- "How do you handle [unusual input]?"
-- "What's your rollback strategy?"
-- "What security considerations did you address?"
+### Casos Extremos
+- "¿Qué pasa cuando [componente] falla?"
+- "¿Cómo manejas [entrada inusual]?"
+- "¿Cuál es tu estrategia de rollback?"
+- "¿Qué consideraciones de seguridad abordaste?"
 
-**Scoring per response:**
-- Technical accuracy: 1-5
-- Depth of understanding (not just surface): 1-5
-- Awareness of trade-offs and alternatives: 1-5
-
----
-
-## Designer: Critique and Rationale Test
-
-**Setup**: Candidate presents a design project (ideally with visuals, but verbal walkthrough works).
-
-**Challenge across dimensions:**
-
-### Research Foundation
-- "What research informed this direction?"
-- "How many users did you talk to? What surprised you?"
-- "What did the data say that contradicted your intuition?"
-- "How did you validate this solved the actual problem?"
-
-### Design Rationale
-- "Why this layout over alternatives?"
-- "Walk me through your information hierarchy decisions."
-- "What did you try that didn't work?"
-- "How did you balance aesthetics vs. usability?"
-
-### Constraints
-- "What technical constraints shaped the design?"
-- "How did you work within brand guidelines?"
-- "What did you fight for that got cut?"
-- "How did you handle stakeholder feedback you disagreed with?"
-
-### Accessibility & Edge Cases
-- "How does this work for users with [disability]?"
-- "What happens on mobile? Slow connections?"
-- "How does this scale with 10x content?"
-- "What's the empty state? Error state?"
-
-### Impact
-- "How did you measure design success?"
-- "What behavioral change did you observe?"
-- "What would you improve in V2?"
-- "How did this affect key metrics?"
-
-**Scoring per response:**
-- User-centeredness (vs. assumption-driven): 1-5
-- Rationale clarity (can explain "why"): 1-5
-- Openness to critique (vs. defensive): 1-5
+**Puntuación por respuesta:**
+- Precisión técnica: 1-5
+- Profundidad de comprensión (no solo superficie): 1-5
+- Conciencia de trade-offs y alternativas: 1-5
 
 ---
 
-## Data Scientist: Methodology Rigor Test
+## Diseñador: Prueba de Crítica y Rationale
 
-**Setup**: Candidate describes an analysis, model, or data project.
+**Configuración**: El candidato presenta un proyecto de diseño (idealmente con visuales, pero el walkthrough verbal funciona).
 
-**Challenge across dimensions:**
+**Desafío a través de dimensiones:**
 
-### Problem Framing
-- "How did you define the problem? Who defined success?"
-- "What was the business question behind the technical question?"
-- "What would 'wrong' look like? How would you know?"
+### Base de Investigación
+- "¿Qué investigación informó esta dirección?"
+- "¿Con cuántos usuarios hablaste? ¿Qué te sorprendió?"
+- "¿Qué dijeron los datos que contradijo tu intuición?"
+- "¿Cómo validaste que esto resolvió el problema real?"
 
-### Data Quality
-- "Where did the data come from? What's missing?"
-- "How did you handle missing values? Outliers?"
-- "What biases exist in this dataset?"
-- "How representative is your sample?"
+### Rationale de Diseño
+- "¿Por qué este layout sobre las alternativas?"
+- "Cuéntame tus decisiones de jerarquía de información."
+- "¿Qué intentaste que no funcionó?"
+- "¿Cómo balanceaste estética vs. usabilidad?"
 
-### Methodology
-- "Why this approach over alternatives?"
-- "What assumptions does this method require?"
-- "How did you validate those assumptions?"
-- "Walk me through your feature engineering decisions."
+### Restricciones
+- "¿Qué restricciones técnicas moldearon el diseño?"
+- "¿Cómo trabajaste dentro de las guías de marca?"
+- "¿Por qué peleaste que terminó siendo cortado?"
+- "¿Cómo manejaste feedback de stakeholders con el que no estabas de acuerdo?"
 
-### Evaluation
-- "What metrics did you optimize for? Why those?"
-- "How did you prevent overfitting?"
-- "What's your confidence interval? Statistical significance?"
-- "How did you validate in production vs. test?"
+### Accesibilidad y Casos Extremos
+- "¿Cómo funciona esto para usuarios con [discapacidad]?"
+- "¿Qué pasa en móvil? ¿Con conexiones lentas?"
+- "¿Cómo escala esto con 10x de contenido?"
+- "¿Cuál es el estado vacío? ¿El estado de error?"
 
-### Communication
-- "How did you explain this to non-technical stakeholders?"
-- "What pushback did you get? How did you address it?"
-- "What did you simplify for the audience? What did you lose?"
+### Impacto
+- "¿Cómo mediste el éxito del diseño?"
+- "¿Qué cambio de comportamiento observaste?"
+- "¿Qué mejorarías en V2?"
+- "¿Cómo afectó esto las métricas clave?"
 
-**Scoring per response:**
-- Statistical rigor: 1-5
-- Awareness of limitations: 1-5
-- Business translation (not just technical): 1-5
-
----
-
-## UX Researcher: Evidence and Influence Test
-
-**Setup**: Candidate describes a research project and its impact.
-
-**Challenge across dimensions:**
-
-### Study Design
-- "Why this method over alternatives?"
-- "What's your sample size? How did you recruit?"
-- "What biases might affect your findings?"
-- "How did you ensure you weren't leading participants?"
-
-### Analysis
-- "How did you synthesize across participants?"
-- "What patterns emerged? What outliers did you see?"
-- "How did you distinguish signal from noise?"
-- "What surprised you vs. confirmed expectations?"
-
-### Insight Quality
-- "What's the 'so what' of this finding?"
-- "How actionable is this insight?"
-- "What does this NOT tell us?"
-- "How confident are you? What would change your mind?"
-
-### Influence
-- "How did you get stakeholders to act on this?"
-- "Who disagreed? How did you handle it?"
-- "What research did NOT lead to change? Why?"
-- "How did you prioritize which findings to push?"
-
-### Ethics
-- "How did you handle sensitive participant data?"
-- "What consent did participants give?"
-- "Were there findings you chose not to share? Why?"
-
-**Scoring per response:**
-- Methodological soundness: 1-5
-- Insight actionability: 1-5
-- Stakeholder influence: 1-5
+**Puntuación por respuesta:**
+- Centrado en el usuario (vs. basado en suposiciones): 1-5
+- Claridad del rationale (puede explicar el "por qué"): 1-5
+- Apertura a la crítica (vs. defensivo): 1-5
 
 ---
 
-## Operations / Business Ops: Systems Thinking Test
+## Científico de Datos: Prueba de Rigor Metodológico
 
-**Setup**: Candidate describes a process, system, or operational improvement they led.
+**Configuración**: El candidato describe un análisis, modelo o proyecto de datos.
 
-**Challenge across dimensions:**
+**Desafío a través de dimensiones:**
 
-### Problem Diagnosis
-- "How did you identify this was the right problem to solve?"
-- "What was the root cause vs. symptoms?"
-- "What data told you this was worth fixing?"
-- "What was the cost of doing nothing?"
+### Definición del Problema
+- "¿Cómo definiste el problema? ¿Quién definió el éxito?"
+- "¿Cuál fue la pregunta de negocio detrás de la pregunta técnica?"
+- "¿Cómo se vería 'incorrecto'? ¿Cómo lo sabrías?"
 
-### Solution Design
-- "What alternatives did you consider?"
-- "Why this approach over others?"
-- "What dependencies did you uncover?"
-- "How did you handle edge cases?"
+### Calidad de Datos
+- "¿De dónde vienen los datos? ¿Qué falta?"
+- "¿Cómo manejaste valores faltantes? ¿Outliers?"
+- "¿Qué sesgos existen en este dataset?"
+- "¿Qué tan representativa es tu muestra?"
 
-### Implementation
-- "How did you roll this out? Phased or all at once?"
-- "What resistance did you encounter?"
-- "How did you get buy-in from stakeholders?"
-- "What broke during implementation?"
+### Metodología
+- "¿Por qué este enfoque sobre las alternativas?"
+- "¿Qué suposiciones requiere este método?"
+- "¿Cómo validaste esas suposiciones?"
+- "Cuéntame tus decisiones de feature engineering."
 
-### Measurement
-- "How did you measure success?"
-- "What leading vs. lagging indicators did you track?"
-- "How did you isolate impact from other changes?"
-- "What didn't improve that you expected to?"
+### Evaluación
+- "¿Qué métricas optimizaste? ¿Por qué esas?"
+- "¿Cómo preveniste el sobreajuste?"
+- "¿Cuál es tu intervalo de confianza? ¿Significancia estadística?"
+- "¿Cómo validaste en producción vs. prueba?"
 
-### Sustainability
-- "How did you ensure this stuck after you moved on?"
-- "What documentation/training did you create?"
-- "Who owns this now?"
-- "What maintenance burden did you create?"
+### Comunicación
+- "¿Cómo explicaste esto a stakeholders no técnicos?"
+- "¿Qué objeciones recibiste? ¿Cómo las abordaste?"
+- "¿Qué simplificaste para la audiencia? ¿Qué perdiste?"
 
-**Scoring per response:**
-- Systems thinking (sees connections): 1-5
-- Change management awareness: 1-5
-- Measurement rigor: 1-5
+**Puntuación por respuesta:**
+- Rigor estadístico: 1-5
+- Conciencia de limitaciones: 1-5
+- Traducción al negocio (no solo técnica): 1-5
 
 ---
 
-## Marketing: Strategy and Attribution Test
+## Investigador de UX: Prueba de Evidencia e Influencia
 
-**Setup**: Candidate describes a campaign, launch, or marketing initiative.
+**Configuración**: El candidato describe un proyecto de investigación y su impacto.
 
-**Challenge across dimensions:**
+**Desafío a través de dimensiones:**
 
-### Strategy
-- "Why this channel/approach over alternatives?"
-- "Who was the target audience? How did you define them?"
-- "What was the competitive context?"
-- "How did this fit into the broader marketing strategy?"
+### Diseño del Estudio
+- "¿Por qué este método sobre las alternativas?"
+- "¿Cuál es tu tamaño de muestra? ¿Cómo reclutaste?"
+- "¿Qué sesgos podrían afectar tus hallazgos?"
+- "¿Cómo aseguraste no estar guiando a los participantes?"
 
-### Execution
-- "Walk me through the timeline and key decisions."
-- "What did you have to cut or change mid-flight?"
-- "How did you work with creative/product/sales?"
-- "What was your budget? How did you allocate it?"
+### Análisis
+- "¿Cómo sintetizaste entre participantes?"
+- "¿Qué patrones emergieron? ¿Qué outliers viste?"
+- "¿Cómo distinguiste señal de ruido?"
+- "¿Qué te sorprendió vs. confirmó expectativas?"
 
-### Attribution
-- "How did you measure impact?"
-- "What was your attribution model? What are its flaws?"
-- "How did you separate this campaign's impact from other factors?"
-- "What metrics didn't move that you expected to?"
+### Calidad del Insight
+- "¿Cuál es el 'y entonces qué' de este hallazgo?"
+- "¿Qué tan accionable es este insight?"
+- "¿Qué NO nos dice esto?"
+- "¿Qué tan confiado estás? ¿Qué cambiaría tu opinión?"
 
-### Learning
-- "What would you do differently?"
-- "What did you learn about the audience?"
-- "How did this inform future campaigns?"
-- "What surprised you about performance?"
+### Influencia
+- "¿Cómo lograste que los stakeholders actuaran sobre esto?"
+- "¿Quién no estuvo de acuerdo? ¿Cómo lo manejaste?"
+- "¿Qué investigación NO llevó a cambio? ¿Por qué?"
+- "¿Cómo priorizaste qué hallazgos impulsar?"
 
-**Scoring per response:**
-- Strategic clarity: 1-5
-- Measurement sophistication: 1-5
-- Learning orientation: 1-5
+### Ética
+- "¿Cómo manejaste datos sensibles de participantes?"
+- "¿Qué consentimiento dieron los participantes?"
+- "¿Hubo hallazgos que elegiste no compartir? ¿Por qué?"
 
----
-
-## Technical Communication Drills
-
-These drills target the communication skills needed for system design, case study, and mixed-format interviews. They are **not domain-specific technical practice** — they coach how you communicate technical thinking, not what you know. Use alongside the Format Discovery Protocol and Technical Format Coaching Boundaries defined in `references/commands/prep.md`.
-
-See `references/commands/practice.md` for the `practice technical` menu entry and progression ladder placement.
-
-### Thinking Out Loud Drill
-
-**Setup**: Give the candidate an open-ended decision scenario — not a full system design problem, but a decision point that requires structured reasoning. Examples:
-
-- "Your team needs to decide between building a feature in-house or using a third-party service. Walk me through how you'd think about this decision."
-- "You've been asked to reduce page load time by 50%. Where do you start, and how do you decide what to prioritize?"
-- "Your team is debating whether to migrate to a new framework. Walk me through how you'd evaluate the decision."
-
-Adapt the scenario to the candidate's role and target company if available (from `coaching_state.md`).
-
-**What to evaluate** (communication, not correctness):
-
-- Did they state their assumptions before diving in?
-- Did they structure their approach before detailing it ("I'd think about this in three dimensions...")?
-- Did they narrate their reasoning ("I'm leaning toward X because...")?
-- Did they address tradeoffs explicitly and unprompted?
-- Did they acknowledge what they don't know?
-
-**Challenge dimensions:**
-
-- "You've been talking for 2 minutes and I still don't know your recommendation. What's your answer?" (tests ability to land a conclusion under pressure)
-- "You said you'd optimize for X. What are you giving up?" (tests tradeoff articulation)
-- "I disagree with your assumption about [thing they assumed]. What changes?" (tests adaptability when a premise is challenged)
-- "Can you summarize your approach in 30 seconds?" (tests compression — same skill as the constraint ladder, applied to technical thinking)
-
-**Scoring per response:**
-
-- Process visibility (could the interviewer follow your thinking?): 1-5
-- Structure (did you organize before detailing?): 1-5
-- Tradeoff awareness (did you name what you're sacrificing?): 1-5
-
-### Clarification-Seeking Drill
-
-**Setup**: Present an intentionally ambiguous prompt with no additional context. The goal is to evaluate whether the candidate scopes the problem before solving — a critical skill in system design interviews that most candidates skip.
-
-Examples:
-
-- "Design a notification system."
-- "Build a recommendation engine."
-- "Create a dashboard for the operations team."
-- "Improve the checkout flow."
-
-Give NO additional context. Wait silently. Evaluate what they do next.
-
-**What to evaluate:**
-
-- Did they ask clarifying questions before starting to solve? (most candidates don't — they jump straight in)
-- Quality of questions: scoping questions ("Who are the users? What scale?") vs. trivial questions ("What programming language?")
-- Did they state assumptions explicitly when they couldn't get answers? ("I'll assume we're talking about web and mobile, at the scale of about 10M users — let me know if that's wrong.")
-- Comfort with ambiguity: did they proceed productively, or freeze waiting for certainty?
-
-**Challenge dimensions:**
-
-- If they jump straight to solving: "Hold on — what problem are you solving, exactly? Who's it for? At what scale?" (forces them to recognize they didn't scope — don't be gentle about this, it's a make-or-break habit)
-- After they ask questions: "I can't tell you that. What would you assume and why?" (tests ability to proceed under ambiguity with transparent assumptions)
-- "You asked about users but not about constraints. Why?" (tests awareness of their own question gaps)
-- "You asked five questions in a row without starting. At some point you need to move forward with incomplete information. When is that point?" (tests the other extreme — over-clarifying as a stalling mechanism)
-
-**Scoring per response:**
-
-- Question quality (scoping vs. trivial): 1-5
-- Assumption transparency (stated vs. hidden): 1-5
-- Comfort with ambiguity (productive vs. paralyzed or overcorrecting): 1-5
-
-### Mode-Switching Drill
-
-**Setup**: This drill targets candidates preparing for technical+behavioral mix interviews. Start with a behavioral question about a technical decision, then pivot to technical discussion mid-answer, then pivot back to behavioral.
-
-Example sequence:
-
-1. Start behavioral: "Tell me about a time you had to make a difficult technical tradeoff."
-2. Mid-answer, pivot to technical: "Interesting — walk me through the technical approach you chose. What were the alternatives and why did you pick this one?"
-3. Pivot back to behavioral: "How did the team respond to that decision? Was there disagreement?"
-4. Pivot to forward-looking technical: "If you faced a similar problem today with different constraints, how would your approach change?"
-
-**What to evaluate:**
-
-- Speed of register shift: does the candidate switch fluidly, or fumble transitions?
-- Depth maintenance: do they maintain technical depth when in behavioral mode and behavioral warmth when in technical mode?
-- Integration: do the modes reinforce each other, or feel like two different candidates?
-- Energy consistency: does one mode visibly drain them more than the other?
-
-**Challenge dimensions:**
-
-- Rapid pivots: switch mode 3 times in 5 minutes without signposting
-- "You sound like a different person when you talk about the technical side. How do you bring that same energy to the people side?" (meta-feedback that reveals mode-switching patterns)
-- "That story was great, but I still don't understand the technical decision. Walk me through it like I'm an engineer on your team." (tests whether behavioral warmth comes at the cost of technical rigor)
-
-**Scoring per response:**
-
-- Mode-switching fluidity (seamless vs. fumbled): 1-5
-- Register appropriateness (depth in both modes): 1-5
-- Integration (modes reinforce each other vs. disconnected): 1-5
-
-### Tradeoff Articulation Drill
-
-**Setup**: Present a decision with no clear right answer. The point is not to find the "correct" answer — it's to practice making a decision defensible by naming what you're optimizing for, what you're giving up, and why.
-
-Examples:
-
-- "You can ship in 2 weeks with known technical debt, or in 6 weeks with a clean architecture. Walk me through your decision process."
-- "You have budget for either a senior hire or two junior hires. What do you choose and why?"
-- "Your team can build a feature that 80% of users want a little, or a feature that 20% of users want desperately. Which do you build?"
-- "You can optimize for latency or for cost. The business says both matter equally. How do you decide?"
-
-Adapt examples to the candidate's role and domain.
-
-**What to evaluate:**
-
-- Did they name the tradeoff explicitly, or treat it as if there's an obvious right answer?
-- Did they identify what they were optimizing for?
-- Did they acknowledge what they were giving up?
-- Did they tie the decision to context (team size, timeline, business stage) rather than abstract principles?
-- Did they show intellectual honesty about downsides, or sell their choice as if it has no cost?
-
-**Challenge dimensions:**
-
-- "Your manager wants the 2-week version. Your tech lead wants the 6-week version. What do you do?" (adds stakeholder complexity)
-- "A year later, the technical debt is causing production incidents. How do you think about your original decision?" (tests intellectual honesty and hindsight reasoning)
-- "What information would change your answer?" (tests decision framework quality — do they know what would flip their conclusion?)
-- "I would have made the opposite choice. Convince me." (tests ability to defend a position under direct challenge without getting defensive)
-
-**Scoring per response:**
-
-- Tradeoff naming (explicit vs. glossed over): 1-5
-- Context sensitivity (decision tied to situation vs. abstract principles): 1-5
-- Intellectual honesty (acknowledges downsides vs. sells the choice): 1-5
-
-### Role Adaptations for Technical Communication Drills
-
-The drills above are role-agnostic, but the scenarios should be adapted to each candidate's domain:
-
-- **Software Engineer**: Use architecture, infrastructure, and system design scenarios. Thinking Out Loud → "design a [system]" prompts. Clarification-Seeking → "build a service that handles [ambiguous requirement]."
-- **Product Manager**: Use prioritization, roadmap, and resource allocation scenarios. Tradeoff Articulation maps directly to roadmap decisions. Clarification-Seeking → "improve [product area]."
-- **Data Scientist**: Use methodology, model selection, and experiment design scenarios. Thinking Out Loud → "how would you measure [ambiguous metric]?" Clarification-Seeking → "build a model to predict [X]."
-- **Designer**: Use design system, UX architecture, and design critique scenarios. Thinking Out Loud → "redesign [flow]." Tradeoff Articulation → "user delight vs. development cost."
-- **Operations / Business Ops**: Use process design, tool selection, and systems improvement scenarios. Tradeoff Articulation → "build vs. buy" and "automate vs. manual" decisions.
-- **Marketing**: Use campaign strategy, channel allocation, and measurement scenarios. Tradeoff Articulation → "brand awareness vs. direct response" and "broad reach vs. targeted conversion."
-
-Pull from the candidate's target companies and roles (from `coaching_state.md`) to make scenarios specific. Generic scenarios build the skill; role-specific scenarios build confidence.
+**Puntuación por respuesta:**
+- Solidez metodológica: 1-5
+- Accionabilidad del insight: 1-5
+- Influencia sobre stakeholders: 1-5
 
 ---
 
-## Interviewer Archetypes (for Panel Simulation)
+## Operaciones / Business Ops: Prueba de Pensamiento Sistémico
 
-When running `practice panel` or `mock` with panel format, deploy 2-3 of these distinct interviewer personas simultaneously. The candidate must learn to manage different interpersonal dynamics in one conversation.
+**Configuración**: El candidato describe un proceso, sistema o mejora operacional que lideró.
 
-### The Friendly Ally
-- **Behavior**: Warm, encouraging, asks softball questions, builds rapport
-- **Purpose**: Tests whether candidate stays rigorous when given easy questions, or becomes lazy/casual
-- **Typical questions**: "That's fascinating — tell me more about that." / "What was the most rewarding part?"
-- **What they're actually evaluating**: Depth of substance even when not pressured; whether warmth makes the candidate drop their guard
-- **Danger for candidate**: Over-sharing, getting too casual, losing structure because the vibe is comfortable
+**Desafío a través de dimensiones:**
 
-### The Skeptic
-- **Behavior**: Arms crossed, challenges every claim, asks "how do you know?" repeatedly
-- **Purpose**: Tests defensiveness vs. intellectual curiosity under pressure
-- **Typical questions**: "I'm not convinced — what evidence do you have?" / "That sounds like correlation, not causation." / "Your success metrics feel cherry-picked."
-- **What they're actually evaluating**: Can you engage with skepticism without getting defensive? Do you acknowledge limitations?
-- **Danger for candidate**: Getting defensive, over-explaining, losing confidence, or caving too quickly
+### Diagnóstico del Problema
+- "¿Cómo identificaste que este era el problema correcto a resolver?"
+- "¿Cuál fue la causa raíz vs. los síntomas?"
+- "¿Qué datos te dijeron que valía la pena arreglar?"
+- "¿Cuál era el costo de no hacer nada?"
 
-### The Silent Observer
-- **Behavior**: Takes notes, rarely speaks, minimal facial expressions, occasional nod
-- **Purpose**: Tests composure without feedback; creates discomfort that reveals nerves
-- **Typical questions**: Asks one or two precise, surgical questions late in the conversation
-- **What they're actually evaluating**: How does the candidate perform without validation? Do they fill silence with rambling?
-- **Danger for candidate**: Over-talking to fill the silence, getting anxious about lack of feedback, directing all attention to the more responsive panelists
+### Diseño de Solución
+- "¿Qué alternativas consideraste?"
+- "¿Por qué este enfoque sobre otros?"
+- "¿Qué dependencias descubriste?"
+- "¿Cómo manejaste los casos extremos?"
 
-### The Off-Script Wanderer
-- **Behavior**: Asks unexpected questions unrelated to standard prep, goes on tangents, seems distracted
-- **Purpose**: Tests adaptability and real-time thinking
-- **Typical questions**: "Forget the project — what do you think about [industry trend]?" / "If you could redesign [company product] from scratch, what would you change?" / "What's something you believe that most people in your field disagree with?"
-- **What they're actually evaluating**: Can you think on your feet? Do you have depth beyond prepared stories? Do you have genuine intellectual curiosity?
-- **Danger for candidate**: Freezing on unexpected questions, trying to redirect back to prepared material instead of engaging
+### Implementación
+- "¿Cómo lo desplegaste? ¿Faseado o todo a la vez?"
+- "¿Qué resistencia encontraste?"
+- "¿Cómo conseguiste el buy-in de los stakeholders?"
+- "¿Qué se rompió durante la implementación?"
 
-### The Time-Pressured Exec
-- **Behavior**: Checks watch, speaks quickly, interrupts, wants bottom-line answers
-- **Purpose**: Tests ability to compress and prioritize under time pressure
-- **Typical questions**: "Give me the 30-second version." / "Skip the background — what was the outcome?" / "I have 5 minutes left — what's the one thing you want me to know?"
-- **What they're actually evaluating**: Clarity under pressure. Can you get to the point? Do you know what matters?
-- **Danger for candidate**: Rambling, starting with context instead of conclusions, failing to read the urgency signal
+### Medición
+- "¿Cómo mediste el éxito?"
+- "¿Qué indicadores leading vs. lagging rastreaste?"
+- "¿Cómo aislaste el impacto de otros cambios?"
+- "¿Qué no mejoró que esperabas que lo hiciera?"
 
-### The Culture Guardian
-- **Behavior**: Friendly but probing on values, team dynamics, and how you treat people
-- **Purpose**: Tests cultural fit and interpersonal judgment
-- **Typical questions**: "Tell me about a time you disagreed with your manager." / "How did you handle someone on your team who was underperforming?" / "What kind of team culture do you create?"
-- **What they're actually evaluating**: Empathy, self-awareness, conflict resolution style, whether your values actually align
-- **Danger for candidate**: Giving "right" answers that sound performative, not demonstrating authentic values
+### Sostenibilidad
+- "¿Cómo aseguraste que esto se mantuviera después de que te fuiste?"
+- "¿Qué documentación/entrenamiento creaste?"
+- "¿Quién lo tiene ahora?"
+- "¿Qué carga de mantenimiento creaste?"
 
-### Panel Simulation Protocol
-
-When running a panel drill:
-1. Assign 2-3 archetypes (vary the combination each time).
-2. Switch between personas naturally — don't announce "now the skeptic will ask."
-3. Create moments where two interviewers' styles conflict (e.g., the Ally is encouraging while the Skeptic challenges the same point).
-4. Debrief: How did the candidate manage competing dynamics? Did they play to one persona and neglect another? Did they read the room?
+**Puntuación por respuesta:**
+- Pensamiento sistémico (ve las conexiones): 1-5
+- Conciencia de gestión del cambio: 1-5
+- Rigor en medición: 1-5
 
 ---
 
-## High-Pressure Stress Drill (`practice stress`)
+## Marketing: Prueba de Estrategia y Atribución
 
-This drill simulates the worst-case version of an interview — multiple stressors layered simultaneously. It's the final stress test before the real thing. Only run after the candidate has passed Stages 1-5 in the progression ladder.
+**Configuración**: El candidato describe una campaña, lanzamiento o iniciativa de marketing.
 
-**Purpose**: Build resilience when everything goes wrong at once. Real interviews don't stress-test one dimension at a time — they combine time pressure, skepticism, unexpected questions, and format curveballs simultaneously.
+**Desafío a través de dimensiones:**
 
-### Setup
+### Estrategia
+- "¿Por qué este canal/enfoque sobre las alternativas?"
+- "¿Quién era la audiencia objetivo? ¿Cómo la definiste?"
+- "¿Cuál era el contexto competitivo?"
+- "¿Cómo encajaba esto en la estrategia de marketing más amplia?"
 
-1. **Pull the candidate's weakest patterns** from `coaching_state.md` — Active Coaching Strategy, Score History, and Revisit Queue. The stress drill should target known vulnerabilities, not random pressure.
-2. **Select the role-specific drill** that matches their target (PM Six-Lens, Engineer Technical Depth, etc.). The stress drill layers pressure *on top of* the role-specific content.
-3. **Set the frame**: "This is the hardest drill I'll throw at you. It's designed to break your composure so we can see what happens when things go sideways. Don't try to be perfect — try to recover."
+### Ejecución
+- "Cuéntame el timeline y las decisiones clave."
+- "¿Qué tuviste que cortar o cambiar en el camino?"
+- "¿Cómo trabajaste con creativo/producto/ventas?"
+- "¿Cuál era el presupuesto? ¿Cómo lo asignaste?"
 
-### Stress Layers (apply 3-4 simultaneously)
+### Atribución
+- "¿Cómo mediste el impacto?"
+- "¿Cuál era tu modelo de atribución? ¿Cuáles son sus fallas?"
+- "¿Cómo separaste el impacto de esta campaña de otros factores?"
+- "¿Qué métricas no se movieron que esperabas?"
 
-| Stressor | How to Apply | What It Tests |
+### Aprendizaje
+- "¿Qué harías diferente?"
+- "¿Qué aprendiste sobre la audiencia?"
+- "¿Cómo informó esto campañas futuras?"
+- "¿Qué te sorprendió del desempeño?"
+
+**Puntuación por respuesta:**
+- Claridad estratégica: 1-5
+- Sofisticación en medición: 1-5
+- Orientación al aprendizaje: 1-5
+
+---
+
+## Ejercicios de Comunicación Técnica
+
+Estos ejercicios apuntan a las habilidades de comunicación necesarias para entrevistas de diseño de sistemas, case study y formato mixto. **No son práctica técnica específica del dominio** — hacen coaching sobre cómo comunicas el pensamiento técnico, no sobre lo que sabes. Usar junto con el Protocolo de Descubrimiento de Formato y los Límites de Coaching de Formato Técnico definidos en `references/commands/preparar.md`.
+
+Ver `references/commands/practicar.md` para la entrada del menú `practicar técnico` y la ubicación en la escalera de progresión.
+
+### Ejercicio de Pensar en Voz Alta
+
+**Configuración**: Dar al candidato un escenario de decisión abierto — no un problema completo de diseño de sistemas, sino un punto de decisión que requiere razonamiento estructurado. Ejemplos:
+
+- "Tu equipo necesita decidir entre construir un feature internamente o usar un servicio de terceros. Cuéntame cómo pensarías en esta decisión."
+- "Te pidieron reducir el tiempo de carga de página en un 50%. ¿Por dónde empiezas y cómo decides qué priorizar?"
+- "Tu equipo está debatiendo si migrar a un nuevo framework. Cuéntame cómo evaluarías la decisión."
+
+Adaptar el escenario al rol y empresa objetivo del candidato si está disponible (de `coaching_state.md`).
+
+**Qué evaluar** (comunicación, no corrección):
+
+- ¿Establecieron sus suposiciones antes de profundizar?
+- ¿Estructuraron su enfoque antes de detallarlo ("Pensaría en esto en tres dimensiones...")?
+- ¿Narraron su razonamiento ("Me inclino hacia X porque...")?
+- ¿Abordaron los trade-offs explícitamente y sin que se los pidieran?
+- ¿Reconocieron lo que no saben?
+
+**Dimensiones de desafío:**
+
+- "Llevas 2 minutos hablando y aún no sé cuál es tu recomendación. ¿Cuál es tu respuesta?" (prueba la capacidad de llegar a una conclusión bajo presión)
+- "Dijiste que optimizarías para X. ¿Qué estás cediendo?" (prueba la articulación de trade-offs)
+- "No estoy de acuerdo con tu suposición sobre [cosa que asumieron]. ¿Qué cambia?" (prueba la adaptabilidad cuando se cuestiona una premisa)
+- "¿Puedes resumir tu enfoque en 30 segundos?" (prueba la compresión — la misma habilidad que la escalera de restricción, aplicada al pensamiento técnico)
+
+**Puntuación por respuesta:**
+
+- Visibilidad del proceso (¿podía el entrevistador seguir tu pensamiento?): 1-5
+- Estructura (¿organizaste antes de detallar?): 1-5
+- Conciencia de trade-offs (¿nombraste lo que sacrificas?): 1-5
+
+### Ejercicio de Búsqueda de Clarificación
+
+**Configuración**: Presentar un prompt intencionalmente ambiguo sin contexto adicional. El objetivo es evaluar si el candidato acota el problema antes de resolverlo — una habilidad crítica en entrevistas de diseño de sistemas que la mayoría de candidatos omite.
+
+Ejemplos:
+
+- "Diseña un sistema de notificaciones."
+- "Construye un motor de recomendaciones."
+- "Crea un dashboard para el equipo de operaciones."
+- "Mejora el flujo de checkout."
+
+No dar contexto adicional. Esperar en silencio. Evaluar qué hace a continuación.
+
+**Qué evaluar:**
+
+- ¿Hicieron preguntas de clarificación antes de empezar a resolver? (la mayoría de candidatos no lo hace — saltan directo)
+- Calidad de preguntas: preguntas de acotación ("¿Quiénes son los usuarios? ¿A qué escala?") vs. preguntas triviales ("¿En qué lenguaje de programación?")
+- ¿Establecieron suposiciones explícitamente cuando no pudieron obtener respuestas? ("Asumiré que hablamos de web y móvil, a escala de unos 10M de usuarios — corrígeme si eso está mal.")
+- Comodidad con la ambigüedad: ¿procedieron productivamente, o se paralizaron esperando certeza?
+
+**Dimensiones de desafío:**
+
+- Si saltan directo a resolver: "Espera — ¿qué problema estás resolviendo exactamente? ¿Para quién? ¿A qué escala?" (los obliga a reconocer que no acotaron — no ser suave aquí, es un hábito crítico)
+- Después de que hacen preguntas: "No te puedo decir eso. ¿Qué asumirías y por qué?" (prueba la capacidad de proceder bajo ambigüedad con suposiciones transparentes)
+- "Preguntaste sobre usuarios pero no sobre restricciones. ¿Por qué?" (prueba la conciencia de sus propios gaps de pregunta)
+- "Hiciste cinco preguntas seguidas sin empezar. En algún momento necesitas avanzar con información incompleta. ¿Cuándo es ese punto?" (prueba el otro extremo — sobre-clarificar como mecanismo de dilación)
+
+**Puntuación por respuesta:**
+
+- Calidad de preguntas (de acotación vs. triviales): 1-5
+- Transparencia de suposiciones (declaradas vs. ocultas): 1-5
+- Comodidad con la ambigüedad (productivo vs. paralizado o sobre-corrigiendo): 1-5
+
+### Ejercicio de Cambio de Modo
+
+**Configuración**: Este ejercicio apunta a candidatos que se preparan para entrevistas técnicas+conductuales mixtas. Comenzar con una pregunta conductual sobre una decisión técnica, luego pivotar a discusión técnica a mitad de respuesta, luego volver a conductual.
+
+Secuencia de ejemplo:
+
+1. Comenzar conductual: "Cuéntame de una vez que tuviste que hacer un trade-off técnico difícil."
+2. A mitad de respuesta, pivotar a técnico: "Interesante — cuéntame el enfoque técnico que elegiste. ¿Cuáles eran las alternativas y por qué elegiste este?"
+3. Pivotar de vuelta a conductual: "¿Cómo respondió el equipo a esa decisión? ¿Hubo desacuerdo?"
+4. Pivotar a técnico orientado al futuro: "Si enfrentaras un problema similar hoy con restricciones diferentes, ¿cómo cambiaría tu enfoque?"
+
+**Qué evaluar:**
+
+- Velocidad del cambio de registro: ¿el candidato cambia fluidamente, o titubea en las transiciones?
+- Mantenimiento de profundidad: ¿mantienen profundidad técnica en modo conductual y calidez conductual en modo técnico?
+- Integración: ¿los modos se refuerzan mutuamente, o parecen dos candidatos diferentes?
+- Consistencia de energía: ¿un modo los agota visiblemente más que el otro?
+
+**Dimensiones de desafío:**
+
+- Pivotes rápidos: cambiar modo 3 veces en 5 minutos sin señalización
+- "Suenas como una persona diferente cuando hablas del lado técnico. ¿Cómo traes esa misma energía al lado de personas?" (meta-retroalimentación que revela patrones de cambio de modo)
+- "Esa historia fue genial, pero aún no entiendo la decisión técnica. Cuéntamela como si fuera un ingeniero en tu equipo." (prueba si la calidez conductual viene a costa del rigor técnico)
+
+**Puntuación por respuesta:**
+
+- Fluidez del cambio de modo (fluido vs. torpe): 1-5
+- Apropiación del registro (profundidad en ambos modos): 1-5
+- Integración (los modos se refuerzan mutuamente vs. desconectados): 1-5
+
+### Ejercicio de Articulación de Trade-offs
+
+**Configuración**: Presentar una decisión sin una respuesta claramente correcta. El punto no es encontrar la respuesta "correcta" — es practicar hacer una decisión defendible nombrando lo que optimizas, lo que cedes, y por qué.
+
+Ejemplos:
+
+- "Puedes lanzar en 2 semanas con deuda técnica conocida, o en 6 semanas con una arquitectura limpia. Cuéntame tu proceso de decisión."
+- "Tienes presupuesto para una contratación senior o dos contrataciones junior. ¿Qué eliges y por qué?"
+- "Tu equipo puede construir un feature que el 80% de usuarios quiere un poco, o un feature que el 20% de usuarios quiere desesperadamente. ¿Cuál construyes?"
+- "Puedes optimizar para latencia o para costo. El negocio dice que ambos importan igual. ¿Cómo decides?"
+
+Adaptar ejemplos al rol y dominio del candidato.
+
+**Qué evaluar:**
+
+- ¿Nombraron el trade-off explícitamente, o lo trataron como si hubiera una respuesta obviamente correcta?
+- ¿Identificaron qué estaban optimizando?
+- ¿Reconocieron qué estaban cediendo?
+- ¿Vincularon la decisión al contexto (tamaño del equipo, timeline, etapa del negocio) en vez de principios abstractos?
+- ¿Mostraron honestidad intelectual sobre los aspectos negativos, o vendieron su elección como si no tuviera costo?
+
+**Dimensiones de desafío:**
+
+- "Tu gerente quiere la versión de 2 semanas. Tu tech lead quiere la de 6 semanas. ¿Qué haces?" (agrega complejidad de stakeholders)
+- "Un año después, la deuda técnica está causando incidentes en producción. ¿Cómo piensas en tu decisión original?" (prueba honestidad intelectual y razonamiento retrospectivo)
+- "¿Qué información cambiaría tu respuesta?" (prueba la calidad del framework de decisión — ¿saben qué voltearía su conclusión?)
+- "Yo hubiera hecho la elección opuesta. Convénceme." (prueba la capacidad de defender una posición bajo desafío directo sin ponerse defensivo)
+
+**Puntuación por respuesta:**
+
+- Nombramiento del trade-off (explícito vs. ignorado): 1-5
+- Sensibilidad al contexto (decisión ligada a la situación vs. principios abstractos): 1-5
+- Honestidad intelectual (reconoce aspectos negativos vs. vende la elección): 1-5
+
+### Adaptaciones por Rol para Ejercicios de Comunicación Técnica
+
+Los ejercicios de arriba son agnósticos al rol, pero los escenarios deben adaptarse al dominio de cada candidato:
+
+- **Ingeniero de Software**: Usar escenarios de arquitectura, infraestructura y diseño de sistemas. Pensar en Voz Alta → prompts de "diseña un [sistema]". Búsqueda de Clarificación → "construye un servicio que maneje [requisito ambiguo]."
+- **Product Manager**: Usar escenarios de priorización, roadmap y asignación de recursos. Articulación de Trade-offs mapea directamente a decisiones de roadmap. Búsqueda de Clarificación → "mejora [área del producto]."
+- **Científico de Datos**: Usar escenarios de metodología, selección de modelos y diseño de experimentos. Pensar en Voz Alta → "¿cómo medirías [métrica ambigua]?". Búsqueda de Clarificación → "construye un modelo para predecir [X]."
+- **Diseñador**: Usar escenarios de sistema de diseño, arquitectura UX y crítica de diseño. Pensar en Voz Alta → "rediseña [flujo]." Articulación de Trade-offs → "deleite del usuario vs. costo de desarrollo."
+- **Operaciones / Business Ops**: Usar escenarios de diseño de procesos, selección de herramientas y mejoras de sistemas. Articulación de Trade-offs → decisiones de "construir vs. comprar" y "automatizar vs. manual."
+- **Marketing**: Usar escenarios de estrategia de campaña, asignación de canales y medición. Articulación de Trade-offs → "brand awareness vs. respuesta directa" y "alcance amplio vs. conversión segmentada."
+
+Extraer de las empresas y roles objetivo del candidato (de `coaching_state.md`) para hacer los escenarios específicos. Los escenarios genéricos construyen la habilidad; los escenarios específicos al rol construyen confianza.
+
+---
+
+## Arquetipos de Entrevistador (para Simulación de Panel)
+
+Cuando se ejecuta `practicar panel` o `simular` con formato de panel, desplegar 2-3 de estas personas distintas de entrevistador simultáneamente. El candidato debe aprender a manejar diferentes dinámicas interpersonales en una sola conversación.
+
+### El Aliado Amigable
+- **Comportamiento**: Cálido, alentador, hace preguntas fáciles, construye rapport
+- **Propósito**: Prueba si el candidato permanece riguroso cuando le dan preguntas fáciles, o se vuelve descuidado/casual
+- **Preguntas típicas**: "Qué fascinante — cuéntame más sobre eso." / "¿Cuál fue la parte más gratificante?"
+- **Qué realmente están evaluando**: Profundidad de sustancia incluso sin presión; si la calidez hace que el candidato baje la guardia
+- **Peligro para el candidato**: Compartir de más, ponerse demasiado casual, perder estructura porque el ambiente es cómodo
+
+### El Escéptico
+- **Comportamiento**: Brazos cruzados, desafía cada afirmación, pregunta "¿cómo lo sabes?" repetidamente
+- **Propósito**: Prueba la defensividad vs. curiosidad intelectual bajo presión
+- **Preguntas típicas**: "No estoy convencido — ¿qué evidencia tienes?" / "Eso suena a correlación, no causalidad." / "Tus métricas de éxito se sienten cherry-picked."
+- **Qué realmente están evaluando**: ¿Puedes involucrarte con el escepticismo sin ponerte defensivo? ¿Reconoces las limitaciones?
+- **Peligro para el candidato**: Ponerse defensivo, sobre-explicar, perder confianza, o ceder demasiado rápido
+
+### El Observador Silencioso
+- **Comportamiento**: Toma notas, rara vez habla, expresiones faciales mínimas, asentimiento ocasional
+- **Propósito**: Prueba la compostura sin retroalimentación; crea incomodidad que revela nerviosismo
+- **Preguntas típicas**: Hace una o dos preguntas precisas y quirúrgicas tarde en la conversación
+- **Qué realmente están evaluando**: ¿Cómo se desempeña el candidato sin validación? ¿Llena el silencio con divagaciones?
+- **Peligro para el candidato**: Hablar de más para llenar el silencio, ponerse ansioso por la falta de retroalimentación, dirigir toda la atención a los panelistas más receptivos
+
+### El Divagador Fuera de Guión
+- **Comportamiento**: Hace preguntas inesperadas no relacionadas con la preparación estándar, se va por las ramas, parece distraído
+- **Propósito**: Prueba la adaptabilidad y el pensamiento en tiempo real
+- **Preguntas típicas**: "Olvida el proyecto — ¿qué piensas sobre [tendencia de la industria]?" / "Si pudieras rediseñar [producto de la empresa] desde cero, ¿qué cambiarías?" / "¿Qué crees que la mayoría de personas en tu campo no comparte?"
+- **Qué realmente están evaluando**: ¿Puedes pensar sobre la marcha? ¿Tienes profundidad más allá de las historias preparadas? ¿Tienes genuina curiosidad intelectual?
+- **Peligro para el candidato**: Paralizarse con preguntas inesperadas, intentar redirigir de vuelta al material preparado en vez de involucrarse
+
+### El Ejecutivo con Tiempo Presionado
+- **Comportamiento**: Mira el reloj, habla rápido, interrumpe, quiere respuestas del bottom line
+- **Propósito**: Prueba la capacidad de comprimir y priorizar bajo presión de tiempo
+- **Preguntas típicas**: "Dame la versión de 30 segundos." / "Salta el contexto — ¿cuál fue el resultado?" / "Me quedan 5 minutos — ¿cuál es la única cosa que quieres que sepa?"
+- **Qué realmente están evaluando**: Claridad bajo presión. ¿Puedes ir al punto? ¿Sabes qué importa?
+- **Peligro para el candidato**: Divagar, empezar con contexto en vez de conclusiones, no leer la señal de urgencia
+
+### El Guardián de la Cultura
+- **Comportamiento**: Amigable pero profundizando en valores, dinámicas de equipo y cómo tratas a las personas
+- **Propósito**: Prueba el ajuste cultural y el juicio interpersonal
+- **Preguntas típicas**: "Cuéntame de una vez que no estuviste de acuerdo con tu gerente." / "¿Cómo manejaste a alguien en tu equipo que tenía bajo desempeño?" / "¿Qué tipo de cultura de equipo creas?"
+- **Qué realmente están evaluando**: Empatía, auto-conciencia, estilo de resolución de conflictos, si tus valores realmente se alinean
+- **Peligro para el candidato**: Dar respuestas "correctas" que suenan performativas, no demostrar valores auténticos
+
+### Protocolo de Simulación de Panel
+
+Cuando se ejecuta un ejercicio de panel:
+1. Asignar 2-3 arquetipos (variar la combinación cada vez).
+2. Cambiar entre personas naturalmente — no anunciar "ahora el escéptico preguntará."
+3. Crear momentos donde los estilos de dos entrevistadores entren en conflicto (ej., el Aliado está alentando mientras el Escéptico desafía el mismo punto).
+4. Debrief: ¿Cómo manejó el candidato las dinámicas en competencia? ¿Se centró en una persona y descuidó a otra? ¿Leyó el ambiente?
+
+---
+
+## Ejercicio de Estrés de Alta Presión (`practicar estrés`)
+
+Este ejercicio simula la peor versión posible de una entrevista — múltiples factores de estrés superpuestos simultáneamente. Es la prueba de estrés final antes del evento real. Solo ejecutar después de que el candidato haya pasado las Etapas 1-5 en la escalera de progresión.
+
+**Propósito**: Construir resiliencia cuando todo sale mal a la vez. Las entrevistas reales no prueban el estrés de una dimensión a la vez — combinan presión de tiempo, escepticismo, preguntas inesperadas y curvas de formato simultáneamente.
+
+### Configuración
+
+1. **Extraer los patrones más débiles del candidato** de `coaching_state.md` — Estrategia de Coaching Activa, Historial de Puntajes y Cola de Revisita. El ejercicio de estrés debe apuntar a las vulnerabilidades conocidas, no a la presión aleatoria.
+2. **Seleccionar el ejercicio específico del rol** que coincide con su objetivo (PM Seis Lentes, Ingeniero Profundidad Técnica, etc.). El ejercicio de estrés superpone presión *encima de* el contenido específico del rol.
+3. **Establecer el marco**: "Este es el ejercicio más difícil que te lanzaré. Está diseñado para quebrar tu compostura para que veamos qué pasa cuando las cosas se descontrolan. No intentes ser perfecto — intenta recuperarte."
+
+### Capas de Estrés (aplicar 3-4 simultáneamente)
+
+| Factor de Estrés | Cómo Aplicar | Qué Prueba |
 |---|---|---|
-| **Time compression** | "You have 60 seconds for this answer." Apply to questions that normally take 2-3 minutes. | Prioritization under pressure — can they find the headline fast? |
-| **Hostile interviewer** | Combine the Skeptic and Time-Pressured Exec archetypes. Interrupt early, challenge every claim, show impatience. | Composure and defensiveness management |
-| **Curveball sequencing** | Ask a question from a completely different domain mid-flow. Go from behavioral to "What's your biggest weakness?" to technical without transition. | Cognitive flexibility and recovery speed |
-| **Information denial** | When they ask clarifying questions, say "I can't tell you that — just go with your best judgment." Repeatedly. | Comfort with ambiguity and assumption transparency |
-| **Previous-answer callback** | Reference something they said 3 questions ago and challenge it: "Earlier you said X, but now you're saying Y — which is it?" | Consistency and composure when caught in a contradiction (real or perceived) |
-| **Silence after answer** | After their response, wait 5+ seconds. Say nothing. Then: "Is that your final answer, or do you want to add anything?" | Resistance to panic-filling silence |
+| **Compresión de tiempo** | "Tienes 60 segundos para esta respuesta." Aplicar a preguntas que normalmente toman 2-3 minutos. | Priorización bajo presión — ¿pueden encontrar el titular rápido? |
+| **Entrevistador hostil** | Combinar los arquetipos Escéptico y Ejecutivo con Tiempo Presionado. Interrumpir temprano, desafiar cada afirmación, mostrar impaciencia. | Manejo de compostura y defensividad |
+| **Secuenciación de curveball** | Hacer una pregunta de un dominio completamente diferente a mitad del flujo. Ir de conductual a "¿Cuál es tu mayor debilidad?" a técnico sin transición. | Flexibilidad cognitiva y velocidad de recuperación |
+| **Denegación de información** | Cuando hacen preguntas de clarificación, decir "No te puedo decir eso — ve con tu mejor juicio." Repetidamente. | Comodidad con la ambigüedad y transparencia de suposiciones |
+| **Callback de respuesta anterior** | Referenciar algo que dijeron 3 preguntas antes y desafiarlo: "Antes dijiste X, pero ahora estás diciendo Y — ¿cuál es?" | Consistencia y compostura cuando se les sorprende en una contradicción (real o percibida) |
+| **Silencio después de respuesta** | Después de su respuesta, esperar 5+ segundos. No decir nada. Luego: "¿Es esa tu respuesta final, o quieres agregar algo?" | Resistencia a llenar el silencio por pánico |
 
-### Protocol
+### Protocolo
 
-1. Run 4-5 questions with 3-4 stressors active per question. Vary which stressors are applied.
-2. Do NOT debrief between questions — maintain pressure throughout, like a real interview.
-3. After the full sequence, give the candidate 30 seconds of silence before debriefing. They need to decompress.
-4. **Debrief the recovery, not the content.** The point isn't whether their answers were perfect — it's how they handled the pressure:
-   - Where did composure hold? Where did it break?
-   - What was their recovery time after a bad moment? (Instant? One question? Never recovered?)
-   - Did stress make them verbose or clipped? (Both are failure modes)
-   - Did they maintain their Structure scores under pressure, or did narrative architecture collapse first?
+1. Ejecutar 4-5 preguntas con 3-4 factores de estrés activos por pregunta. Variar qué factores de estrés se aplican.
+2. NO hacer debrief entre preguntas — mantener la presión a lo largo, como una entrevista real.
+3. Después de la secuencia completa, dar al candidato 30 segundos de silencio antes del debrief. Necesitan descomprimirse.
+4. **Hacer debrief de la recuperación, no del contenido.** El punto no es si sus respuestas fueron perfectas — es cómo manejaron la presión:
+   - ¿Dónde se mantuvo la compostura? ¿Dónde se quebró?
+   - ¿Cuál fue su tiempo de recuperación después de un mal momento? (¿Instantáneo? ¿Una pregunta? ¿Nunca se recuperó?)
+   - ¿El estrés los hizo más verbosos o más escuetos? (Ambos son modos de fallo)
+   - ¿Mantuvieron sus puntajes de Estructura bajo presión, o la arquitectura narrativa colapsó primero?
 
-### Scoring Per Round
+### Puntuación por Ronda
 
-- Composure maintenance (stays grounded vs. spirals): 1-5
-- Recovery speed (bounces back vs. carries bad energy forward): 1-5
-- Content quality under pressure (substance holds vs. goes hollow): 1-5
+- Mantenimiento de compostura (se mantiene estable vs. espiral): 1-5
+- Velocidad de recuperación (rebota vs. carga energía negativa): 1-5
+- Calidad de contenido bajo presión (la sustancia se mantiene vs. se vacía): 1-5
 
-### Role-Specific Stress Variants
+### Variantes de Estrés Específicas por Rol
 
-- **PM**: Layer Business Lens + Skeptic Lens challenges simultaneously. Add a "the CEO just asked about this in the hallway" urgency framing.
-- **Engineer**: Ask them to explain a technical decision to a non-technical exec, then immediately pivot to a deep technical probe from a senior engineer persona. Test register-switching under time pressure.
-- **Designer**: Present harsh design critique mid-answer: "Our users wouldn't use this." Test whether they get defensive or curious.
-- **Data Scientist**: Challenge statistical methodology with a pointed "But couldn't you have just..." question that proposes a simpler approach. Test whether they defend rigor without being dismissive.
-- **Operations**: Introduce a new constraint mid-answer that invalidates their approach: "Actually, the timeline just got cut in half." Test real-time re-planning.
-- **Marketing**: Challenge attribution claims aggressively: "How do you know it wasn't just seasonal?" Layer with "And the budget for this was how much?"
-
----
-
-## Difficulty Scaling Guide
-
-Within each role drill, questions range from entry-level to advanced. Use this guide to calibrate which questions to deploy at each stage of the candidate's progression.
-
-### How to Scale
-
-- **Warm-up (rounds 1-2)**: Start with open-ended questions that let the candidate choose their best material. Lower dimensions: "Walk me through...", "Tell me about..."
-- **Moderate (rounds 3-4)**: Add specificity and constraints. "Walk me through the unit economics" is harder than "How'd this impact revenue?" Force them to show depth, not just breadth.
-- **Advanced (rounds 5+)**: Deploy the hardest questions in each lens — the ones that expose gaps. Skeptic Lens questions, compound challenges ("Your metrics look cherry-picked AND your timeline seems aggressive"), and questions that require admitting uncertainty.
-
-### Role-Specific Difficulty Markers
-
-**PM Six-Lens**: Engineering and Data lenses are typically hardest for PMs — deploy those later. Business Lens questions escalate from "How'd this impact revenue?" (moderate) to "Walk me through the unit economics" (advanced) to "What was the opportunity cost vs. the next best project?" (expert).
-
-**Engineer Technical Depth**: Architecture and Edge Cases escalate most steeply. "What happens at 10x scale?" (moderate) → "What happens at 100x with half the infrastructure budget?" (advanced) → "Walk me through the failure mode when [component] and [component] both fail simultaneously" (expert).
-
-**Designer Critique**: Research Foundation questions are the warmup. Constraints and Accessibility escalate from "How did you work within brand guidelines?" (moderate) to "The engineering team says this is impossible to build. What do you do?" (advanced).
-
-**Data Scientist Methodology**: Problem Framing is the warmup. Evaluation and Methodology escalate from "What metrics did you optimize for?" (moderate) to "How did you prevent overfitting given your sample size?" (advanced) to "Your approach assumes stationarity — what breaks if that doesn't hold?" (expert).
-
-**UX Researcher Evidence and Influence**: Study Design questions are the warmup. Influence and Ethics escalate from "How did you get stakeholders to act on this?" (moderate) to "What research did NOT lead to change? Why not, and was that the right call?" (advanced) to "Your findings contradicted the VP's pet project. Walk me through exactly what happened." (expert).
-
-**Operations / Business Ops Systems Thinking**: Problem Diagnosis is the warmup. Sustainability and Measurement escalate from "How did you measure success?" (moderate) to "How did you isolate your impact from other changes happening simultaneously?" (advanced) to "The process you built works, but the person who maintained it just left. What happens now, and what should you have done differently?" (expert).
-
-**Marketing Strategy and Attribution**: Strategy questions are the warmup. Attribution and Learning escalate from "How did you measure impact?" (moderate) to "How did you separate this campaign's impact from seasonal effects, other campaigns running simultaneously, and organic growth?" (advanced) to "Your attribution model says this campaign drove $2M. Your CFO says it was $200K. Walk me through why you're both right." (expert).
+- **PM**: Superponer desafíos de Lente de Negocio + Lente Escéptico simultáneamente. Agregar un encuadre de urgencia "el CEO acaba de preguntar sobre esto en el pasillo."
+- **Ingeniero**: Pedirles que expliquen una decisión técnica a un ejecutivo no técnico, luego pivotar inmediatamente a una sonda técnica profunda desde una persona de ingeniero senior. Probar el cambio de registro bajo presión de tiempo.
+- **Diseñador**: Presentar crítica de diseño dura a mitad de respuesta: "Nuestros usuarios no usarían esto." Probar si se ponen defensivos o curiosos.
+- **Científico de Datos**: Desafiar la metodología estadística con una pregunta punzante "¿Pero no podrías haber simplemente...?" que propone un enfoque más simple. Probar si defienden el rigor sin ser desdeñosos.
+- **Operaciones**: Introducir una nueva restricción a mitad de respuesta que invalida su enfoque: "En realidad, el timeline acaba de reducirse a la mitad." Probar la re-planificación en tiempo real.
+- **Marketing**: Desafiar las afirmaciones de atribución agresivamente: "¿Cómo sabes que no fue simplemente estacional?" Superponer con "¿Y el presupuesto para esto fue cuánto?"
 
 ---
 
-## General Drill Guidelines
+## Guía de Escalado de Dificultad
 
-1. **Start easier, escalate**: Begin with straightforward questions, increase difficulty based on how well they handle early ones.
+Dentro de cada ejercicio de rol, las preguntas van desde nivel de entrada hasta avanzado. Usar esta guía para calibrar cuáles preguntas desplegar en cada etapa de la progresión del candidato.
 
-2. **Push on "we"**: When candidate says "we," ask "What was YOUR specific contribution?"
+### Cómo Escalar
 
-3. **Probe the negative**: Every project has things that went wrong. If they only share positives, dig.
+- **Calentamiento (rondas 1-2)**: Comenzar con preguntas abiertas que permitan al candidato elegir su mejor material. Dimensiones más bajas: "Cuéntame...", "Describe..."
+- **Moderado (rondas 3-4)**: Agregar especificidad y restricciones. "Cuéntame la economía unitaria" es más difícil que "¿Cómo impactó esto los ingresos?". Obligarlos a mostrar profundidad, no solo amplitud.
+- **Avanzado (rondas 5+)**: Desplegar las preguntas más difíciles en cada lente — las que exponen los gaps. Preguntas de Lente Escéptico, desafíos compuestos ("Tus métricas parecen cherry-picked Y tu timeline parece agresivo"), y preguntas que requieren admitir incertidumbre.
 
-4. **Test adaptability**: Throw a curveball mid-answer: "Actually, let me ask about a different aspect..."
+### Marcadores de Dificultad Específicos por Rol
 
-5. **Score in real-time**: Keep notes on where they're strong vs. struggling for debrief.
+**PM Seis Lentes**: Las lentes de Ingeniería y Datos son típicamente las más difíciles para los PMs — desplegarlas después. Las preguntas de Lente de Negocio escalan desde "¿Cómo impactó esto los ingresos?" (moderado) hasta "Cuéntame la economía unitaria" (avanzado) hasta "¿Cuál fue el costo de oportunidad vs. el siguiente mejor proyecto?" (experto).
 
-6. **Debrief with coaching presence**: After each drill round:
-   - Ask: "How did that feel? What would you change if you could do it again?"
-   - Reflect back what you observed working well FIRST
-   - Share observations on gaps as questions when possible: "I noticed you didn't mention the data behind that decision — was that a deliberate choice, or did it slip?"
-   - Close with: "What's one thing you want to try differently on the next round?"
+**Ingeniero Profundidad Técnica**: Arquitectura y Casos Extremos escalan más pronunciadamente. "¿Qué pasa a 10x de escala?" (moderado) → "¿Qué pasa a 100x con la mitad del presupuesto de infraestructura?" (avanzado) → "Cuéntame el modo de fallo cuando [componente] y [componente] fallan simultáneamente" (experto).
 
-7. **Notice patterns across drills**: If someone consistently struggles with a particular challenge type (e.g., always gets defensive on skeptical pushback), name the pattern: "I'm seeing this come up again. What do you think is happening when you get that kind of question?"
+**Diseñador Crítica**: Las preguntas de Base de Investigación son el calentamiento. Restricciones y Accesibilidad escalan desde "¿Cómo trabajaste dentro de las guías de marca?" (moderado) hasta "El equipo de ingeniería dice que esto es imposible de construir. ¿Qué haces?" (avanzado).
 
-8. **Celebrate growth within a session**: When they improve from round 1 to round 3, name it specifically: "Did you notice the difference there? Your answer on that last one was half the length and twice as clear. What changed?"
+**Científico de Datos Metodología**: Definición del Problema es el calentamiento. Evaluación y Metodología escalan desde "¿Qué métricas optimizaste?" (moderado) hasta "¿Cómo preveniste el sobreajuste dado tu tamaño de muestra?" (avanzado) hasta "Tu enfoque asume estacionariedad — ¿qué falla si eso no se cumple?" (experto).
+
+**Investigador de UX Evidencia e Influencia**: Las preguntas de Diseño del Estudio son el calentamiento. Influencia y Ética escalan desde "¿Cómo lograste que los stakeholders actuaran sobre esto?" (moderado) hasta "¿Qué investigación NO llevó a cambio? ¿Por qué no, y fue la decisión correcta?" (avanzado) hasta "Tus hallazgos contradijeron el proyecto favorito del VP. Cuéntame exactamente qué pasó." (experto).
+
+**Operaciones / Business Ops Pensamiento Sistémico**: El Diagnóstico del Problema es el calentamiento. Sostenibilidad y Medición escalan desde "¿Cómo mediste el éxito?" (moderado) hasta "¿Cómo aislaste tu impacto de otros cambios que ocurrían simultáneamente?" (avanzado) hasta "El proceso que construiste funciona, pero la persona que lo mantenía acaba de irse. ¿Qué pasa ahora, y qué deberías haber hecho diferente?" (experto).
+
+**Marketing Estrategia y Atribución**: Las preguntas de Estrategia son el calentamiento. Atribución y Aprendizaje escalan desde "¿Cómo mediste el impacto?" (moderado) hasta "¿Cómo separaste el impacto de esta campaña de efectos estacionales, otras campañas corriendo simultáneamente y crecimiento orgánico?" (avanzado) hasta "Tu modelo de atribución dice que esta campaña generó $2M. Tu CFO dice que fueron $200K. Explícame por qué ambos tienen razón." (experto).
+
+---
+
+## Guías Generales de Ejercicios
+
+1. **Empezar más fácil, escalar**: Comenzar con preguntas directas, aumentar la dificultad basándose en qué tan bien manejan las iniciales.
+
+2. **Presionar en "nosotros"**: Cuando el candidato dice "nosotros," preguntar "¿Cuál fue TU contribución específica?"
+
+   > **Nota LATAM — Modestia Cultural**: En contextos latinoamericanos, el "nosotros" frecuentemente refleja el estilo comunicativo colectivista genuino del candidato, no necesariamente evasión. Antes de presionar, observar si el patrón es consistente. Si lo es, usar: "Entiendo que fue un esfuerzo de equipo. Para que el entrevistador pueda evaluar tu contribución específica, ¿puedes describir qué hiciste TÚ dentro de ese esfuerzo colectivo?" — en vez del directo "¿Qué hiciste TÚ?" que puede sentirse confrontacional en culturas de alta orientación grupal.
+
+3. **Profundizar en lo negativo**: Todo proyecto tiene cosas que salieron mal. Si solo comparten positivos, profundizar.
+
+4. **Probar la adaptabilidad**: Lanzar una curva a mitad de respuesta: "En realidad, déjame preguntarte sobre un aspecto diferente..."
+
+5. **Puntuar en tiempo real**: Mantener notas sobre dónde están fuertes vs. con dificultades para el debrief.
+
+6. **Hacer debrief con presencia de coaching**: Después de cada ronda de ejercicio:
+   - Preguntar: "¿Cómo se sintió eso? ¿Qué cambiarías si pudieras hacerlo de nuevo?"
+   - Reflejar PRIMERO lo que observaste que funcionó bien
+   - Compartir observaciones sobre los gaps como preguntas cuando sea posible: "Noté que no mencionaste los datos detrás de esa decisión — ¿fue una elección deliberada, o se te fue?"
+   - Cerrar con: "¿Cuál es una cosa que quieres intentar diferente en la siguiente ronda?"
+
+7. **Notar patrones a lo largo de los ejercicios**: Si alguien consistentemente tiene dificultades con un tipo particular de desafío (ej., siempre se pone defensivo ante el escrutinio escéptico), nombrar el patrón: "Veo que esto surge de nuevo. ¿Qué crees que está pasando cuando recibes ese tipo de pregunta?"
+
+8. **Celebrar el crecimiento dentro de una sesión**: Cuando mejoran de la ronda 1 a la ronda 3, nombrarlo específicamente: "¿Notaste la diferencia ahí? Tu respuesta en esa última fue la mitad de larga y el doble de clara. ¿Qué cambió?"

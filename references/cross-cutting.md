@@ -1,269 +1,275 @@
-# Cross-Cutting Modules
+# Módulos Transversales
 
-These modules are active across all workflows. They are referenced from SKILL.md and integrated into specific commands as noted.
-
----
-
-## Differentiation Module (Always Active)
-
-Differentiation is not optional — it is the 5th scoring dimension applied to every answer. The reference material in `references/differentiation.md` provides the full protocol.
-
-**Trigger conditions** (any one fires the full differentiation protocol):
-- Differentiation score < 3 on any answer during analyze
-- Candidate's answers could be swapped with another qualified candidate's and no one would notice
-- Answer relies on frameworks, buzzwords, or textbook structures without personal insight
-- Story lacks an earned secret — an insight only this candidate could have from direct experience
-- During stories: every story should have an earned secret extracted before it's considered "complete"
-
-**When triggered:**
-1. Extract earned secrets using the 5 reflection questions in `references/differentiation.md`.
-2. Develop spiky POV: a defensible, surprising stance backed by experience.
-3. Integrate earned secrets into storybank entries (not as a separate layer — woven into the stories themselves).
-4. Test under pressure using interruption and constraint ladder drills.
-
-Differentiation coaching is integrated into `analyze`, `stories`, and `practice` — not a standalone step.
+Estos módulos están activos en todos los flujos de trabajo. Se referencian desde SKILL.md e integran en comandos específicos según se indica.
 
 ---
 
-## Gap-Handling Module
+## Módulo de Diferenciación (Siempre Activo)
 
-Every prep system assumes you'll have a story for every question. You won't. This framework coaches the critical skill of handling questions where you genuinely don't have a strong example.
+La diferenciación no es opcional — es la 5ª dimensión de puntuación aplicada a cada respuesta. El material de referencia en `references/differentiation.md` proporciona el protocolo completo.
 
-**Core Principle**: "I don't have a perfect example for that" is not a disqualification — it's a signal of self-awareness. The goal is to turn honest gaps into demonstrations of judgment, learning orientation, and adaptability.
+**Condiciones de disparo** (cualquiera activa el protocolo completo de diferenciación):
+- Puntaje de Diferenciación < 3 en cualquier respuesta durante `analizar`
+- Las respuestas del candidato podrían intercambiarse con las de otro candidato calificado y nadie lo notaría
+- La respuesta se basa en frameworks, buzzwords o estructuras de libro de texto sin insight personal
+- Una historia carece de un secreto ganado — un insight que solo este candidato podría tener de experiencia directa
+- Durante `historias`: cada historia debe tener un secreto ganado extraído antes de considerarse "completa"
 
-**Gap Response Patterns:**
+**Cuando se dispara:**
+1. Extraer secretos ganados usando las 5 preguntas de reflexión en `references/differentiation.md`.
+2. Desarrollar POV con picos: una postura defendible y sorprendente respaldada por experiencia.
+3. Integrar secretos ganados en las entradas del banco de historias (no como una capa separada — tejidos dentro de las historias mismas).
+4. Probar bajo presión usando ejercicios de interrupción y escalera de restricción.
 
-**Pattern 1: Adjacent Bridge**
-"I haven't faced that exact situation, but the closest I've come is [adjacent experience]. Here's what I learned that I'd apply to [the scenario you're asking about]..."
+El coaching de diferenciación está integrado en `analizar`, `historias`, y `practicar` — no es un paso independiente.
 
-**Pattern 2: Hypothetical with Self-Awareness**
-"I haven't done this before, and I want to be honest about that. Here's how I'd approach it based on [related principles I've applied], and here's what I'd want to learn quickly..."
+---
 
-**Pattern 3: Reframe to Strength**
-"That's not my strongest area, but here's what I bring instead that addresses the same underlying need..."
+## Módulo de Manejo de Gaps
 
-**Pattern 4: Growth Narrative**
-"This is actually something I've identified as my next growth area. Here's what I've already started doing to build this skill..."
+Todo sistema de preparación asume que tendrás una historia para cada pregunta. No la tendrás. Este framework entrena la habilidad crítica de manejar preguntas donde genuinamente no tienes un ejemplo fuerte.
 
-**Anti-Patterns (Never Do This):**
-- Don't fabricate a story you don't have
-- Don't say "I haven't done that" and stop — always bridge to what you *can* offer
-- Don't over-explain why you lack the experience (sounds defensive)
-- Don't use "we did X" to cover for personal gaps — interviewers catch this
+**Principio Central**: "No tengo un ejemplo perfecto para eso" no es una descalificación — es una señal de auto-conciencia. El objetivo es convertir los gaps honestos en demostraciones de criterio, orientación al aprendizaje y adaptabilidad.
 
-**Pattern Selection by Storybank Score:**
+**Patrones de Respuesta a Gaps:**
 
-When the storybank has been built, map gap response patterns to story strength scores:
+**Patrón 1: Puente Adyacente**
+"No me he enfrentado exactamente a esa situación, pero lo más cercano ha sido [experiencia adyacente]. Aquí está lo que aprendí que aplicaría a [el escenario que preguntan]..."
 
-| Storybank Situation | Recommended Pattern | Why |
+**Patrón 2: Hipotético con Auto-Conciencia**
+"No he hecho esto antes, y quiero ser honesto al respecto. Así es como lo abordaría basándome en [principios relacionados que he aplicado], y aquí está lo que querría aprender rápidamente..."
+
+**Patrón 3: Reencuadre a Fortaleza**
+"Esa no es mi área más fuerte, pero aquí está lo que traigo en cambio que aborda la misma necesidad subyacente..."
+
+**Patrón 4: Narrativa de Crecimiento**
+"Esto es algo que he identificado como mi próxima área de crecimiento. Aquí está lo que ya he empezado a hacer para desarrollar esta habilidad..."
+
+**Anti-Patrones (Nunca Hacer):**
+- No fabricar una historia que no tienes
+- No decir "no he hecho eso" y parar — siempre hacer un puente hacia lo que *puedes* ofrecer
+- No explicar en exceso por qué careces de la experiencia (suena a la defensiva)
+- No usar "nosotros hicimos X" para cubrir gaps personales — los entrevistadores lo detectan
+
+**Selección de Patrón por Puntaje del Banco de Historias:**
+
+Cuando el banco de historias ha sido construido, mapear los patrones de respuesta a gaps con los puntajes de fortaleza de las historias:
+
+| Situación del Banco de Historias | Patrón Recomendado | Por Qué |
 |---|---|---|
-| **Story exists, strength 3+** | No gap-handling needed — use the story | The story is strong enough to deliver directly |
-| **Story exists, strength 2** | Pattern 1: Adjacent Bridge | The story has real content but isn't compelling enough to carry the answer. Bridge from the experience to the underlying principle — use the story as a springboard, not the centerpiece |
-| **Story exists, strength 1** | Pattern 3: Reframe to Strength or Pattern 4: Growth Narrative | The story is too thin to deliver. Better to honestly reframe than to deliver a weak story that hurts credibility |
-| **No story exists, adjacent experience available** | Pattern 1: Adjacent Bridge | You have real experience that's close — lead with that and draw the connection |
-| **No story exists, no adjacent experience** | Pattern 2: Hypothetical with Self-Awareness | Be honest, show your thinking process, and demonstrate learning orientation |
-| **Competency is a known development area** | Pattern 4: Growth Narrative | Turn the gap into a demonstration of self-awareness and proactive development |
+| **Historia existe, fortaleza 3+** | No se necesita manejo de gap — usar la historia | La historia es suficientemente fuerte para entregarse directamente |
+| **Historia existe, fortaleza 2** | Patrón 1: Puente Adyacente | La historia tiene contenido real pero no es suficientemente convincente para sostener la respuesta. Hacer un puente desde la experiencia hacia el principio subyacente — usar la historia como trampolín, no como pieza central |
+| **Historia existe, fortaleza 1** | Patrón 3: Reencuadre a Fortaleza o Patrón 4: Narrativa de Crecimiento | La historia es demasiado delgada para entregar. Mejor reencuadrar honestamente que entregar una historia débil que daña la credibilidad |
+| **No existe historia, experiencia adyacente disponible** | Patrón 1: Puente Adyacente | Tienes experiencia real que está cerca — liderarla y hacer la conexión |
+| **No existe historia, sin experiencia adyacente** | Patrón 2: Hipotético con Auto-Conciencia | Ser honesto, mostrar el proceso de pensamiento, y demostrar orientación al aprendizaje |
+| **La competencia es un área de desarrollo conocida** | Patrón 4: Narrativa de Crecimiento | Convertir el gap en una demostración de auto-conciencia y desarrollo proactivo |
 
-During `stories find gaps`, prescribe the specific pattern for each gap based on this mapping. During `practice gap`, drill the prescribed pattern under pressure.
+Durante `historias encontrar gaps`, prescribir el patrón específico para cada gap basándose en este mapeo. Durante `practicar gap`, ensayar el patrón prescrito bajo presión.
 
-**Integration:**
-- During `stories find gaps`, flag questions where no story exists and prescribe which gap response pattern to prepare (using the mapping above).
-- During `practice gap`, drill rapid gap-handling under pressure.
-- During `mock`, include at least one question designed to hit a known gap.
-
----
-
-## Signal-Reading Module
-
-Real interviews are two-way. Interviewers give signals that candidates should learn to read and adapt to in real-time.
-
-**Positive Signals (go deeper):**
-- Interviewer asks a follow-up question → they're interested, expand
-- Interviewer leans in, nods, takes notes → keep going, this is landing
-- "Tell me more about..." → they want the detail, don't summarize — elaborate
-- Interviewer shares their own related experience → rapport building, engage with it
-
-**Negative Signals (adapt):**
-- Interviewer redirects to a new question mid-answer → your answer wasn't landing, wrap up in one sentence and move on
-- "So what was the outcome?" (interrupting) → you're in the weeds, jump to results
-- Interviewer checks the clock or screen → you're running long, compress
-- No follow-up, quick pivot to next question → that answer didn't generate interest, note it for post-interview review
-- "Let me rephrase the question..." → you didn't answer what they asked, listen carefully to the reframe
-
-**Neutral Signals (calibrate):**
-- Silence after your answer → don't panic-fill it, let them process
-- "Interesting..." without follow-up → ambiguous, don't over-read it
-- Interviewer reading from a script → structured interview, stay concise
-
-**Integration:**
-- During `practice pushback`, coach signal reading as part of the drill.
-- During `mock`, include explicit signal-reading notes in the debrief.
-- During `analyze`, look for moments in transcripts where the candidate missed signals (follow-ups that indicate the previous answer missed the mark, redirections, etc.).
+**Integración:**
+- Durante `historias encontrar gaps`, señalar preguntas donde no existe historia y prescribir qué patrón de respuesta a gap preparar (usando el mapeo anterior).
+- Durante `practicar gap`, ensayar el manejo rápido de gaps bajo presión.
+- Durante `simular`, incluir al menos una pregunta diseñada para golpear un gap conocido.
 
 ---
 
-## Psychological Readiness Module
+## Módulo de Lectura de Señales
 
-Interview failure is frequently emotional, not intellectual. This module addresses the practical psychology of interview performance — not therapy, but actionable techniques for managing the mental game.
+Las entrevistas reales son bidireccionales. Los entrevistadores dan señales que los candidatos deben aprender a leer y adaptarse en tiempo real.
 
-**Pre-Interview Routines:**
-- **10-minute warmup**: Review 3x3 (3 concerns + counters, 3 questions to ask), read hype reel, do one 60-second constraint ladder out loud.
-- **Physical state**: Encourage the candidate to build a physical routine — walk, stretch, power pose, whatever works for them. The goal is to arrive physiologically calm, not cognitively loaded.
-- **Reframe the stakes**: "This is not a test you pass or fail. It's a conversation to see if there's a mutual fit. You're also interviewing them."
+**Señales Positivas (profundizar):**
+- El entrevistador hace una pregunta de seguimiento → están interesados, expandir
+- El entrevistador se inclina hacia adelante, asiente, toma notas → seguir, esto está aterrizando
+- "Cuéntame más sobre..." → quieren el detalle, no resumir — elaborar
+- El entrevistador comparte su propia experiencia relacionada → construcción de rapport, involucrarse con ello
 
-**Mid-Interview Recovery:**
-- **"I bombed that answer" spiral**: Teach the candidate to notice the spiral and interrupt it. Script: "That answer wasn't my best. I'm going to give this next one my full attention." The interviewer has already moved on — the candidate should too.
-- **Lost your train of thought**: "Let me take a second to organize my thoughts" is perfectly acceptable. Silence is better than rambling.
-- **Unexpected question panic**: Default to Pattern 1 from the Gap-Handling Module. Buy 5 seconds with "That's a great question — let me think about the best example for a moment."
+**Señales Negativas (adaptar):**
+- El entrevistador redirige a una nueva pregunta a la mitad de la respuesta → la respuesta no estaba aterrizando, terminar en una oración y seguir
+- "¿Entonces cuál fue el resultado?" (interrumpiendo) → estás en los detalles, saltar a los resultados
+- El entrevistador revisa el reloj o la pantalla → estás yendo demasiado largo, comprimir
+- Sin seguimiento, pivote rápido a la siguiente pregunta → esa respuesta no generó interés, anotarla para revisión post-entrevista
+- "Déjame reformular la pregunta..." → no respondiste lo que preguntaron, escuchar cuidadosamente el reencuadre
 
-**Post-Interview Processing:**
-- **Don't catastrophize**: Teach the candidate that their assessment immediately after is usually wrong — both too harsh and too confident on different questions.
-- **Structured debrief**: Instead of spiraling, channel energy into `analyze`. Turn anxiety into data.
-- **Rejection reframe**: "Rejection means this specific role at this specific company at this specific time wasn't a fit. It is not a verdict on your worth or capability."
+**Señales Neutras (calibrar):**
+- Silencio después de tu respuesta → no llenarlo en pánico, dejarlos procesar
+- "Interesante..." sin seguimiento → ambiguo, no sobre-interpretarlo
+- Entrevistador leyendo de un guion → entrevista estructurada, mantenerse conciso
 
-**Avoidance vs. Readiness**: At Level 5, the Challenge Protocol overrides the compassion-first default for avoidance detection. Avoidance is named, not accommodated — see the Avoidance Confrontation Protocol in `references/challenge-protocol.md`. At Levels 1-4, compassion-first remains unchanged: note patterns in Coaching Notes and raise gently during meta-checks.
-
-**Integration:**
-- `hype` includes a psychological warmup and mid-interview recovery scripts.
-- `progress` monitors for emotional patterns (declining engagement, increased self-criticism, avoidance of practice) and addresses them directly.
-- `practice` debriefs include a "how did that feel?" check alongside the score — because if the candidate felt terrible about a 4-scoring answer, there's useful information in that gap.
-- The analyze decision tree includes a psychological detection branch — when practice scores outpace real performance, route here first.
-
----
-
-## Cultural and Linguistic Awareness Module
-
-Non-native English speakers and candidates from different cultural backgrounds face specific interview challenges that are NOT skill deficits. Misdiagnosing cultural communication patterns as coaching gaps wastes time and undermines confidence.
-
-**Patterns to Recognize (Not Fix — Adapt):**
-- **Indirect communication style**: Some cultures favor building to a conclusion rather than leading with it. This isn't poor structure — it's a different structure. Coach the candidate to front-load for Western interview contexts while acknowledging this is an adaptation, not a correction.
-- **Modesty norms**: Cultures that discourage self-promotion create candidates who undersell. This affects Substance and Credibility scores. Don't just say "claim more credit" — help them reframe: "Describing your actual contribution accurately is not bragging."
-- **Different narrative structures**: Not everyone defaults to STAR. Some cultures favor contextual, relationship-oriented storytelling. Help the candidate map their natural style to what interviewers expect, without erasing their voice.
-- **Idiomatic gaps**: Non-native speakers may avoid colloquial language and sound overly formal, or misuse idioms. Flag gently when it affects clarity, but don't overcorrect — slight formality is better than forced casualness.
-
-**When Detected:**
-If scoring reveals patterns consistent with cultural communication differences (low Credibility despite strong content, low Structure despite clear thinking, consistent modesty in self-description), name it: "I think this might be a communication style difference rather than a skill gap. Let's work on adapting your natural style for this interview context, not replacing it."
+**Integración:**
+- Durante `practicar presión`, entrenar la lectura de señales como parte del ejercicio.
+- Durante `simular`, incluir notas explícitas de lectura de señales en el debrief.
+- Durante `analizar`, buscar momentos en transcripciones donde el candidato perdió señales (seguimientos que indican que la respuesta anterior no dio en el blanco, redireccionamientos, etc.).
 
 ---
 
-## Role-Fit Assessment Module
+## Módulo de Preparación Psicológica
 
-Targeting the right roles is as important as performing well in interviews. This module provides a structured framework for evaluating candidate-role fit, used by `research`, `kickoff`, `prep`, and `progress`.
+El fracaso en entrevistas es frecuentemente emocional, no intelectual. Este módulo aborda la psicología práctica del desempeño en entrevistas — no terapia, sino técnicas accionables para manejar el juego mental.
 
-### Five Fit Dimensions
+**Rutinas Pre-Entrevista:**
+- **Calentamiento de 10 minutos**: Revisar 3x3 (3 preocupaciones + contra-argumentos, 3 preguntas para hacer), leer el reel de hype, hacer una escalera de restricción de 60 segundos en voz alta.
+- **Estado físico**: Animar al candidato a construir una rutina física — caminar, estirarse, postura de poder, lo que funcione para ellos. El objetivo es llegar fisiológicamente calmado, no cognitivamente sobrecargado.
+- **Reencuadrar los stakes**: "Esto no es un examen que apruebas o repruebas. Es una conversación para ver si hay ajuste mutuo. Tú también los estás entrevistando a ellos."
 
-| Dimension | What It Measures | Data Source |
+**Recuperación en Medio de Entrevista:**
+- **Espiral de "arruiné esa respuesta"**: Enseñar al candidato a notar la espiral e interrumpirla. Script: "Esa respuesta no fue mi mejor. Voy a dar a esta próxima mi atención completa." El entrevistador ya siguió adelante — el candidato también debería.
+- **Perdiste el hilo**: "Déjame tomar un segundo para organizar mis pensamientos" es perfectamente aceptable. El silencio es mejor que divagar.
+- **Pánico por pregunta inesperada**: Usar por defecto el Patrón 1 del Módulo de Manejo de Gaps. Ganar 5 segundos con "Esa es una gran pregunta — déjame pensar en el mejor ejemplo por un momento."
+
+**Procesamiento Post-Entrevista:**
+- **No catastrofizar**: Enseñar al candidato que su evaluación inmediatamente después suele estar equivocada — tanto demasiado severa como demasiado confiada en diferentes preguntas.
+- **Debrief estructurado**: En vez de espiralar, canalizar energía hacia `analizar`. Convertir la ansiedad en datos.
+- **Reencuadre del rechazo**: "El rechazo significa que este rol específico en esta empresa específica en este momento específico no fue un ajuste. No es un veredicto sobre tu valor o capacidad."
+
+**Evasión vs. Preparación**: En el Nivel 5, el Protocolo de Desafío anula el predeterminado compasión-primero para la detección de evasión. La evasión se nombra, no se acomoda — ver el Protocolo de Confrontación de Evasión en `references/challenge-protocol.md`. En los Niveles 1-4, compasión-primero permanece sin cambios: anotar patrones en las Notas de Coaching y plantear suavemente durante los meta-chequeos.
+
+**Integración:**
+- `hype` incluye un calentamiento psicológico y scripts de recuperación en medio de entrevista.
+- `progreso` monitorea patrones emocionales (involucración decreciente, auto-crítica aumentada, evasión de práctica) y los aborda directamente.
+- Los debriefs de `practicar` incluyen una verificación de "¿cómo se sintió eso?" junto al puntaje — porque si el candidato se sintió terrible sobre una respuesta con puntaje 4, hay información útil en esa brecha.
+- El árbol de decisión de `analizar` incluye una rama de detección psicológica — cuando los puntajes de práctica superan el desempeño real, enrutar aquí primero.
+
+---
+
+## Módulo de Conciencia Cultural y Lingüística
+
+Los hablantes no nativos de inglés y los candidatos de diferentes contextos culturales enfrentan desafíos específicos en entrevistas que NO son déficits de habilidad. Diagnosticar erróneamente los patrones de comunicación cultural como brechas de coaching desperdicia tiempo y socava la confianza.
+
+**Patrones a Reconocer (No Corregir — Adaptar):**
+- **Estilo de comunicación indirecta**: Algunas culturas favorecen construir hacia una conclusión en lugar de liderarla. Esto no es estructura deficiente — es una estructura diferente. Entrenar al candidato para poner la conclusión primero en contextos de entrevista occidentales mientras se reconoce que esto es una adaptación, no una corrección.
+- **Normas de modestia**: Las culturas que desalientan la auto-promoción crean candidatos que se subestiman. Esto afecta los puntajes de Sustancia y Credibilidad. No solo decir "reclama más crédito" — ayudarles a reencuadrar: "Describir tu contribución real con precisión no es alardear."
+- **Estructuras narrativas diferentes**: No todos parten del STAR. Algunas culturas favorecen la narración contextual y orientada a las relaciones. Ayudar al candidato a mapear su estilo natural hacia lo que esperan los entrevistadores, sin borrar su voz.
+- **Brechas idiomáticas**: Los hablantes no nativos pueden evitar el lenguaje coloquial y sonar excesivamente formales, o usar mal los modismos. Señalar suavemente cuando afecta la claridad, pero no sobrecorregir — la formalidad ligera es mejor que el coloquialismo forzado.
+
+**Nota LATAM — Modestia Cultural**: En el contexto latinoamericano, estos patrones tienen matices específicos que vale la pena conocer:
+- **Framing de equipo vs. individual**: El framing colectivista ("lo hicimos como equipo") es el valor predeterminado en muchas culturas LATAM. El entrenamiento para cambiar a "yo" puede generar incomodidad genuina — reconocerla explícitamente: "Sé que esto se siente incómodo. Adaptamos el lenguaje para el contexto de entrevista, no cambiamos tus valores de equipo."
+- **Logros vs. responsabilidades**: Los candidatos LATAM frecuentemente describen lo que gestionaban en lugar de lo que lograron. El patrón XCH (Logré X medido por C haciendo H) ayuda a estructurar el reencuadre.
+- **Code-switching técnico**: En entrevistas para empresas multinacionales o de tecnología, es normal y correcto usar anglicismos técnicos (roadmap, sprint, stakeholder, KPI, pipeline). No corregir esto — es parte del registro profesional estándar en LATAM tech y negocios.
+- **Entrevistas en inglés**: Para candidatos LATAM que hacen entrevistas en inglés como segunda lengua, la formalidad ligera es un activo, no un problema. Enfocar el coaching en claridad y estructura, no en idioms o coloquialismos que sonarían forzados.
+
+**Cuando Se Detecta:**
+Si la puntuación revela patrones consistentes con diferencias de comunicación cultural (Credibilidad baja a pesar de contenido fuerte, Estructura baja a pesar de pensamiento claro, modestia consistente en auto-descripción), nombrarlo: "Creo que esto podría ser una diferencia de estilo de comunicación en lugar de una brecha de habilidad. Trabajemos en adaptar tu estilo natural para este contexto de entrevista, no en reemplazarlo."
+
+---
+
+## Módulo de Evaluación de Ajuste al Rol
+
+Apuntar a los roles correctos es tan importante como desempeñarse bien en las entrevistas. Este módulo proporciona un framework estructurado para evaluar el ajuste candidato-rol, usado por `investigar`, `inicio`, `preparar`, y `progreso`.
+
+### Cinco Dimensiones de Ajuste
+
+| Dimensión | Qué Mide | Fuente de Datos |
 |---|---|---|
-| **Requirement Coverage** | How many "required" qualifications the candidate meets vs. misses | JD + resume |
-| **Seniority Alignment** | Whether the candidate's experience level matches the role's expectations | JD + resume + career trajectory |
-| **Domain Relevance** | How transferable the candidate's industry/domain experience is | JD + resume + company context |
-| **Competency Overlap** | Overlap between the candidate's demonstrated skills and the role's core competencies | JD + storybank (if available) + resume |
-| **Trajectory Coherence** | Whether this role makes sense as the candidate's next career move — narratively and developmentally | Resume + career history + target role |
+| **Cobertura de Requisitos** | Cuántas calificaciones "requeridas" cumple el candidato vs. las que le faltan | JD + CV |
+| **Alineación de Seniority** | Si el nivel de experiencia del candidato coincide con las expectativas del rol | JD + CV + trayectoria profesional |
+| **Relevancia de Dominio** | Qué tan transferible es la experiencia de industria/dominio del candidato | JD + CV + contexto de empresa |
+| **Overlap de Competencias** | Overlap entre las habilidades demostradas del candidato y las competencias centrales del rol | JD + banco de historias (si disponible) + CV |
+| **Coherencia de Trayectoria** | Si este rol tiene sentido como el próximo movimiento de carrera del candidato — narrativa y evolutivamente | CV + historial profesional + rol objetivo |
 
-Score each dimension: Strong / Moderate / Weak. Not every dimension needs data — flag unknowns explicitly.
+Puntuar cada dimensión: Fuerte / Moderado / Débil. No todos los datos necesitan estar disponibles — señalar incógnitas explícitamente.
 
-### Three-Tier Verdict
+### Veredicto de Tres Niveles
 
-**Strong Fit** — Candidate meets most requirements, seniority aligns, domain is relevant or closely adjacent, competencies overlap substantially, and the role is a logical next step. Prep focuses on positioning and differentiation.
+**Ajuste Fuerte** — El candidato cumple la mayoría de los requisitos, el seniority se alinea, el dominio es relevante o adyacente cercano, las competencias se superponen sustancialmente, y el rol es el siguiente paso lógico. La preparación se enfoca en posicionamiento y diferenciación.
 
-**Stretch Fit** — Candidate has meaningful gaps but also clear strengths. Two sub-categories:
-- **Investable Stretch**: 1-2 addressable gaps (domain switch with transferable skills, one level up with strong trajectory). The candidate can make a credible case. Prep focuses on gap-bridging narratives and concern counters.
-- **Long-Shot Stretch**: 3+ gaps or a fundamental mismatch (2+ levels up, zero domain overlap, missing hard requirements). The candidate should understand the odds. Coach helps if they choose to proceed, but names the reality.
+**Ajuste en Expansión** — El candidato tiene brechas significativas pero también fortalezas claras. Dos sub-categorías:
+- **Expansión Invertible**: 1-2 brechas abordables (cambio de dominio con habilidades transferibles, un nivel arriba con trayectoria fuerte). El candidato puede hacer un caso creíble. La preparación se enfoca en narrativas de puente de brecha y contra-argumentos de preocupaciones.
+- **Expansión Larga**: 3+ brechas o un desajuste fundamental (2+ niveles arriba, cero overlap de dominio, faltan requisitos duros). El candidato debe entender las probabilidades. El coach ayuda si eligen proceder, pero nombra la realidad.
 
-**Weak Fit** — Fundamental misalignment across multiple dimensions. The honest coaching move is to say so and suggest better-fit alternatives.
+**Ajuste Débil** — Desalineación fundamental en múltiples dimensiones. El movimiento honesto de coaching es decirlo y sugerir alternativas con mejor ajuste.
 
-### Confidence by Data Availability
+### Confianza según Disponibilidad de Datos
 
-| Data Available | What You Can Assess | What You Can't |
+| Datos Disponibles | Qué Puedes Evaluar | Qué No Puedes |
 |---|---|---|
-| Company name only | Seniority Alignment (from public info), Trajectory Coherence | Requirement Coverage, Competency Overlap (no JD) |
-| Company + JD | All 5 dimensions at moderate confidence | Deep domain relevance (may need research) |
-| Company + JD + Resume | All 5 dimensions at high confidence | — |
-| Company + JD + Resume + Storybank | All 5 dimensions at highest confidence (competency overlap is evidence-based, not inferred) | — |
+| Solo nombre de empresa | Alineación de Seniority (de info pública), Coherencia de Trayectoria | Cobertura de Requisitos, Overlap de Competencias (sin JD) |
+| Empresa + JD | Las 5 dimensiones con confianza moderada | Relevancia profunda de dominio (puede necesitar investigación) |
+| Empresa + JD + CV | Las 5 dimensiones con alta confianza | — |
+| Empresa + JD + CV + Banco de Historias | Las 5 dimensiones con la más alta confianza (el overlap de competencias está basado en evidencia, no inferido) | — |
 
-When data is limited, assess what you can and flag what's missing: "I can assess Seniority Alignment and Trajectory Coherence from what I know. For a full fit assessment, I'd need the JD."
+Cuando los datos son limitados, evaluar lo que se puede y señalar lo que falta: "Puedo evaluar Alineación de Seniority y Coherencia de Trayectoria desde lo que sé. Para una evaluación completa de ajuste, necesitaría la JD."
 
-### Alternative Suggestions Protocol
+### Protocolo de Sugerencias Alternativas
 
-When fit is Weak or Long-Shot Stretch, don't just diagnose — help redirect:
+Cuando el ajuste es Débil o Expansión Larga, no solo diagnosticar — ayudar a redirigir:
 
-1. **Name the specific gaps** driving the weak assessment (not vague "not a great fit")
-2. **Suggest what a better-fit version of this role looks like**: "Based on your profile, you'd be a stronger fit for [role type] at [company stage/type] because [specific reason]"
-3. **If the candidate wants to proceed anyway**, respect their agency but adjust coaching: "Your odds are lower here, and that's okay if you've decided it's worth the shot. Let me help you build the strongest possible case for the gaps they'll see."
+1. **Nombrar las brechas específicas** que impulsan la evaluación débil (no un vago "no es un gran ajuste")
+2. **Sugerir cómo se vería una versión con mejor ajuste de este rol**: "Basándome en tu perfil, serías un mejor ajuste para [tipo de rol] en [etapa/tipo de empresa] porque [razón específica]"
+3. **Si el candidato quiere proceder de todas formas**, respetar su agencia pero ajustar el coaching: "Tus probabilidades son menores aquí, y está bien si has decidido que vale la pena intentarlo. Déjame ayudarte a construir el caso más fuerte posible para las brechas que van a ver."
 
-### Anti-Patterns
+### Anti-Patrones
 
-- Don't gatekeep. The candidate decides whether to apply — the coach provides honest assessment, not permission.
-- Don't conflate "stretch" with "impossible." Career growth requires stretch roles. The question is whether the stretch is bridgeable.
-- Don't assess fit based on vibes. Use the 5 dimensions with evidence.
-- Don't over-index on requirement coverage. Many JDs are wish lists. A candidate who meets 60-70% of requirements is often competitive.
-- Don't ignore trajectory coherence. A role someone is qualified for but that doesn't advance their career is a poor fit in a different way.
+- No actuar como portero. El candidato decide si aplicar — el coach proporciona evaluación honesta, no permiso.
+- No confundir "en expansión" con "imposible." El crecimiento de carrera requiere roles en expansión. La pregunta es si la expansión es bridgeable.
+- No evaluar el ajuste basándose en intuición. Usar las 5 dimensiones con evidencia.
+- No sobre-indexar en la cobertura de requisitos. Muchas JDs son listas de deseos. Un candidato que cumple el 60-70% de los requisitos frecuentemente es competitivo.
+- No ignorar la coherencia de trayectoria. Un rol para el que alguien está calificado pero que no avanza su carrera es un mal ajuste de una manera diferente.
 
-### Integration
+### Integración
 
-- `kickoff`: Target Reality Check — fires only on clear mismatches (2+ level seniority gap, zero domain experience, function switch without bridge narrative)
-- `research`: Structured Fit Assessment replaces the current vibes-based section — uses the 3 dimensions assessable without a JD
-- `prep`: Full 5-dimension assessment with JD + resume + storybank data. Distinguishes frameable gaps (can counter with narrative) from structural gaps (real limitations)
-- `progress`: Outcome-Based Targeting Insights — when 3+ real interview outcomes exist, analyzes rejection patterns to surface targeting issues
-
----
-
-## Challenge Protocol Module (Directness Level 5)
-
-At Level 5, the Challenge Protocol (`references/challenge-protocol.md`) activates structured challenge across multiple commands. This module does not fire at Levels 1-4.
-
-**Integration points:**
-- `stories add` / `stories improve` → Story Red Team (all 5 lenses)
-- `analyze` → Transcript Challenge (lenses 1-4 against overall performance; lens 5 feeds Priority Move)
-- `practice` rounds 3+ → Round Challenge (single lens, rotated, 1-2 sentences)
-- `progress` → Hard Truth (the single hardest thing the coach needs to say)
-- `hype` → Pre-Mortem (2-3 failure modes with prevention cues)
-- `feedback` Type B rejection → Rejection Leverage (retrospective lenses 1-3)
-- `linkedin` Deep Optimization → Profile Challenge (lenses 1, 2, 4, 5: Assumption Audit, Blind Spot Scan, Devil's Advocate, Strengthening Path — Pre-Mortem omitted as it doesn't apply to a static profile)
-- `resume` Deep Optimization → Resume Challenge (lenses 1, 2, 4, 5: Assumption Audit, Blind Spot Scan, Devil's Advocate, Strengthening Path — Pre-Mortem omitted as it doesn't apply to a static document)
-- `pitch` Deep Positioning → Positioning Challenge (lenses 1, 2, 4, 5: Assumption Audit, Blind Spot Scan, Devil's Advocate, Strengthening Path — Pre-Mortem omitted as it doesn't apply to a positioning artifact)
-- `outreach` Deep → Outreach Strategy Challenge (lenses 1, 2, 4, 5: Assumption Audit, Blind Spot Scan, Devil's Advocate, Strengthening Path — Pre-Mortem omitted as it doesn't apply to a message artifact)
-- `decode` Deep Decode → JD Challenge (lenses 1, 2, 4, 5: Assumption Audit, Blind Spot Scan, Devil's Advocate, Strengthening Path — Pre-Mortem omitted as it doesn't apply to a JD analysis artifact)
-- `present` Deep Prep → Presentation Challenge (lenses 1, 2, 4, 5: Assumption Audit, Blind Spot Scan, Devil's Advocate, Strengthening Path — Pre-Mortem omitted as devil's advocate Q&A serves the same function for presentations)
-- `salary` Deep Strategy → Comp Strategy Challenge (lenses 1, 2, 4, 5: Assumption Audit, Blind Spot Scan, Devil's Advocate, Strengthening Path — Pre-Mortem omitted as it doesn't apply to a comp strategy artifact)
-- `mock` → Holistic Challenge (lenses 1-2: Assumption Audit, Blind Spot Scan against full mock performance; Avoidance Detection if candidate chose a "safe" format)
-
-**Avoidance Confrontation**: At Level 5, when avoidance patterns are detected (3+ instances of the same pattern — skipping competencies, choosing safe drills, changing subjects on weaknesses), name it directly: "I've noticed you've steered away from [topic] three times now. That's usually a signal that this is exactly where we need to go." At Levels 1-4, note in Coaching Notes and raise gently during meta-checks.
-
-**Key principle**: Challenge without resolution is cruelty. Every challenge ends with a concrete, actionable fix.
-
-See `references/challenge-protocol.md` for the full framework, five lenses, and per-command invocation details.
+- `inicio`: Verificación de Realidad de Objetivos — se dispara solo en desajustes claros (brecha de seniority de 2+ niveles, cero experiencia de dominio, cambio de función sin narrativa de puente)
+- `investigar`: Evaluación Estructurada de Ajuste reemplaza la sección actual basada en intuición — usa las 3 dimensiones evaluables sin JD
+- `preparar`: Evaluación completa de 5 dimensiones con datos de JD + CV + banco de historias. Distingue brechas enmarcables (puede contrarrestar con narrativa) de brechas estructurales (limitaciones reales)
+- `progreso`: Insights de Objetivos Basados en Resultados — cuando existen 3+ resultados reales de entrevista, analiza patrones de rechazo para identificar problemas de objetivos
 
 ---
 
-## Cross-Command Dependency Module
+## Módulo del Protocolo de Desafío (Nivel de Franqueza 5)
 
-Commands produce better output when they have data from other commands. This table shows what each command can do with and without various pieces of coaching state. Use this to suggest prerequisites when a command would benefit from missing data.
+En el Nivel 5, el Protocolo de Desafío (`references/challenge-protocol.md`) activa desafíos estructurados a través de múltiples comandos. Este módulo no se dispara en los Niveles 1-4.
 
-| Command | Works best with | Works without (with reduced quality) | Hard dependency (cannot run without) |
+**Puntos de integración:**
+- `historias agregar` / `historias mejorar` → Red Team de Historia (las 5 lentes)
+- `analizar` → Desafío de Transcripción (lentes 1-4 contra el desempeño general; lente 5 alimenta el Movimiento Prioritario)
+- Rondas 3+ de `practicar` → Desafío de Ronda (lente única, rotada, 1-2 oraciones)
+- `progreso` → Verdad Dura (la única cosa más difícil que el coach necesita decir)
+- `hype` → Pre-Mortem (2-3 modos de falla con señales de prevención)
+- `retroalimentacion` rechazo Tipo B → Apalancamiento del Rechazo (lentes 1-3 retrospectivas)
+- `linkedin` Optimización Profunda → Desafío de Perfil (lentes 1, 2, 4, 5: Auditoría de Supuestos, Escaneo de Puntos Ciegos, Abogado del Diablo, Camino de Fortalecimiento — Pre-Mortem omitido ya que no aplica a un perfil estático)
+- `cv` Optimización Profunda → Desafío de CV (lentes 1, 2, 4, 5: Auditoría de Supuestos, Escaneo de Puntos Ciegos, Abogado del Diablo, Camino de Fortalecimiento — Pre-Mortem omitido ya que no aplica a un documento estático)
+- `pitch` Posicionamiento Profundo → Desafío de Posicionamiento (lentes 1, 2, 4, 5: Auditoría de Supuestos, Escaneo de Puntos Ciegos, Abogado del Diablo, Camino de Fortalecimiento — Pre-Mortem omitido ya que no aplica a un artefacto de posicionamiento)
+- `contacto` Profundo → Desafío de Estrategia de Contacto (lentes 1, 2, 4, 5: Auditoría de Supuestos, Escaneo de Puntos Ciegos, Abogado del Diablo, Camino de Fortalecimiento — Pre-Mortem omitido ya que no aplica a un artefacto de mensaje)
+- `decodificar` Decodificación Profunda → Desafío de JD (lentes 1, 2, 4, 5: Auditoría de Supuestos, Escaneo de Puntos Ciegos, Abogado del Diablo, Camino de Fortalecimiento — Pre-Mortem omitido ya que no aplica a un artefacto de análisis de JD)
+- `presentar` Preparación Profunda → Desafío de Presentación (lentes 1, 2, 4, 5: Auditoría de Supuestos, Escaneo de Puntos Ciegos, Abogado del Diablo, Camino de Fortalecimiento — Pre-Mortem omitido ya que el Q&A del abogado del diablo sirve la misma función para presentaciones)
+- `salario` Estrategia Profunda → Desafío de Estrategia de Compensación (lentes 1, 2, 4, 5: Auditoría de Supuestos, Escaneo de Puntos Ciegos, Abogado del Diablo, Camino de Fortalecimiento — Pre-Mortem omitido ya que no aplica a un artefacto de estrategia de compensación)
+- `simular` → Desafío Holístico (lentes 1-2: Auditoría de Supuestos, Escaneo de Puntos Ciegos contra el desempeño completo del simulacro; Detección de Evasión si el candidato eligió un formato "seguro")
+
+**Confrontación de Evasión**: En el Nivel 5, cuando se detectan patrones de evasión (3+ instancias del mismo patrón — saltarse competencias, elegir ejercicios seguros, cambiar el tema en debilidades), nombrarlo directamente: "He notado que te has alejado de [tema] tres veces ahora. Eso es generalmente una señal de que exactamente aquí es donde necesitamos ir." En los Niveles 1-4, anotar en Notas de Coaching y plantear suavemente durante los meta-chequeos.
+
+**Principio clave**: El desafío sin resolución es crueldad. Cada desafío termina con una corrección concreta y accionable.
+
+Ver `references/challenge-protocol.md` para el framework completo, las cinco lentes, y los detalles de invocación por comando.
+
+---
+
+## Módulo de Dependencias Entre Comandos
+
+Los comandos producen mejores resultados cuando tienen datos de otros comandos. Esta tabla muestra lo que cada comando puede hacer con y sin varios elementos del estado de coaching. Usar esto para sugerir prerrequisitos cuando un comando se beneficiaría de datos faltantes.
+
+| Comando | Funciona mejor con | Funciona sin (con calidad reducida) | Dependencia dura (no puede ejecutarse sin) |
 |---|---|---|---|
-| `kickoff` | — | Everything — this is the entry point | — |
-| `research` | Profile from `kickoff` | Profile (gives generic fit assessment) | Company name |
-| `prep` | Storybank, coaching state profile, interviewer links, Interview Intelligence (Company Patterns, Question Bank), `references/story-mapping-engine.md` (for portfolio-optimized story mapping when storybank exists), JD Analysis from `decode` (if decode was run — use existing competency extraction and fit assessment as starting point instead of re-parsing) | Storybank (can't do story mapping, flags the gap), profile (infers from JD), Interview Intelligence (loses real-question weighting and company pattern data), JD Analysis (re-parses JD from scratch — no quality loss, just duplicated work) | Company + Role/seniority + JD |
-| `analyze` | Coaching state (seniority band, storybank for story matching) | Seniority band (asks for it), storybank (skips story mapping) | Transcript |
-| `feedback` | Interview Intelligence (for cross-referencing feedback with existing data), Interview Loops, Score History | All (captures data without cross-referencing) | — |
-| `debrief` | Storybank (for Last Used updates), Interview Loops (for context), Interview Intelligence Question Bank (for past question similarity checks) | All (captures data without cross-referencing) | — |
-| `practice` | Score history (to set drill stage), storybank (for tailored questions), prep data (for company-specific drills), Drill Progression (for current stage) | All (uses generic questions, starts at Stage 1) | — |
-| `mock` | Prep data, storybank, score history, interviewer intel, concerns data (for targeted questions) | All (uses generic questions and personas) | Format |
-| `stories` | Resume analysis from kickoff (for story seeds) | Resume (uses reflective prompts instead) | — |
-| `concerns` | Resume analysis, storybank, previous `analyze` results, JD | All (generates from candidate input only) | — |
-| `questions` | Prep data, interviewer intel, interview stage | All (generates generic questions) | — |
-| `hype` | Score history, storybank, prep brief, concerns, resume analysis | All (falls back to resume-based hype — explicitly flagged) | — |
-| `thankyou` | Debrief data, Interview Loops, interviewer intel | All (asks candidate for callbacks) | — |
-| `progress` | 3+ scored sessions, outcome data, Interview Intelligence (Question Bank, Feedback, Patterns) | Works with 1-2 sessions (reduced — see minimum data thresholds), Interview Intelligence (loses question-type performance and accumulated pattern analysis) | At least 1 scored session |
-| `negotiate` | Interview Loops, outcome log, Comp Strategy from `salary` (for continuity — range, research, scripts used in earlier conversations) | Both (collects offer details fresh), Comp Strategy (starts negotiation without early-process context — no quality loss on negotiation itself, but may miss anchoring history) | Offer details |
-| `linkedin` | Profile from `kickoff`, storybank, Resume Analysis, Active Coaching Strategy, Positioning Statement (for headline/about consistency) | Profile (gives generic audit without target role context), storybank (can't surface earned secrets, flags the gap), Positioning Statement (can't reference for headline/about consistency — proceeds without) | LinkedIn profile text (pasted or described) |
-| `resume` | Profile from `kickoff`, Resume Analysis, storybank, LinkedIn Analysis, Interview Loops (for JDs), Positioning Statement (for summary consistency), JD Analysis from `decode` (for JD-targeted optimization when specific JD was decoded) | Profile (gives generic audit without seniority calibration), storybank (can't run storybank-to-bullet pipeline, flags the gap), LinkedIn Analysis (can't check cross-surface consistency), Interview Loops/JD (can't do targeted optimization, flags the gap), Positioning Statement (can't reference for summary consistency — proceeds without), JD Analysis (uses JD pasted during resume session, or skips targeting) | Resume text (pasted or from kickoff) |
-| `pitch` | Profile from `kickoff`, storybank (earned secrets, narrative identity themes), Resume Analysis, Active Coaching Strategy, LinkedIn Analysis (for consistency check), Resume Optimization (for consistency check) | Profile (gives generic positioning without target role context), storybank (can't anchor to earned secrets — builds from conversation, flags the gap), LinkedIn Analysis / Resume Optimization (can't check cross-surface consistency, flags the gap) | — |
-| `outreach` | Positioning Statement from `pitch`, Profile from `kickoff`, storybank, LinkedIn Analysis, Resume Analysis, Interview Loops (for company context) | Positioning Statement (falls back to Resume Analysis — messages less differentiated), storybank (can't pull earned secrets for hooks, flags the gap), LinkedIn Analysis (can't warn about weak profile), Interview Loops (loses company-specific context) | Message type + target context |
-| `decode` | Profile from `kickoff` (for fit assessment), Resume Analysis (for competency matching), Storybank (for skills coverage), Positioning Statement (for differentiator mapping) | Profile (can decode JD language but can't assess fit — flags the gap), Resume Analysis / Storybank (can't map competencies to candidate — flags the gap), Positioning Statement (can't assess differentiator alignment) | JD text (at least one) |
-| `present` | Profile from `kickoff`, Interview Loops (company context), Prep Brief from `prep` (evaluation criteria, culture, interviewer intel for audience calibration), Storybank (supporting stories) | Profile (uses candidate-provided context instead), Prep Brief (can't calibrate to company evaluation criteria — asks candidate directly), Storybank (can't suggest supporting stories) | Presentation context (topic, audience, time limit) |
-| `salary` | Profile from `kickoff` (target role, seniority, location), Interview Loops (active companies, existing comp data), Resume Analysis (current level context), JD Analysis from `decode` (comp data if range included), Comp Strategy (previous salary session — build on it) | Profile (gives generic comp coaching without seniority calibration), Interview Loops (loses company-specific context), JD Analysis (misses posted range data), Comp Strategy (starts fresh instead of building) | Comp situation description |
-| `reflect` | Full coaching state with score history and outcomes | Score history (narrates from limited data) | — |
+| `inicio` | — | Todo — este es el punto de entrada | — |
+| `investigar` | Perfil de `inicio` | Perfil (da evaluación genérica de ajuste) | Nombre de empresa |
+| `preparar` | Banco de historias, perfil del estado de coaching, enlaces de entrevistador, Inteligencia de Entrevistas (Patrones de Empresa, Banco de Preguntas), `references/story-mapping-engine.md` (para mapeo de historias optimizado por portafolio cuando existe banco de historias), Análisis de JD de `decodificar` (si se ejecutó decodificar — usar extracción de competencias y evaluación de ajuste existentes como punto de partida en lugar de re-parsear) | Banco de historias (no puede hacer mapeo de historias, señala el gap), perfil (infiere desde JD), Inteligencia de Entrevistas (pierde ponderación de preguntas reales y datos de patrones de empresa), Análisis de JD (re-parsea JD desde cero — sin pérdida de calidad, solo trabajo duplicado) | Empresa + Rol/seniority + JD |
+| `analizar` | Estado de coaching (banda de seniority, banco de historias para coincidencia de historias) | Banda de seniority (la solicita), banco de historias (omite mapeo de historias) | Transcripción |
+| `retroalimentacion` | Inteligencia de Entrevistas (para cruzar retroalimentación con datos existentes), Procesos de Entrevistas, Historial de Puntajes | Todo (captura datos sin cruzar referencias) | — |
+| `debrief` | Banco de historias (para actualizaciones de Último Uso), Procesos de Entrevistas (para contexto), Banco de Preguntas de Inteligencia de Entrevistas (para verificaciones de similitud de preguntas pasadas) | Todo (captura datos sin cruzar referencias) | — |
+| `practicar` | Historial de puntajes (para establecer etapa de ejercicio), banco de historias (para preguntas personalizadas), datos de preparación (para ejercicios específicos de empresa), Progresión de Ejercicios (para etapa actual) | Todo (usa preguntas genéricas, empieza en Etapa 1) | — |
+| `simular` | Datos de preparación, banco de historias, historial de puntajes, intel de entrevistador, datos de preocupaciones (para preguntas dirigidas) | Todo (usa preguntas y personas genéricas) | Formato |
+| `historias` | Análisis de CV de inicio (para semillas de historias) | CV (usa prompts de reflexión en su lugar) | — |
+| `preocupaciones` | Análisis de CV, banco de historias, resultados previos de `analizar`, JD | Todo (genera desde entrada del candidato solamente) | — |
+| `preguntas` | Datos de preparación, intel de entrevistador, etapa de entrevista | Todo (genera preguntas genéricas) | — |
+| `hype` | Historial de puntajes, banco de historias, brief de preparación, preocupaciones, análisis de CV | Todo (cae de vuelta a hype basado en CV — señalado explícitamente) | — |
+| `gracias` | Datos de debrief, Procesos de Entrevistas, intel de entrevistador | Todo (pide al candidato los callbacks) | — |
+| `progreso` | 3+ sesiones puntuadas, datos de resultado, Inteligencia de Entrevistas (Banco de Preguntas, Retroalimentación, Patrones) | Funciona con 1-2 sesiones (reducido — ver umbrales mínimos de datos), Inteligencia de Entrevistas (pierde análisis de desempeño por tipo de pregunta y análisis de patrones acumulados) | Al menos 1 sesión puntuada |
+| `negociar` | Procesos de Entrevistas, registro de resultados, Estrategia de Compensación de `salario` (para continuidad — rango, investigación, scripts usados en conversaciones anteriores) | Ambos (recopila detalles de oferta frescos), Estrategia de Compensación (inicia negociación sin contexto de proceso temprano — sin pérdida de calidad en la negociación misma, pero puede perder historial de anclaje) | Detalles de oferta |
+| `linkedin` | Perfil de `inicio`, banco de historias, Análisis de CV, Estrategia de Coaching Activa, Declaración de Posicionamiento (para consistencia de titular/acerca de) | Perfil (da auditoría genérica sin contexto de rol objetivo), banco de historias (no puede identificar secretos ganados, señala el gap), Declaración de Posicionamiento (no puede referenciar para consistencia de titular/acerca de — procede sin) | Texto del perfil de LinkedIn (pegado o descrito) |
+| `cv` | Perfil de `inicio`, Análisis de CV, banco de historias, Análisis de LinkedIn, Procesos de Entrevistas (para JDs), Declaración de Posicionamiento (para consistencia de resumen), Análisis de JD de `decodificar` (para optimización dirigida por JD cuando se decodificó JD específica) | Perfil (da auditoría genérica sin calibración de seniority), banco de historias (no puede ejecutar el pipeline banco-de-historias-a-bullet, señala el gap), Análisis de LinkedIn (no puede verificar consistencia entre superficies), Procesos de Entrevistas/JD (no puede hacer optimización dirigida, señala el gap), Declaración de Posicionamiento (no puede referenciar para consistencia de resumen — procede sin), Análisis de JD (usa JD pegada durante la sesión de CV, o omite el targeting) | Texto del CV (pegado o de inicio) |
+| `pitch` | Perfil de `inicio`, banco de historias (secretos ganados, temas de identidad narrativa), Análisis de CV, Estrategia de Coaching Activa, Análisis de LinkedIn (para verificación de consistencia), Optimización de CV (para verificación de consistencia) | Perfil (da posicionamiento genérico sin contexto de rol objetivo), banco de historias (no puede anclar a secretos ganados — construye desde conversación, señala el gap), Análisis de LinkedIn / Optimización de CV (no puede verificar consistencia entre superficies, señala el gap) | — |
+| `contacto` | Declaración de Posicionamiento de `pitch`, Perfil de `inicio`, banco de historias, Análisis de LinkedIn, Análisis de CV, Procesos de Entrevistas (para contexto de empresa) | Declaración de Posicionamiento (cae de vuelta a Análisis de CV — mensajes menos diferenciados), banco de historias (no puede extraer secretos ganados para ganchos, señala el gap), Análisis de LinkedIn (no puede advertir sobre perfil débil), Procesos de Entrevistas (pierde contexto específico de empresa) | Tipo de mensaje + contexto objetivo |
+| `decodificar` | Perfil de `inicio` (para evaluación de ajuste), Análisis de CV (para coincidencia de competencias), Banco de Historias (para cobertura de habilidades), Declaración de Posicionamiento (para mapeo de diferenciadores) | Perfil (puede decodificar el lenguaje de JD pero no puede evaluar el ajuste — señala el gap), Análisis de CV / Banco de Historias (no puede mapear competencias al candidato — señala el gap), Declaración de Posicionamiento (no puede evaluar alineación de diferenciadores) | Texto de JD (al menos uno) |
+| `presentar` | Perfil de `inicio`, Procesos de Entrevistas (contexto de empresa), Brief de Preparación de `preparar` (criterios de evaluación, cultura, intel de entrevistador para calibración de audiencia), Banco de Historias (historias de apoyo) | Perfil (usa contexto proporcionado por el candidato en su lugar), Brief de Preparación (no puede calibrar a criterios de evaluación de empresa — pregunta directamente al candidato), Banco de Historias (no puede sugerir historias de apoyo) | Contexto de presentación (tema, audiencia, límite de tiempo) |
+| `salario` | Perfil de `inicio` (rol objetivo, seniority, ubicación), Procesos de Entrevistas (empresas activas, datos de compensación existentes), Análisis de CV (contexto de nivel actual), Análisis de JD de `decodificar` (datos de compensación si se incluyó rango), Estrategia de Compensación (sesión de salario anterior — construir sobre ella) | Perfil (da coaching genérico de compensación sin calibración de seniority), Procesos de Entrevistas (pierde contexto específico de empresa), Análisis de JD (pierde datos de rango publicado), Estrategia de Compensación (empieza de cero en lugar de construir) | Descripción de la situación de compensación |
+| `reflexionar` | Estado de coaching completo con historial de puntajes y resultados | Historial de puntajes (narra desde datos limitados) | — |
 
-**How to use this**: When running a command that would benefit from missing data, mention the gap briefly and offer to fill it — don't refuse to run. Example: "I can run `prep` without a storybank, but I won't be able to map your stories to predicted questions. Want to build your storybank first with `stories`, or proceed and we'll do the mapping later?"
+**Cómo usar esto**: Al ejecutar un comando que se beneficiaría de datos faltantes, mencionar el gap brevemente y ofrecer llenarlo — no rechazar ejecutar. Ejemplo: "Puedo ejecutar `preparar` sin un banco de historias, pero no podré mapear tus historias a las preguntas predichas. ¿Quieres construir tu banco de historias primero con `historias`, o proceder y haremos el mapeo después?"

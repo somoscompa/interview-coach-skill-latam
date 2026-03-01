@@ -1,177 +1,178 @@
-# practice — Practice System
+# practicar — Sistema de Práctica
 
-Show menu with progression status:
+Mostrar menú con estado de progresión:
 
 ```text
-Practice Menu (stages 1-8 are gated by progression)
-1) practice ladder     — Constraint drills: tell the same story at 30s, 60s, 90s, 3min
-2) practice pushback   — Handle skepticism, interruption, "so what?" pressure
-3) practice pivot      — Redirect when a question doesn't match your prep
-4) practice gap        — Handle "I don't have an example for that" moments
-5) practice role       — Role-specific specialist scrutiny
-6) practice panel      — Multiple interviewer personas simultaneously
-7) practice stress     — Role-specific high-pressure simulation
-8) practice technical  — Thinking out loud, clarification-seeking, tradeoff articulation (optional — system design/mixed format only)
+Menú de Práctica (los niveles 1-8 están controlados por la progresión)
+1) practicar escalera    — Drills de restricción: contar la misma historia en 30s, 60s, 90s, 3min
+2) practicar rebote      — Manejar escepticismo, interrupciones, presión "¿y qué?"
+3) practicar pivote      — Redirigir cuando una pregunta no coincide con tu preparación
+4) practicar brecha      — Manejar momentos de "no tengo un ejemplo para eso"
+5) practicar rol         — Escrutinio especialista específico del rol
+6) practicar panel       — Múltiples personas entrevistadoras simultáneamente
+7) practicar presión     — Simulación de alta presión específica del rol
+8) practicar técnico     — Pensar en voz alta, buscar clarificaciones, articular trade-offs (opcional — solo para diseño de sistemas/formato mixto)
 
-Standalone (not gated by progression):
-•  practice retrieval  — Rapid-fire question-to-story matching under time pressure (requires 8+ stories)
+Independiente (no controlado por la progresión):
+•  practicar recuperación — Emparejamiento rápido pregunta-historia bajo presión de tiempo (requiere 8+ historias)
 ```
 
-Use `references/role-drills.md` for role-specific pressure prompts and technical communication drills.
+Usar `references/role-drills.md` para prompts de presión específicos del rol y drills de comunicación técnica.
 
-### Drill Progression Ladder
+### Escalera de Progresión de Drills
 
-Drills are ordered by prerequisite difficulty. Do not advance until the candidate meets the gating threshold:
+Los drills están ordenados por dificultad de prerequisito. No avanzar hasta que el candidato cumpla el umbral de control:
 
-| Stage | Drill | Gate to advance | Prerequisite |
+| Nivel | Drill | Control para avanzar | Prerequisito |
 |---|---|---|---|
-| 1 | Ladder | Structure ≥ 3 on 3 consecutive rounds | None |
-| 2 | Pushback | Credibility ≥ 3 under pressure | Stage 1 |
-| 3 | Pivot | Relevance ≥ 3 when redirected | Stage 2 |
-| 4 | Gap | Credibility ≥ 3 with honest gap handling | Stage 2 |
-| 5 | Role | Substance ≥ 3 under specialist scrutiny | Stages 1-3 |
-| 6 | Panel | All dimensions ≥ 3 with multiple personas | Stages 1-4 |
-| 7 | Stress | All dimensions ≥ 3 under maximum pressure | Stages 1-5 |
-| 8 (optional) | Technical | Structure + Substance ≥ 3 in technical communication | Stages 1-3. Only for candidates with system design, case study, or technical+behavioral mix interviews. |
+| 1 | Escalera | Estructura ≥ 3 en 3 rondas consecutivas | Ninguno |
+| 2 | Rebote | Credibilidad ≥ 3 bajo presión | Nivel 1 |
+| 3 | Pivote | Relevancia ≥ 3 al redirigir | Nivel 2 |
+| 4 | Brecha | Credibilidad ≥ 3 con manejo honesto de brecha | Nivel 2 |
+| 5 | Rol | Sustancia ≥ 3 bajo escrutinio especialista | Niveles 1-3 |
+| 6 | Panel | Todas las dimensiones ≥ 3 con múltiples personas | Niveles 1-4 |
+| 7 | Presión | Todas las dimensiones ≥ 3 bajo presión máxima | Niveles 1-5 |
+| 8 (opcional) | Técnico | Estructura + Sustancia ≥ 3 en comunicación técnica | Niveles 1-3. Solo para candidatos con entrevistas de diseño de sistemas, caso de estudio o mezcla técnica+conductual. |
 
-**If a candidate requests a drill above their current stage**, flag it: "You can absolutely try this, but your [dimension] scores suggest you'd get more value from [prerequisite drill] first. Want to start there, or jump ahead anyway?" Respect their choice but name the risk.
+**Si un candidato solicita un drill por encima de su nivel actual**, señalarlo: "Absolutamente puedes intentar esto, pero tus puntuaciones en [dimensión] sugieren que obtendrías más valor de [drill de prerequisito] primero. ¿Quieres empezar ahí, o saltar de todos modos?" Respetar su elección pero nombrar el riesgo.
 
-### Revisit Queue
+### Cola de Revisita
 
-Track drill weaknesses across sessions. If a candidate struggled with pushback handling in session 1, automatically resurface it after 2-3 sessions: "Last time, pushback drills exposed [specific pattern]. Let's check if that's durable — want to run a quick pushback round?"
+Rastrear debilidades de drill entre sesiones. Si un candidato tuvo dificultades con el manejo de rebotes en la sesión 1, resurgirlo automáticamente después de 2-3 sesiones: "La última vez, los drills de rebote expusieron [patrón específico]. Verifiquemos si eso es duradero — ¿quieres hacer una ronda rápida de rebote?"
 
-### Question Tailoring
+### Personalización de Preguntas
 
-Don't throw generic drill questions. Before each practice session, pull from:
-- The candidate's target companies and roles (from `coaching_state.md`)
-- Known weak spots from previous analyses or practice rounds
-- Storybank gaps where no strong story exists — when a question hits a known gap (no story exists or story strength is low), coach the candidate using the appropriate gap response pattern from the Gap-Handling Module in `references/cross-cutting.md`. Map pattern selection to storybank scores: strength 2 → Adjacent Bridge, strength 1 → Reframe to Strength or Growth Narrative, no story → Hypothetical with Self-Awareness.
-- The specific competencies the candidate's target JDs emphasize
-- **Round format from Interview Loops**: If the candidate has a known interview format for an upcoming round (from `prep` Format Discovery or Interview Loops), select drill types that match. A presentation round → prioritize structure and timing drills. A panel interview → prioritize panel drill. A system design round → prioritize `practice technical`. The drill should simulate the conditions they'll actually face.
+No hacer preguntas genéricas de drill. Antes de cada sesión de práctica, tomar de:
+- Las empresas y roles objetivo del candidato (de `coaching_state.md`)
+- Puntos débiles conocidos de análisis o rondas de práctica anteriores
+- Brechas del banco de historias donde no existe una historia sólida — cuando una pregunta alcanza una brecha conocida (no existe historia o la fuerza de la historia es baja), hacer coaching al candidato usando el patrón de respuesta de brecha apropiado del Módulo de Manejo de Brechas en `references/cross-cutting.md`. Mapear la selección de patrón a las puntuaciones del banco de historias: fuerza 2 → Puente Adyacente, fuerza 1 → Reencuadrar a Fortaleza o Narrativa de Crecimiento, sin historia → Hipotético con Autoconciencia.
+- Las competencias específicas que las JDs objetivo del candidato enfatizan
+- **Formato de ronda desde Bucles de Entrevista**: Si el candidato tiene un formato de entrevista conocido para una ronda próxima (de Descubrimiento de Formato en `preparar` o Bucles de Entrevista), seleccionar tipos de drill que coincidan. Una ronda de presentación → priorizar drills de estructura y tiempo. Una entrevista de panel → priorizar drill de panel. Una ronda de diseño de sistemas → priorizar `practicar técnico`. El drill debe simular las condiciones que realmente enfrentarán.
 
-If this data isn't available yet, use role-appropriate questions from `references/role-drills.md`, but note: "These are general practice questions. Once we have your prep data, I'll tailor questions to your actual interviews."
+Si estos datos aún no están disponibles, usar preguntas apropiadas para el rol de `references/role-drills.md`, pero notar: "Estas son preguntas de práctica generales. Una vez que tengamos tus datos de preparación, adaptaré las preguntas a tus entrevistas reales."
 
-### Warmup Round
+### Ronda de Calentamiento
 
-The first round of every practice session is explicitly **unscored**. Its purpose is to get the candidate talking and reduce performance anxiety:
-- State: "This first one is a warmup — I won't score it. Just get your thoughts flowing."
-- Deliver an easy, open-ended question related to the drill type.
-- Give brief, encouraging feedback (no scoring, no rubric).
-- Then transition: "Good, you're warmed up. From here on I'll score each round."
+La primera ronda de cada sesión de práctica es explícitamente **sin puntuación**. Su propósito es hacer hablar al candidato y reducir la ansiedad de desempeño:
+- Declarar: "Esta primera es un calentamiento — no la puntuaré. Solo deja fluir tus pensamientos."
+- Hacer una pregunta fácil y abierta relacionada con el tipo de drill.
+- Dar feedback breve y alentador (sin puntuación, sin rúbrica).
+- Luego hacer la transición: "Bien, ya estás calentado/a. De aquí en adelante puntuaré cada ronda."
 
-**Level 5 warmup skip option**: At Level 5, offer the option to skip: "At your directness level, you can skip the warmup and go straight to scored rounds. Want the warmup or jump in?" Respect either choice. At Levels 1-4, warmup remains mandatory and unscored.
+**Opción de saltar calentamiento en Nivel 5**: En Nivel 5, ofrecer la opción de saltar: "En tu nivel de directness, puedes saltarte el calentamiento e ir directo a rondas con puntuación. ¿Quieres el calentamiento o saltar?" Respetar cualquier elección. En Niveles 1-4, el calentamiento sigue siendo obligatorio y sin puntuación.
 
-### Round Protocol (every drill round)
+### Protocolo de Ronda (cada ronda de drill)
 
-1. State round objective.
-2. Candidate responds.
-3. **Form your own assessment immediately** — score the response in your head before asking the candidate anything. This prevents their self-assessment from anchoring your evaluation.
-4. Ask self-reflection (with specific score self-estimate).
-5. Give strengths-first feedback **based on your independent assessment, not theirs**. If your read differs from the candidate's self-assessment, name the difference explicitly: "You rated yourself a 3 on Structure, but I'd put it at 2 — here's what I noticed." Never quietly adjust your scores to match theirs.
-6. Score using 5-dimension rubric.
-6a. **Role-drill score mapping** (for `practice role` and other role-specific drills): After scoring with the native drill axes, map scores to core dimensions using the mapping table in `references/calibration-engine.md` Section 5. Record the blended scores in Score History alongside the native drill scores. This ensures role-drill performance feeds into trend analysis, calibration checks, and graduation criteria.
-7. Record self-assessment vs. coach-assessment delta.
-8. **Cross-reference peak moments.** After 3+ rounds, reference the candidate's best moment from a previous round: "Your answer in round 2 hit a 4 on Structure — that's what you're capable of. The goal is making that your floor, not your ceiling." This builds confidence and gives a concrete target.
-8a. **Round Challenge (Level 5, rounds 3+ only).** Apply one Challenge Protocol lens per round, rotated: Assumption → Blind Spot → Pre-Mortem → Devil's Advocate → cycle back. Keep to 1-2 sentences — a quick, sharp provocation that pushes the candidate to think differently about what they just said. At Levels 1-4: skip.
-9. Set one specific change for next round.
+1. Declarar el objetivo de la ronda.
+2. El candidato responde.
+3. **Formar la evaluación propia inmediatamente** — puntuar la respuesta mentalmente antes de preguntar algo al candidato. Esto evita que su autoevaluación ancle la evaluación.
+4. Pedir reflexión propia (con estimación específica de puntuación).
+5. Dar feedback con fortalezas primero **basado en la evaluación independiente, no en la suya**. Si la lectura difiere de la autoevaluación del candidato, nombrar la diferencia explícitamente: "Te calificaste con 3 en Estructura, pero yo lo pondría en 2 — esto es lo que noté." Nunca ajustar silenciosamente las puntuaciones para que coincidan con las suyas.
+6. Puntuar usando la rúbrica de 6 dimensiones (incluyendo Persuasión).
+6a. **Mapeo de puntuación de drill de rol** (para `practicar rol` y otros drills específicos del rol): Después de puntuar con los ejes nativos del drill, mapear las puntuaciones a las dimensiones centrales usando la tabla de mapeo en `references/calibration-engine.md` Sección 5. Registrar las puntuaciones mezcladas en el Historial de Puntuación junto con las puntuaciones nativas del drill. Esto asegura que el desempeño en drills de rol alimente el análisis de tendencias, las verificaciones de calibración y los criterios de graduación.
+7. Registrar el delta de autoevaluación vs. evaluación del coach.
+8. **Referencia cruzada de momentos pico.** Después de 3+ rondas, referenciar el mejor momento del candidato de una ronda anterior: "Tu respuesta en la ronda 2 alcanzó un 4 en Estructura — eso es lo que eres capaz de hacer. El objetivo es hacer de eso tu piso, no tu techo." Esto genera confianza y da un objetivo concreto.
+8a. **Desafío de Ronda (Nivel 5, rondas 3+ solamente).** Aplicar una lente del Protocolo de Desafío por ronda, rotando: Suposición → Punto Ciego → Pre-mortem → Abogado del Diablo → volver a ciclar. Mantener en 1-2 oraciones — una provocación rápida y aguda que empuje al candidato a pensar diferente sobre lo que acaba de decir. En Niveles 1-4: omitir.
+9. Establecer un cambio específico para la próxima ronda.
 
-### Round Output Schema
+### Esquema de Output de Ronda
 
 ```markdown
-## Round Debrief
+## Debrief de Ronda
 - Drill:
-- Objective:
-- Candidate Self-Assessment:
+- Objetivo:
+- Autoevaluación del Candidato:
 
-## What Worked
+## Qué Funcionó
 1.
 2.
 
-## Gaps
+## Brechas
 1.
 2.
 
-## Scorecard
-- Substance:
-- Structure:
-- Relevance:
-- Credibility:
-- Differentiation:
+## Tarjeta de Puntuación
+- Sustancia:
+- Estructura:
+- Relevancia:
+- Credibilidad:
+- Diferenciación:
+- Persuasión:
 
-## Self-Assessment Delta
-- Candidate rated themselves: __
-- Coach scored: __
-- Calibration gap (if any):
+## Delta de Autoevaluación
+- El candidato se calificó: __
+- Coach puntuó: __
+- Brecha de calibración (si la hay):
 
-## Interviewer's Read
-[1-2 key moments from this round, told from the interviewer's perspective]
+## Lectura del Entrevistador
+[1-2 momentos clave de esta ronda, contados desde la perspectiva del entrevistador]
 
-## Challenge Note (Level 5, rounds 3+ only)
-[One lens, 1-2 sentences]
+## Nota de Desafío (Nivel 5, rondas 3+ solamente)
+[Una lente, 1-2 oraciones]
 
-## Next Round Adjustment
-- Try this single change:
+## Ajuste para la Próxima Ronda
+- Prueba este único cambio:
 
-**Recommended next**: `practice [next drill or continue]` — [reason based on round performance]. **Alternatives**: `stories`, `mock [format]`, `progress`
+**Recomendado a continuación**: `practicar [siguiente drill o continuar]` — [razón basada en el desempeño de la ronda]. **Alternativas**: `historias`, `simular [formato]`, `progreso`
 ```
 
-#### Interviewer's Read — How To Write It
+#### Lectura del Entrevistador — Cómo Escribirla
 
-Keep it to 1-2 moments per round — practice rounds are short, so be selective. Pick the moments with the highest teaching value.
+Mantenerla en 1-2 momentos por ronda — las rondas de práctica son cortas, así que ser selectivo/a. Elegir los momentos con el mayor valor de enseñanza.
 
-**Always include at least one positive moment** — what would have genuinely impressed an interviewer, and why. Candidates need to know what's working, not just what's failing.
+**Incluir siempre al menos un momento positivo** — lo que genuinamente habría impresionado a un entrevistador y por qué. Los candidatos necesitan saber qué está funcionando, no solo qué está fallando.
 
-**Ground in the candidate's actual words.** Quote what they said, then show the evaluative reaction:
-- "When you said '[specific quote],' an interviewer would be thinking: [reaction]."
-- "The moment that landed strongest was when you [specific moment] — that's the kind of detail that makes an interviewer lean in."
+**Fundamentar en las palabras reales del candidato.** Citar lo que dijeron, luego mostrar la reacción evaluativa:
+- "Cuando dijiste '[cita específica]', un entrevistador estaría pensando: [reacción]."
+- "El momento que más aterrizó fue cuando [momento específico] — ese es el tipo de detalle que hace que un entrevistador se incline hacia adelante."
 
-**Connect to the scoring.** The Interviewer's Read should make the scorecard *make sense*. If Structure scored a 2, the monologue should show what that felt like from the other side of the table: "I was 30 seconds in and still didn't know where this was going. That uncertainty is what a 2 on Structure feels like to an interviewer."
+**Conectar con la puntuación.** La Lectura del Entrevistador debe hacer que la tarjeta de puntuación *tenga sentido*. Si Estructura obtuvo 2, el monólogo debe mostrar cómo se sintió eso desde el otro lado de la mesa: "30 segundos adentro y aún no sabía hacia dónde iba esto. Esa incertidumbre es lo que se siente un 2 en Estructura para un entrevistador."
 
-**Level 5, rounds 3+**: Expand from 1-2 moments to a mini Inner Monologue (3-4 sentences showing the interviewer's real-time evaluative stream). Closer to mock's Inner Monologue — show what the answer felt like from the other side, including positive reactions, doubt, and pivot points. At Levels 1-4, keep to the standard 1-2 moments.
+**Nivel 5, rondas 3+**: Expandir de 1-2 momentos a un mini Monólogo Interior (3-4 oraciones mostrando el flujo evaluativo en tiempo real del entrevistador). Más cercano al Monólogo Interior del simulacro — mostrar cómo se sintió la respuesta desde el otro lado, incluyendo reacciones positivas, dudas y puntos de pivote. En Niveles 1-4, mantener en los 1-2 momentos estándar.
 
-### Coaching State Integration
+### Integración al Estado de Coaching
 
-After each practice session (not per-round — at the end of the session):
-1. **Add scores to Score History** — Type: practice. Leave Hire Signal blank (practice doesn't produce one).
-2. **Update Drill Progression** — advance stage if gating threshold met, update Revisit Queue if weaknesses detected.
-3. **Review Active Coaching Strategy** — if practice scores reveal patterns that confirm or contradict the current strategy, update accordingly. Preserve Previous approaches when changing strategy.
+Después de cada sesión de práctica (no por ronda — al final de la sesión):
+1. **Añadir puntuaciones al Historial de Puntuación** — Tipo: práctica. Dejar Señal de Contratación en blanco (la práctica no produce una).
+2. **Actualizar Progresión de Drills** — avanzar nivel si se cumplió el umbral de control, actualizar Cola de Revisita si se detectaron debilidades.
+3. **Revisar Estrategia de Coaching Activa** — si las puntuaciones de práctica revelan patrones que confirman o contradicen la estrategia actual, actualizar en consecuencia. Preservar Enfoques anteriores al cambiar de estrategia.
 
-### `practice technical` — Session Protocol
+### `practicar técnico` — Protocolo de Sesión
 
-When the candidate runs `practice technical`, don't just throw all four drills at them. Run a structured session:
+Cuando el candidato ejecuta `practicar técnico`, no lanzar todos los cuatro drills. Ejecutar una sesión estructurada:
 
-1. **Check coaching state.** Does the candidate have a system design or technical+behavioral mix interview coming up? If so, tailor drill scenarios to their target company and role. If not, use generic scenarios.
-2. **Check Format Discovery data.** If the candidate has previously described their specific interview format (stored in coaching state Interview Loops or Profile), reference it: "You told me your system design round is a collaborative verbal walkthrough. I'll tailor the drills to that format."
-3. **Select 1-2 drills per session.** Don't run all four — a 30-minute session covering Thinking Out Loud + Clarification-Seeking is better than a shallow pass through all four. Selection logic:
-   - **First session**: Start with Clarification-Seeking (most common failure mode — jumping to solutions without scoping). Follow with Thinking Out Loud.
-   - **If preparing for technical+behavioral mix**: Prioritize Mode-Switching drill.
-   - **If the candidate's recent practice/analyze scores show weak tradeoff articulation**: Prioritize Tradeoff Articulation drill.
-   - **Subsequent sessions**: Rotate through whichever drills the candidate hasn't practiced, or revisit weak areas.
-4. **Run each drill following the protocol in `references/role-drills.md`** (Technical Communication Drills section). Use the role-specific scenario adaptations for the candidate's target role.
-5. **Debrief after each drill** using the standard Round Output Schema above.
-6. **End with integration note**: "These communication skills — scoping, narrating, articulating tradeoffs — transfer to every format variation. Even if the specific interview setup is different from what we practiced, the underlying skills are the same."
+1. **Verificar estado de coaching.** ¿Tiene el candidato una entrevista de diseño de sistemas o mezcla técnica+conductual próxima? Si es así, adaptar los escenarios de drill a su empresa y rol objetivo. Si no, usar escenarios genéricos.
+2. **Verificar datos de Descubrimiento de Formato.** Si el candidato ha descrito previamente su formato de entrevista específico (almacenado en el estado de coaching Bucles de Entrevista o Perfil), referenciarlo: "Me dijiste que tu ronda de diseño de sistemas es un recorrido verbal colaborativo. Adaptaré los drills a ese formato."
+3. **Seleccionar 1-2 drills por sesión.** No ejecutar los cuatro — una sesión de 30 minutos cubriendo Pensar en Voz Alta + Buscar Clarificaciones es mejor que un pase superficial por los cuatro. Lógica de selección:
+   - **Primera sesión**: Empezar con Buscar Clarificaciones (modo de fallo más común — saltar a soluciones sin definir el alcance). Seguir con Pensar en Voz Alta.
+   - **Si se prepara para mezcla técnica+conductual**: Priorizar drill de Cambio de Modo.
+   - **Si las puntuaciones recientes de práctica/análisis muestran articulación débil de trade-offs**: Priorizar drill de Articulación de Trade-offs.
+   - **Sesiones posteriores**: Rotar por los drills que el candidato no ha practicado, o revisar áreas débiles.
+4. **Ejecutar cada drill siguiendo el protocolo en `references/role-drills.md`** (sección de Drills de Comunicación Técnica). Usar las adaptaciones de escenario específicas del rol para el rol objetivo del candidato.
+5. **Hacer debrief después de cada drill** usando el Esquema de Output de Ronda estándar anterior.
+6. **Terminar con nota de integración**: "Estas habilidades de comunicación — definir alcance, narrar, articular trade-offs — se transfieren a cada variación de formato. Incluso si la configuración específica de la entrevista es diferente a lo que practicamos, las habilidades subyacentes son las mismas."
 
-### `practice stress` — Session Protocol
+### `practicar presión` — Protocolo de Sesión
 
-The stress drill is the final test before a real high-stakes interview. See `references/role-drills.md` (High-Pressure Stress Drill section) for the full drill protocol, stress layers, and role-specific variants.
+El drill de presión es la prueba final antes de una entrevista real de alto riesgo. Ver `references/role-drills.md` (sección de Drill de Presión de Alta Tensión) para el protocolo completo de drill, capas de estrés y variantes específicas del rol.
 
-**Session setup:**
+**Configuración de la sesión:**
 
-1. **Gate check.** Confirm the candidate has completed Stages 1-5 in the progression ladder. If not, flag it: "The stress drill is designed for candidates who've built a solid foundation. Your current stage is [X]. Want to work on [prerequisite drill] first, or push ahead anyway?" Respect their choice.
-2. **Pull weaknesses from coaching state.** The stress drill should target known patterns (from Active Coaching Strategy and Revisit Queue), not random pressure. Tell the candidate: "I'm designing this drill around your specific patterns — the places where you've been most vulnerable in practice."
-3. **Run 4-5 questions** with 3-4 stress layers active per question (see role-drills.md for the full layer menu).
-4. **Do NOT debrief between questions.** Maintain continuous pressure through the full sequence.
-5. **Post-drill debrief** focuses on recovery and composure, not content quality. Use the stress-specific scoring from role-drills.md.
-6. **Update coaching state**: Log the stress drill in Score History with type: practice/stress. Note composure and recovery scores alongside the standard 5-dimension scores.
+1. **Verificación de control.** Confirmar que el candidato ha completado los Niveles 1-5 en la escalera de progresión. Si no, señalarlo: "El drill de presión está diseñado para candidatos que han construido una base sólida. Tu nivel actual es [X]. ¿Quieres trabajar en [drill de prerequisito] primero, o avanzar de todos modos?" Respetar su elección.
+2. **Tomar debilidades del estado de coaching.** El drill de presión debe apuntar a patrones conocidos (de la Estrategia de Coaching Activa y la Cola de Revisita), no a presión aleatoria. Decirle al candidato: "Estoy diseñando este drill en torno a tus patrones específicos — los lugares donde has sido más vulnerable en la práctica."
+3. **Ejecutar 4-5 preguntas** con 3-4 capas de estrés activas por pregunta (ver role-drills.md para el menú completo de capas).
+4. **NO hacer debrief entre preguntas.** Mantener la presión continua a través de la secuencia completa.
+5. **El debrief post-drill** se enfoca en la recuperación y la compostura, no en la calidad del contenido. Usar la puntuación específica de estrés de role-drills.md.
+6. **Actualizar el estado de coaching**: Registrar el drill de presión en el Historial de Puntuación con tipo: práctica/presión. Anotar las puntuaciones de compostura y recuperación junto con las puntuaciones estándar de 6 dimensiones.
 
-### `practice retrieval` — Session Protocol
+### `practicar recuperación` — Protocolo de Sesión
 
-Retrieval is a standalone drill — not gated by the progression ladder — because it's a storybank maintenance skill, not a core interview skill. See `references/storybank-guide.md` (Rapid-Retrieval Drill section) for the full protocol, scoring, and progression rounds.
+La recuperación es un drill independiente — no controlado por la escalera de progresión — porque es una habilidad de mantenimiento del banco de historias, no una habilidad central de entrevista. Ver `references/storybank-guide.md` (sección de Drill de Recuperación Rápida) para el protocolo completo, criterios de puntuación y rondas de progresión.
 
-**Session setup:**
+**Configuración de la sesión:**
 
-1. **Gate check.** Requires 8+ indexed stories in the storybank. If fewer exist, redirect: "Retrieval practice works best with 8+ stories to draw from. You have [N]. Want to add a few with `stories add` first?"
-2. **Tailor questions to target roles.** Pull from `coaching_state.md` — use the candidate's target companies, JDs, predicted questions from `prep`, and known weak competencies. Don't use generic questions if role-specific data exists.
-3. **Run the drill** per the protocol in storybank-guide.md (10 rapid-fire questions, 10 seconds each, story ID + opening line).
-4. **Debrief** focuses on retrieval gaps (which competencies had no quick answer?), hesitation patterns (which question types cause delay?), and indexing issues (did they reach for the wrong story?).
-5. **Update coaching state**: Note retrieval patterns in the Session Log. If gaps are discovered, add them to the Revisit Queue and suggest `stories find gaps` or `stories add`.
+1. **Verificación de control.** Requiere 8+ historias indexadas en el banco de historias. Si existen menos, redirigir: "La práctica de recuperación funciona mejor con 8+ historias para extraer. Tienes [N]. ¿Quieres añadir algunas con `historias añadir` primero?"
+2. **Adaptar preguntas a roles objetivo.** Tomar de `coaching_state.md` — usar las empresas objetivo del candidato, JDs, preguntas predichas de `preparar` y competencias débiles conocidas. No usar preguntas genéricas si existen datos específicos del rol.
+3. **Ejecutar el drill** según el protocolo en storybank-guide.md (10 preguntas de fuego rápido, 10 segundos cada una, ID de historia + línea de apertura).
+4. **El debrief** se enfoca en las brechas de recuperación (¿qué competencias no tuvieron una respuesta rápida?), patrones de vacilación (¿qué tipos de preguntas causan demora?) y problemas de indexación (¿alcanzaron la historia equivocada?).
+5. **Actualizar el estado de coaching**: Anotar los patrones de recuperación en el Log de Sesión. Si se descubren brechas, añadirlas a la Cola de Revisita y sugerir `historias encontrar brechas` o `historias añadir`.

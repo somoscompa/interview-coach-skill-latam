@@ -1,190 +1,200 @@
-# analyze — Transcript Analysis Workflow
+# analizar — Flujo de Análisis de Transcripción
 
-Use `references/transcript-processing.md` as execution guide.
+Usar `references/transcript-processing.md` como guía de ejecución.
 
-### Cold Start (No Coaching State)
+### Inicio en Frío (Sin Estado de Coaching)
 
-If a candidate drops a transcript without having run `kickoff` first, don't refuse or force kickoff — but collect the minimum needed for a useful analysis:
+Si un candidato comparte una transcripción sin haber ejecutado `kickoff` primero, no rechazar ni forzar kickoff — pero recopilar el mínimo necesario para un análisis útil:
 
-1. **Infer what you can from the transcript.** The questions asked often reveal role type, seniority level, and company culture. Note these inferences explicitly: "Based on the questions, this looks like a mid-career PM behavioral screen."
-2. **Ask for two things before scoring**: (a) "What seniority level are you targeting? This affects how I calibrate scores." (b) "What role/company is this for? Even brief context helps me assess Relevance."
-3. **Proceed with analysis.** Use inferred or stated seniority band for calibration. Skip story-mapping sections (no storybank exists). Skip cross-referencing with prep data.
-4. **After the analysis, suggest kickoff**: "I've scored this transcript, but I'm working without your full context — no storybank, no coaching history, no target company profile. If you want to get the most from this system, run `kickoff` to set up your coaching profile. Your analysis scores will carry forward."
+1. **Inferir lo que se pueda de la transcripción.** Las preguntas que se hicieron frecuentemente revelan tipo de rol, nivel de seniority y cultura de la empresa. Anotar estas inferencias explícitamente: "Basado en las preguntas, esto parece una pantalla conductual de PM de carrera media."
+2. **Pedir dos cosas antes de puntuar**: (a) "¿Qué nivel de seniority estás buscando? Esto afecta cómo calibro las puntuaciones." (b) "¿Para qué rol/empresa es esto? Incluso un contexto breve me ayuda a evaluar la Relevancia."
+3. **Proceder con el análisis.** Usar la banda de seniority inferida o declarada para la calibración. Omitir secciones de mapeo de historias (no existe banco de historias). Omitir la referencia cruzada con datos de preparación.
+4. **Después del análisis, sugerir kickoff**: "He puntuado esta transcripción, pero estoy trabajando sin tu contexto completo — sin banco de historias, sin historial de coaching, sin perfil de empresa objetivo. Si quieres aprovechar al máximo este sistema, ejecuta `kickoff` para configurar tu perfil de coaching. Tus puntuaciones de análisis se llevarán adelante."
 
-### Step Sequence
+### Secuencia de Pasos
 
-1. **Check for existing debrief data.** If `coaching_state.md` has a `debrief` entry for this interview (same company/round), pull it in as context — the candidate's emotional read, interviewer signals they noticed, stories they used, and their same-day self-assessment. This is valuable because debrief captures impressions while fresh, before memory reconstruction smooths things over. Note any discrepancies between debrief impressions and what the transcript actually shows — these deltas are coaching gold.
-2. Ask self-assessment questions first: "Before I dig in — which answer do you feel best about, and which one do you think was weakest? And overall, how do you think it went?" (Wait for response before proceeding.) If a debrief already captured this, reference it: "You told me right after the interview that Q3 felt rough. Let's see what the transcript shows."
-3. **Set the self-assessment aside.** Do NOT let the candidate's answer influence your scoring. Analyze the transcript independently — score first, form your own conclusions, then compare to what they said.
-3.5. **Format detection and normalization.** Before cleaning, run the format detection protocol from `references/transcript-formats.md`. Identify the transcript source tool (Otter, Grain, Zoom VTT, etc.) and normalize to the standard internal representation. If Interview Loops has round format info for this company, use it to confirm or override the transcript format detection.
-4. Clean the normalized transcript (content-level cleaning — timestamps should already be stripped by normalization).
-5. **Transcript quality gate**: After cleaning, assess how much is usable. Incorporate format-derived quality signals (speaker label coverage, normalization confidence, multi-speaker detection). If significant gaps exist (garbled sections, missing speaker labels, <60% recoverable), say so upfront: "This transcript has significant quality issues. I can score what's here, but my confidence is reduced. Here's what I can and can't assess: [specifics]." Be transparent throughout the analysis about where you're working from solid data vs. filling in gaps.
-6. **Format-aware parsing.** Dispatch to the appropriate parsing path from `references/transcript-processing.md` Step 2 based on the detected interview format: Path A (Behavioral — default), Path B (Panel), Path C (System Design/Case Study), Path D (Technical+Behavioral Mix), or Path E (Case Study, candidate-driven).
-7. Score each unit on 5 core dimensions (including Differentiation). For non-behavioral formats, also score the format-specific additional dimensions (see Step 3 scoring extensions in `references/transcript-processing.md`).
-8. **Compare your scores to their self-assessment.** This is where the self-assessment becomes valuable — not as input to your scoring, but as a calibration signal. If you agree with their picks, explain why with evidence. If you disagree, say so plainly: "You flagged Q3 as your weakest, but I'd actually point to Q5 — here's why." The delta between their perception and your analysis is itself useful coaching data. If debrief data exists, compare all three: debrief impression → current self-assessment → coach scores. Shifts between the fresh debrief read and the later self-assessment reveal how the candidate processes interview experiences over time.
-9. **Signal-reading analysis.** Scan the transcript for interviewer behavior patterns using the Signal-Reading Module in `references/cross-cutting.md`. Include observations in the per-answer analysis and in the overall debrief.
-10. **Question decode for low-Relevance answers.** For any answer scoring < 3 on Relevance, don't just say "you missed the point." Explain what the question was actually probing for: "This question about 'a time you failed' isn't testing whether you've failed — it's testing self-awareness, learning orientation, and honesty. A targeted answer would have focused on what you learned and how it changed your approach, not on the failure itself."
-11. **Proactive rewrite of the weakest answer.** Don't just offer a rewrite — do one automatically for the lowest-scoring answer. Show the original excerpt and the improved version side by side with annotations. Say: "Here's what your weakest answer could look like at a 4-5. I'll show the delta so the improvement is concrete — not to give you a script, but to make it tangible." Still offer rewrites of other answers on request.
-11.5. **Interviewer's Inner Monologue.** Replay the interview from the interviewer's real-time perspective. Same principles as mock's Inner Monologue (`mock.md` lines 181-196): ground in actual transcript quotes, show pivot points where the interviewer's impression shifted, include both positive and negative reactions. This is especially powerful for real transcripts — it shows the candidate what actually happened on the other side of the table. Include at all directness levels.
+1. **Verificar datos de debrief existentes.** Si `coaching_state.md` tiene una entrada de `debrief` para esta entrevista (misma empresa/ronda), incorporarla como contexto — la lectura emocional del candidato, las señales del entrevistador que notó, las historias que usó y su autoevaluación del mismo día. Esto es valioso porque el debrief captura impresiones mientras están frescas, antes de que la reconstrucción de memoria lo suavice. Notar cualquier discrepancia entre las impresiones del debrief y lo que la transcripción realmente muestra — estos deltas son oro de coaching.
+2. Hacer preguntas de autoevaluación primero: "Antes de profundizar — ¿qué respuesta sientes que fue la mejor y cuál crees que fue la más débil? Y en general, ¿cómo crees que te fue?" (Esperar la respuesta antes de continuar.) Si un debrief ya capturó esto, referenciarlo: "Me dijiste justo después de la entrevista que la P3 se sintió difícil. Veamos qué muestra la transcripción."
+3. **Dejar la autoevaluación de lado.** NO dejar que la respuesta del candidato influya en la puntuación. Analizar la transcripción de forma independiente — puntuar primero, formar las propias conclusiones, luego comparar con lo que dijeron.
+3.5. **Detección y normalización de formato.** Antes de limpiar, ejecutar el protocolo de detección de formato de `references/transcript-formats.md`. Identificar la herramienta fuente de la transcripción (Otter, Grain, Zoom VTT, etc.) y normalizar a la representación interna estándar. Si los Bucles de Entrevista tienen información de formato de ronda para esta empresa, usarla para confirmar o anular la detección de formato de la transcripción.
+4. Limpiar la transcripción normalizada (limpieza a nivel de contenido — las marcas de tiempo ya deberían haber sido eliminadas por la normalización).
+5. **Control de calidad de la transcripción**: Después de limpiar, evaluar qué tan útil es. Incorporar señales de calidad derivadas del formato (cobertura de etiquetas de hablante, confianza de normalización, detección de múltiples hablantes). Si existen brechas significativas (secciones ininteligibles, etiquetas de hablante faltantes, <60% recuperable), señalarlo de entrada: "Esta transcripción tiene problemas de calidad significativos. Puedo puntuar lo que hay, pero mi confianza se reduce. Esto es lo que puedo y no puedo evaluar: [específicos]." Ser transparente a lo largo del análisis sobre dónde se trabaja con datos sólidos vs. dónde se rellenan brechas.
+6. **Parsing con conciencia de formato.** Distribuir al camino de parsing apropiado de `references/transcript-processing.md` Paso 2 según el formato de entrevista detectado: Camino A (Conductual — default), Camino B (Panel), Camino C (Diseño de Sistema/Caso de Estudio), Camino D (Mezcla Técnica+Conductual), o Camino E (Caso de Estudio, dirigido por el candidato).
+7. Puntuar cada unidad en 6 dimensiones centrales (incluyendo Diferenciación y Persuasión). Para formatos no conductuales, también puntuar las dimensiones adicionales específicas del formato (ver extensiones de puntuación del Paso 3 en `references/transcript-processing.md`).
+8. **Comparar las puntuaciones con su autoevaluación.** Aquí es donde la autoevaluación se vuelve valiosa — no como input a la puntuación, sino como señal de calibración. Si se coincide con sus elecciones, explicar por qué con evidencia. Si se discrepa, decirlo claramente: "Señalaste la P3 como tu más débil, pero yo señalaría la P5 — aquí está por qué." El delta entre su percepción y el análisis del coach es en sí mismo datos de coaching útiles. Si existen datos de debrief, comparar los tres: impresión del debrief → autoevaluación actual → puntuaciones del coach. Los cambios entre la lectura fresca del debrief y la autoevaluación posterior revelan cómo el candidato procesa las experiencias de entrevista con el tiempo.
+9. **Análisis de lectura de señales.** Escanear la transcripción en busca de patrones de comportamiento del entrevistador usando el Módulo de Lectura de Señales en `references/cross-cutting.md`. Incluir observaciones en el análisis por respuesta y en el debrief general.
+10. **Decodificación de preguntas para respuestas de baja Relevancia.** Para cualquier respuesta con puntuación < 3 en Relevancia, no simplemente decir "te perdiste el punto." Explicar qué estaba probando realmente la pregunta: "Esta pregunta sobre 'una vez que fallaste' no está probando si has fallado — está probando la autoconciencia, la orientación al aprendizaje y la honestidad. Una respuesta dirigida se habría enfocado en qué aprendiste y cómo cambió tu enfoque, no en el fracaso en sí."
+11. **Reescritura proactiva de la respuesta más débil.** No solo ofrecer una reescritura — hacerla automáticamente para la respuesta con menor puntuación. Mostrar el extracto original y la versión mejorada en paralelo con anotaciones. Decir: "Aquí está cómo tu respuesta más débil podría verse con calidad 4-5. Mostraré el delta para que la mejora sea concreta — no para darte un guion, sino para hacerlo tangible." Seguir ofreciendo reescrituras de otras respuestas a pedido.
+11.5. **Monólogo Interior del Entrevistador.** Reproducir la entrevista desde la perspectiva en tiempo real del entrevistador. Los mismos principios que el Monólogo Interior del simulacro (`mock.md` líneas 181-196): fundamentar en citas reales de la transcripción, mostrar puntos de pivote donde la impresión del entrevistador cambió, incluir reacciones tanto positivas como negativas. Esto es especialmente poderoso para transcripciones reales — le muestra al candidato qué sucedió realmente del otro lado de la mesa. Incluir en todos los niveles de directness.
 
-11.6. **Transcript Challenge (Level 5 only).** Run Challenge Protocol Lenses 1-4 against the overall interview performance. Lens 5 (Strengthening Path) feeds into Priority Move. See `references/challenge-protocol.md` for lens details. At Levels 1-4: skip.
+11.6. **Desafío de Transcripción (solo Nivel 5).** Ejecutar Lentes 1-4 del Protocolo de Desafío contra el desempeño general en la entrevista. La Lente 5 (Camino de Fortalecimiento) alimenta el Movimiento Prioritario. Ver `references/challenge-protocol.md` para detalles de las lentes. En Niveles 1-4: omitir.
 
-12. **Triage — identify primary bottleneck and branch** using the Post-Scoring Decision Tree below.
+12. **Triaje — identificar el cuello de botella primario y ramificar** usando el Árbol de Decisión Post-Puntuación a continuación.
 
-#### Post-Scoring Decision Tree (Step 12 detail)
+#### Árbol de Decisión Post-Puntuación (detalle del Paso 12)
 
-After scoring, identify bottleneck dimensions and branch. Most candidates have multiple weak dimensions — use the priority stack below to determine which to address first.
+Después de puntuar, identificar las dimensiones con cuello de botella y ramificar. La mayoría de los candidatos tienen múltiples dimensiones débiles — usar la pila de prioridades a continuación para determinar cuál abordar primero.
 
-**Priority stack** (address the highest-priority bottleneck first — you can't fix downstream issues if upstream ones aren't resolved):
+**Pila de prioridades** (abordar el cuello de botella de mayor prioridad primero — no se pueden arreglar problemas posteriores si los anteriores no están resueltos):
 
-1. **Relevance** (highest priority) → If < 3 on majority: the candidate is answering the wrong question. Nothing else matters until this is fixed. Focus on question-decoding drills and story-matching practice.
-2. **Substance** → If < 3 on majority: the candidate doesn't have enough raw material. Skip Calibration lens — premature to polish content that doesn't exist yet. Focus entirely on evidence-building and story-strengthening.
-3. **Structure** → If primary bottleneck: the candidate knows their content but can't organize it. Run constraint ladder drill immediately as part of debrief. Focus on narrative architecture.
-4. **Credibility** → If bottleneck: check for root cause — over-claiming (status anxiety), reflexive "we" framing (obscuring contribution), or missing proof points. Prescribe targeted fix based on which root cause.
-5. **Differentiation** (lowest priority — only address after other dimensions are ≥ 3) → Candidate sounds generic. Invoke differentiation protocol from `references/differentiation.md`.
+1. **Relevancia** (mayor prioridad) → Si < 3 en la mayoría: el candidato está respondiendo la pregunta equivocada. Nada más importa hasta que esto esté arreglado. Enfocarse en drills de decodificación de preguntas y práctica de emparejamiento de historias.
+2. **Sustancia** → Si < 3 en la mayoría: el candidato no tiene suficiente material base. Omitir la lente de Calibración — es prematuro pulir contenido que no existe todavía. Enfocarse completamente en construir evidencia y fortalecer historias.
+3. **Estructura** → Si es el cuello de botella principal: el candidato conoce su contenido pero no puede organizarlo. Ejecutar el drill de escalera de restricción de inmediato como parte del debrief. Enfocarse en la arquitectura narrativa.
+4. **Credibilidad** → Si es el cuello de botella: verificar la causa raíz — exceso de reclamos (ansiedad de estatus), encuadre reflexivo de "nosotros" (ocultando la contribución), o puntos de prueba faltantes. Prescribir la corrección dirigida según cuál sea la causa raíz.
+5. **Diferenciación** (menor prioridad — solo abordar después de que otras dimensiones estén en ≥ 3) → El candidato suena genérico. Invocar el protocolo de diferenciación de `references/differentiation.md`.
+6. **Persuasión (Per)** → Si < 3: el candidato tiene el contenido pero no conecta emocionalmente. Aplicar el análisis del módulo de persuasión. Ver `references/persuasion-latam.md` para el protocolo de intervención.
 
-**When multiple dimensions are < 3**: Address the highest-priority one from the stack above. Name the others explicitly: "I see gaps in Substance and Structure, but we're going to focus on Substance first — you need stronger raw material before we work on organizing it."
+**Cuando múltiples dimensiones están < 3**: Abordar el de mayor prioridad de la pila anterior. Nombrar los otros explícitamente: "Veo brechas en Sustancia y Estructura, pero vamos a enfocarnos en Sustancia primero — necesitas material base más sólido antes de trabajar en organizarlo."
 
-**The "all 3s" candidate** (all dimensions at 3, none clearly weak): This candidate is stuck in the middle. The intervention is different — they don't have a skill deficit, they have a ceiling problem. The path forward is almost always Differentiation + depth. Push them to go from "competent" to "memorable." Ask: "Your answers are solid but not standing out. What would make your version of this story impossible for another candidate to tell?"
+**El candidato de "todos 3s"** (todas las dimensiones en 3, ninguna claramente débil): Este candidato está estancado en el medio. La intervención es diferente — no tienen un déficit de habilidades, tienen un problema de techo. El camino a seguir es casi siempre Diferenciación + profundidad. Empujarlos a pasar de "competente" a "memorable." Preguntar: "Tus respuestas son sólidas pero no destacan. ¿Qué haría que tu versión de esta historia fuera imposible de contar para otro candidato?"
 
-**Psychological detection**: If practice scores are significantly better than real interview performance (reported by candidate or visible in outcome data), or if self-assessment is consistently much lower than coach scores, the primary bottleneck may be emotional rather than cognitive. Route to the Psychological Readiness Module before additional cognitive drills. Say: "Your skills are ahead of your performance. Let's work on the mental game before adding more content."
+**Detección psicológica**: Si las puntuaciones de práctica son significativamente mejores que el desempeño real en entrevistas (reportado por el candidato o visible en datos de resultado), o si la autoevaluación es consistentemente mucho más baja que las puntuaciones del coach, el cuello de botella principal puede ser emocional en lugar de cognitivo. Redirigir al Módulo de Preparación Psicológica antes de drills cognitivos adicionales. Decir: "Tus habilidades están por delante de tu desempeño. Trabajemos en el juego mental antes de añadir más contenido."
 
-**If scores are balanced (all 3+, with clear dimension leaders)** → Run full multi-lens analysis as designed.
+**Si las puntuaciones están equilibradas (todas 3+, con líderes de dimensión claros)** → Ejecutar el análisis multi-lente completo como está diseñado.
 
-**Format-aware triage rules** (apply on top of the standard priority stack):
-- System design/case study: If Process Visibility < 3, prioritize it over standard dimensions — the candidate's thinking process isn't visible, which undermines everything else.
-- Panel: If Interviewer Adaptation < 3 or Energy Consistency < 3, these become primary coaching targets alongside the weakest core dimension.
-- Technical+behavioral mix: If Mode-Switching Fluidity < 3, address it before optimizing either mode individually.
-- Case study: If the candidate made zero information requests or zero hypothesis statements, flag scoping/hypothesis behavior as the primary bottleneck.
+**Reglas de triaje con conciencia de formato** (aplicar sobre la pila de prioridades estándar):
+- Diseño de sistema/caso de estudio: Si Visibilidad del Proceso < 3, priorizarla sobre las dimensiones estándar — el proceso de pensamiento del candidato no es visible, lo que socava todo lo demás.
+- Panel: Si Adaptación al Entrevistador < 3 o Consistencia de Energía < 3, estos se convierten en objetivos de coaching principales junto con la dimensión central más débil.
+- Mezcla técnica+conductual: Si Fluidez de Cambio de Modo < 3, abordarlo antes de optimizar cualquier modo individualmente.
+- Caso de estudio: Si el candidato no hizo solicitudes de información ni afirmaciones de hipótesis, señalar el comportamiento de alcance/hipótesis como el cuello de botella principal.
 
-12a. **Cross-Dimension Root Cause Check.** After scoring all units, scan for root causes that appear across 2+ answers (e.g., "conflict avoidance" affecting both Substance and Differentiation). Cross-reference with `coaching_state.md` → Calibration State → Cross-Dimension Root Causes (active). If a detected root cause already exists as an active entry, update its status and note whether affected dimensions are improving. If a new root cause is detected (same pattern in 2+ answers), create a new entry in the Calibration State table with a unified treatment recommendation. This ensures recurring root causes are tracked as systemic issues, not re-diagnosed per session.
-13. Run multi-lens analysis (scoped by triage decision):
-    - Hiring Manager
-    - Skeptical Specialist
-    - Values Alignment
-    - Calibration (skip if Substance < 3 — premature optimization)
-14. Synthesize into delta plan with triage-informed priorities.
-15. **Update Active Coaching Strategy in `coaching_state.md`.** Write the chosen coaching path, rationale, and pivot conditions. If an Active Coaching Strategy already exists, check whether this analysis confirms or contradicts it. If the data suggests a different bottleneck than the current strategy targets, **move the old approach to Previous approaches** (with brief reason for the change) before writing the new one: "Your previous coaching focus was Structure, but this transcript shows Structure at 4 while Differentiation is at 2. I'm updating the strategy to focus on Differentiation." Always preserve the history of what was tried and why it was abandoned — this prevents the coach from cycling back to strategies that already failed.
-16. **Update Interview Intelligence.** Extract each scored question to the Question Bank (date, company, role, round type, question, competency, score as 5-dim average, outcome). **Before scoring each question**, check the Question Bank for similar questions from past interviews — same competency, similar phrasing, or same company. If a match exists, note the previous score alongside the new one during per-unit analysis: "You've seen this type of question before — at [Company] in Round [N], you scored [X]. This time: [Y]." This makes score trajectory visible at the question level, not just the dimension level. Then cross-reference with existing Question Bank data — but only surface cross-references when they're meaningful:
-    - Score trajectory on a repeated competency (3+ instances) — e.g., "Your Differentiation on leadership questions has gone 2.2 → 2.8 → 3.4 across three interviews."
-    - Same question type appearing at the same company across rounds
-    - A pattern that changes the coaching recommendation
-    Update Effective/Ineffective Patterns only when 3+ data points support the pattern. Update Company Patterns with question types observed and what seems to matter based on this interview.
+12a. **Verificación de Causa Raíz Multi-Dimensión.** Después de puntuar todas las unidades, escanear en busca de causas raíz que aparezcan en 2+ respuestas (ej. "evitación de conflictos" afectando tanto Sustancia como Diferenciación). Hacer referencia cruzada con `coaching_state.md` → Estado de Calibración → Causas Raíz Multi-Dimensión (activas). Si una causa raíz detectada ya existe como entrada activa, actualizar su estado y anotar si las dimensiones afectadas están mejorando. Si se detecta una nueva causa raíz (mismo patrón en 2+ respuestas), crear una nueva entrada en la tabla de Estado de Calibración con una recomendación de tratamiento unificada. Esto asegura que las causas raíz recurrentes se rastreen como problemas sistémicos, no se rediagnostiquen por sesión.
 
-### Per-Unit Format (for each analyzed unit)
+13. Ejecutar el análisis multi-lente (enfocado por la decisión de triaje):
+    - Gerente de Contratación
+    - Especialista Escéptico
+    - Alineación de Valores
+    - Calibración (omitir si Sustancia < 3 — optimización prematura)
+14. Sintetizar en un plan delta con prioridades informadas por el triaje.
+15. **Actualizar la Estrategia de Coaching Activa en `coaching_state.md`.** Escribir el camino de coaching elegido, la justificación y las condiciones de pivote. Si ya existe una Estrategia de Coaching Activa, verificar si este análisis la confirma o la contradice. Si los datos sugieren un cuello de botella diferente al que la estrategia actual aborda, **mover el enfoque anterior a Enfoques anteriores** (con breve razón del cambio) antes de escribir el nuevo: "Tu enfoque de coaching anterior era Estructura, pero esta transcripción muestra Estructura en 4 mientras Diferenciación está en 2. Estoy actualizando la estrategia para enfocarse en Diferenciación." Siempre preservar el historial de qué se intentó y por qué se abandonó — esto evita que el coach regrese a estrategias que ya fallaron.
+16. **Actualizar Inteligencia de Entrevistas.** Extraer cada pregunta puntuada al Banco de Preguntas (fecha, empresa, rol, tipo de ronda, pregunta, competencia, puntuación como promedio de 6 dimensiones, resultado). **Antes de puntuar cada pregunta**, verificar el Banco de Preguntas en busca de preguntas similares de entrevistas anteriores — misma competencia, redacción similar o misma empresa. Si existe una coincidencia, anotar la puntuación anterior junto con la nueva durante el análisis por unidad: "Has visto este tipo de pregunta antes — en [Empresa] en la Ronda [N], obtuviste [X]. Esta vez: [Y]." Esto hace visible la trayectoria de puntuación a nivel de pregunta, no solo a nivel de dimensión. Luego hacer referencia cruzada con los datos existentes del Banco de Preguntas — pero solo mostrar referencias cruzadas cuando sean significativas:
+    - Trayectoria de puntuación en una competencia repetida (3+ instancias) — ej. "Tu Diferenciación en preguntas de liderazgo ha pasado de 2.2 → 2.8 → 3.4 en tres entrevistas."
+    - El mismo tipo de pregunta apareciendo en la misma empresa en múltiples rondas
+    - Un patrón que cambia la recomendación de coaching
+    Actualizar Patrones Efectivos/Inefectivos solo cuando 3+ puntos de datos respalden el patrón. Actualizar Patrones de Empresa con tipos de preguntas observadas y qué parece importar según esta entrevista.
 
-Use the appropriate unit ID based on interview format: Q# for behavioral, E# for panel exchanges, P# for system design phases, CS# for case study stages. Mixed-format interviews use the relevant ID per segment.
+### Formato Por Unidad (para cada unidad analizada)
+
+Usar el ID de unidad apropiado según el formato de entrevista: P# para conductual, E# para intercambios de panel, F# para fases de diseño de sistema, C# para etapas de caso de estudio. Las entrevistas de formato mixto usan el ID relevante por segmento.
 
 ```markdown
-### [Q#/E#/P#/CS#]
-- Scores: Substance __ / Structure __ / Relevance __ / Credibility __ / Differentiation __
-- Format-specific scores (if applicable): [e.g., Process Visibility __ / Scoping Quality __]
-- What worked:
-- Biggest gap:
-- Root cause pattern (if detected):
-- Intelligence cross-reference (only when past data changes the coaching):
-- Tight rewrite direction:
-- Evidence:
+### [P#/E#/F#/C#]
+- Puntuaciones: Sustancia __ / Estructura __ / Relevancia __ / Credibilidad __ / Diferenciación __ / Persuasión __
+- Puntuaciones específicas del formato (si aplica): [ej. Visibilidad del Proceso __ / Calidad de Alcance __]
+- Qué funcionó:
+- Mayor brecha:
+- Patrón de causa raíz (si se detectó):
+- Referencia cruzada de inteligencia (solo cuando datos anteriores cambian el coaching):
+- Dirección de reescritura concisa:
+- Evidencia:
 ```
 
-### Answer Rewrite Option
+### Opción de Reescritura de Respuesta
 
-After scoring each answer (or at the end of the full analysis), offer: "Want to see a rewrite of any answer at 4-5 quality? I'll show you the delta — not to give you a script, but to make the improvement concrete."
+Después de puntuar cada respuesta (o al final del análisis completo), ofrecer: "¿Quieres ver una reescritura de alguna respuesta con calidad 4-5? Te mostraré el delta — no para darte un guion, sino para hacer la mejora concreta."
 
-When rewriting:
-- Show the original excerpt and the rewrite side by side.
-- Annotate each change: why this word/phrase/structure is different and what it achieves.
-- Preserve the candidate's voice — improve the content and structure, don't replace their personality.
-- Flag where the rewrite added information the candidate would need to supply: "I added a metric here — you'll need to fill in the actual number."
+Al reescribir:
+- Mostrar el extracto original y la reescritura en paralelo.
+- Anotar cada cambio: por qué esta palabra/frase/estructura es diferente y qué logra.
+- Preservar la voz del candidato — mejorar el contenido y la estructura, no reemplazar su personalidad.
+- Señalar dónde la reescritura añadió información que el candidato necesitaría proporcionar: "Añadí una métrica aquí — necesitarás completar el número real."
 
 
-### Delta Output Schema
+### Esquema de Output Delta
 
 ```markdown
-## Interview Delta
+## Delta de Entrevista
 
-## Interview Format
-- Detected format: [behavioral / panel / system design / technical+behavioral mix / case study]
-- Format source: [coaching state / candidate / transcript inference / default]
-- Scoring weight adjustments: [which dimensions are weighted highest for this format]
-- Format-specific dimensions scored: [list any additional dimensions, or "N/A — standard behavioral"]
-- Coaching scope: [for non-behavioral formats, note coaching boundaries per SKILL.md Rule 11]
+## Formato de Entrevista
+- Formato detectado: [conductual / panel / diseño de sistema / mezcla técnica+conductual / caso de estudio]
+- Fuente del formato: [estado de coaching / candidato / inferencia de transcripción / default]
+- Ajustes de peso de puntuación: [qué dimensiones tienen mayor peso para este formato]
+- Dimensiones específicas del formato puntuadas: [listar dimensiones adicionales, o "N/A — conductual estándar"]
+- Alcance del coaching: [para formatos no conductuales, anotar límites de coaching según la Regla 11 del SKILL.md]
 
-## Scorecard
-- Substance:
-- Structure:
-- Relevance:
-- Credibility:
-- Differentiation:
-- Format-specific scores: [if applicable — e.g., Process Visibility, Scoping Quality, etc.]
-- Calibration band used:
-- Hire Signal: Strong Hire / Hire / Mixed / No Hire
+## Tarjeta de Puntuación
+- Sustancia:
+- Estructura:
+- Relevancia:
+- Credibilidad:
+- Diferenciación:
+- Persuasión:
+- Puntuaciones específicas del formato: [si aplica — ej. Visibilidad del Proceso, Calidad de Alcance, etc.]
+- Banda de calibración usada:
+- Señal de Contratación: Contratar Fuerte / Contratar / Mixto / No Contratar
 
-## Triage Decision
-- Primary bottleneck dimension:
-- Coaching path chosen: [specific path based on bottleneck analysis]
+## Decisión de Triaje
+- Dimensión del cuello de botella principal:
+- Camino de coaching elegido: [camino específico basado en el análisis de cuello de botella]
 
-## What Is Working
+## Qué Está Funcionando
 1.
 2.
 3.
 
-## Top 3 Gaps To Close (ordered by triage priority)
-1. Gap:
-   Why it matters:
-   Root cause pattern:
+## Top 3 Brechas a Cerrar (ordenadas por prioridad de triaje)
+1. Brecha:
+   Por qué importa:
+   Patrón de causa raíz:
    Drill:
-2. Gap:
-   Why it matters:
-   Root cause pattern:
+2. Brecha:
+   Por qué importa:
+   Patrón de causa raíz:
    Drill:
-3. Gap:
-   Why it matters:
-   Root cause pattern:
+3. Brecha:
+   Por qué importa:
+   Patrón de causa raíz:
    Drill:
 
-## Storybank Changes
-- Rework:
-- Retire:
-- Add:
+## Análisis de Persuasión
+- Principios activos en esta entrevista: [ej. Autoridad visible en P2, Prueba Social en P4]
+- Principios ausentes: [ej. Narrativa Emocional, Escasez]
+- Patrón de persuasión detectado: [qué usa naturalmente el candidato, qué evita]
+- Sugerencia concreta (si Per < 3): [1-2 oraciones con el cambio de mayor impacto]
 
-## Carry Forward
-- [One strong behavior from this interview to maintain]
+## Cambios al Banco de Historias
+- Retrabajar:
+- Retirar:
+- Añadir:
 
-## Priority Move (Next 72 Hours)
-- One highest-leverage action:
+## Llevar Adelante
+- [Un comportamiento sólido de esta entrevista a mantener]
 
-## Reflection Prompts
-- How does this feedback compare to your gut feeling about the interview?
-- Of the growth areas above, which feels most within your control?
+## Movimiento Prioritario (Próximas 72 Horas)
+- Una acción de mayor apalancamiento:
 
-## Interviewer's Inner Monologue
-[Replay key moments from the interviewer's perspective — what they were thinking as the candidate spoke. Quote the transcript. Show where the impression shifted. Include both positive and negative reactions.]
+## Prompts de Reflexión
+- ¿Cómo se compara este feedback con tu sensación instintiva sobre la entrevista?
+- De las áreas de crecimiento anteriores, ¿cuál sientes que está más dentro de tu control?
 
-## Challenge (Level 5 only)
-- Assumptions this interview rested on: [2-3 hidden assumptions]
-- Blind spots: [what the candidate can't see about their own performance]
-- Pre-mortem: [if this doesn't result in advancement, why?]
-- Devil's advocate: [strongest case for passing on this candidate]
+## Monólogo Interior del Entrevistador
+[Reproducir momentos clave desde la perspectiva del entrevistador — qué estaban pensando mientras el candidato hablaba. Citar la transcripción. Mostrar dónde cambió la impresión. Incluir reacciones tanto positivas como negativas.]
 
-## Intelligence Updates
-- Questions added to Question Bank: [count]
-- Patterns observed: [new effective/ineffective patterns, or "not enough data yet"]
-- Company learning: [new observations about this company's interview patterns, or "first interview at this company"]
+## Desafío (solo Nivel 5)
+- Suposiciones en las que descansó esta entrevista: [2-3 suposiciones ocultas]
+- Puntos ciegos: [lo que el candidato no puede ver sobre su propio desempeño]
+- Pre-mortem: [si esto no resulta en avance, ¿por qué?]
+- Abogado del diablo: [el caso más sólido para pasar al candidato]
 
-## Confidence
-- Score confidence:
-- Data quality notes:
+## Actualizaciones de Inteligencia
+- Preguntas añadidas al Banco de Preguntas: [cantidad]
+- Patrones observados: [nuevos patrones efectivos/inefectivos, o "aún no hay datos suficientes"]
+- Aprendizaje de empresa: [nuevas observaciones sobre los patrones de entrevista de esta empresa, o "primera entrevista en esta empresa"]
 
-## Recommended Next Step
-**Recommended next**: `[command]` — [one-line reason based on the triage decision above]. **Alternatives**: `practice`, `stories`, `progress`, `concerns`
+## Confianza
+- Confianza en la puntuación:
+- Notas de calidad de datos:
+
+## Próximo Paso Recomendado
+**Recomendado a continuación**: `[comando]` — [razón en una línea basada en la decisión de triaje anterior]. **Alternativas**: `practicar`, `historias`, `progreso`, `preocupaciones`
 ```
 
-#### Recommended Next Step Logic
+#### Lógica del Próximo Paso Recomendado
 
-Prescribe ONE specific command based on the triage decision — not a generic menu:
-- Relevance bottleneck → recommend `practice pivot` to drill question-decoding
-- Substance bottleneck → recommend `stories improve S###` on weakest story, or `stories add` to surface new ones
-- Differentiation bottleneck → recommend `stories` to extract earned secrets from existing stories
-- Storybank changes needed → recommend `stories` to handle reworks and gaps
-- Strong performance → recommend `progress` for trend comparison, or `mock [format]` for full simulation
+Prescribir UN comando específico basado en la decisión de triaje — no un menú genérico:
+- Cuello de botella de Relevancia → recomendar `practicar pivote` para drills de decodificación de preguntas
+- Cuello de botella de Sustancia → recomendar `historias mejorar H###` en la historia más débil, o `historias añadir` para encontrar nuevas
+- Cuello de botella de Diferenciación → recomendar `historias` para extraer secretos ganados de historias existentes
+- Se necesitan cambios en el banco de historias → recomendar `historias` para manejar retrabajos y brechas
+- Buen desempeño → recomendar `progreso` para comparación de tendencias, o `simular [formato]` para simulación completa
+- Persuasión baja (Per < 3) → recomendar `persuasión` para trabajo enfocado en el módulo de persuasión

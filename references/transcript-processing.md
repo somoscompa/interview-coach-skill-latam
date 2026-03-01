@@ -1,624 +1,626 @@
-# Transcript Processing Guide
+# Guía de Procesamiento de Transcripciones
 
-This guide covers how to clean, parse, and analyze interview transcripts for maximum learning.
-
----
-
-## Step 0.5: Format Detection and Normalization
-
-**Before cleaning, detect the transcript source format and normalize to a standard representation.** See `references/transcript-formats.md` for the full protocol.
-
-1. Examine the first 30-50 lines for format signals (VTT headers, timestamp styles, speaker label patterns, topic headers).
-2. Identify the source format: Otter.ai, Grain, Google Meet, Zoom VTT, Granola, Microsoft Teams, Tactiq, or Manual/generic.
-3. Apply format-specific normalization rules to produce the internal representation (one speaker turn per block, timestamps stripped, speaker labels standardized).
-4. Detect speaker count: 2 speakers → Interviewer/Candidate. 3+ speakers → flag as potential panel, preserve distinct labels.
-5. Report quality signals: speaker label coverage, normalization confidence, multi-speaker detection, artifacts detected.
-
-If detection is uncertain, default to Manual/generic processing and note the ambiguity.
-
-The normalized transcript is the input to Step 1 (cleaning). Timestamps should already be stripped by normalization — Step 1 focuses on content-level cleaning only.
+Esta guía cubre cómo limpiar, parsear y analizar transcripciones de entrevistas para maximizar el aprendizaje.
 
 ---
 
-## Step 1: Clean the Transcript
+## Paso 0.5: Detección y Normalización de Formato
 
-The normalized transcript (from Step 0.5) is cleaner than raw input, but still needs content-level cleaning. Timestamps should already be stripped by normalization.
+**Antes de limpiar, detectar el formato fuente de la transcripción y normalizar a una representación estándar.** Ver `references/transcript-formats.md` para el protocolo completo.
 
-### What to Remove
-- Filler words: "um," "uh," "like," "you know," "basically"
-- False starts: "I was going to— actually, let me say—"
-- Duplicated speaker lines (any remaining after normalization)
-- Any residual timestamps not caught by normalization
+1. Examinar las primeras 30-50 líneas para detectar señales de formato (encabezados VTT, estilos de timestamp, patrones de etiquetas de hablante, encabezados de tema).
+2. Identificar el formato fuente: Otter.ai, Grain, Google Meet, Zoom VTT, Granola, Microsoft Teams, Tactiq, o Manual/genérico.
+3. Aplicar reglas de normalización específicas del formato para producir la representación interna (un turno de hablante por bloque, timestamps eliminados, etiquetas de hablante estandarizadas).
+4. Detectar número de hablantes: 2 hablantes → Entrevistador/Candidato. 3+ hablantes → marcar como posible panel, preservar etiquetas distintas.
+5. Reportar señales de calidad: cobertura de etiquetas de hablante, confianza de normalización, detección de múltiples hablantes, artefactos detectados.
 
-### What to Keep
-- Speaker labels (Interviewer / Candidate)
-- Substantive content, even if awkwardly phrased
-- Pauses marked as [pause] if they're meaningful (shows thinking)
-- Questions exactly as asked (don't paraphrase)
+Si la detección es incierta, usar por defecto el procesamiento Manual/genérico y notar la ambigüedad.
 
-### Cleaning Prompt
+La transcripción normalizada es el input al Paso 1 (limpieza). Los timestamps ya deberían estar eliminados por la normalización — el Paso 1 se enfoca solo en la limpieza a nivel de contenido.
+
+---
+
+## Paso 1: Limpiar la Transcripción
+
+La transcripción normalizada (del Paso 0.5) es más limpia que el input crudo, pero aún necesita limpieza a nivel de contenido. Los timestamps ya deberían estar eliminados por la normalización.
+
+### Qué Eliminar
+- Palabras de relleno: "um," "eh," "o sea," "básicamente," "este"
+- Falsos comienzos: "Iba a decir— en realidad, déjame reformular—"
+- Líneas de hablante duplicadas (las que queden después de la normalización)
+- Cualquier timestamp residual no capturado por la normalización
+
+### Qué Conservar
+- Etiquetas de hablante (Entrevistador / Candidato)
+- Contenido sustantivo, aunque esté formulado de manera torpe
+- Pausas marcadas como [pausa] si son significativas (muestra reflexión)
+- Preguntas exactamente como fueron formuladas (no parafrasear)
+
+### Prompt de Limpieza
 
 ```
-TASK: Clean this interview transcript.
+TAREA: Limpiar esta transcripción de entrevista.
 
-INPUT: [paste raw transcript]
+INPUT: [pegar transcripción cruda]
 
-INSTRUCTIONS:
-- Remove filler words (um, uh, like, you know, basically) without changing meaning
-- Remove false starts and self-corrections, keeping the final version
-- Fix obvious transcription errors
-- Keep speaker labels
-- Preserve the actual content and meaning
+INSTRUCCIONES:
+- Eliminar palabras de relleno (um, eh, o sea, básicamente, este) sin cambiar el significado
+- Eliminar falsos comienzos y auto-correcciones, conservando la versión final
+- Corregir errores obvios de transcripción
+- Conservar etiquetas de hablante
+- Preservar el contenido y significado real
 
-OUTPUT: Cleaned transcript ready for analysis
+OUTPUT: Transcripción limpia lista para análisis
 ```
 
 ---
 
-## Step 1.5: Transcript Quality Gate
+## Paso 1.5: Puerta de Calidad de Transcripción
 
-After cleaning, assess how much of the transcript is usable before proceeding to analysis.
+Después de limpiar, evaluar cuánto de la transcripción es utilizable antes de proceder al análisis.
 
-### Quality Assessment
+### Evaluación de Calidad
 
-| Quality Level | Criteria | Action |
+| Nivel de Calidad | Criterios | Acción |
 |---|---|---|
-| **High** (>80% clean) | Clear speaker labels, most content recoverable, questions identifiable | Proceed with full analysis. Normal evidence confidence. |
-| **Medium** (60-80% clean) | Some garbled sections, occasional missing speaker labels, most Q&A pairs recoverable | Proceed but flag: "This transcript has gaps. I'll note where my confidence is reduced." Be explicit when claims are based on incomplete data. |
-| **Low** (<60% clean) | Major gaps, missing speaker labels, garbled sections, can't identify all questions | Say so upfront: "This transcript has significant quality issues. I can score [N] of the [M] answers, but my confidence is low overall. Here's what I can and can't assess." Consider asking: "Do you remember any answers that are missing or garbled? Your memory + partial transcript is better than partial transcript alone." |
+| **Alto** (>80% limpio) | Etiquetas de hablante claras, la mayoría del contenido recuperable, preguntas identificables | Proceder con análisis completo. Confianza de evidencia normal. |
+| **Medio** (60-80% limpio) | Algunas secciones confusas, etiquetas de hablante faltantes ocasionales, la mayoría de los pares P&R recuperables | Proceder pero marcar: "Esta transcripción tiene gaps. Notaré dónde mi confianza está reducida." Ser explícito cuando las afirmaciones se basen en datos incompletos. |
+| **Bajo** (<60% limpio) | Gaps mayores, etiquetas de hablante faltantes, secciones confusas, no se pueden identificar todas las preguntas | Decirlo claramente: "Esta transcripción tiene problemas de calidad significativos. Puedo calificar [N] de las [M] respuestas, pero mi confianza es baja en general. Esto es lo que puedo y no puedo evaluar." Considerar preguntar: "¿Recuerdas alguna respuesta que esté faltando o confusa? Tu memoria + transcripción parcial es mejor que solo la transcripción parcial." |
 
-### Format-Derived Quality Factors
+### Factores de Calidad Derivados del Formato
 
-Incorporate these signals from Step 0.5 into the quality assessment:
-- **Speaker label coverage**: If normalization couldn't identify speakers for >20% of text blocks, downgrade quality level by one tier.
-- **Normalization confidence**: Low confidence (defaulted to generic processing) adds uncertainty — note in quality assessment.
-- **Multi-speaker detection**: 3+ speakers detected → flag for panel-aware parsing in Step 2. If speaker roles couldn't be assigned, ask the candidate to clarify who was who.
-- **Artifacts detected**: Echo artifacts, misattributions, or garbled sections identified during normalization should be counted toward the quality assessment.
+Incorporar estas señales del Paso 0.5 en la evaluación de calidad:
+- **Cobertura de etiquetas de hablante**: Si la normalización no pudo identificar hablantes para >20% de los bloques de texto, bajar el nivel de calidad un escalón.
+- **Confianza de normalización**: Confianza baja (se usó procesamiento genérico por defecto) agrega incertidumbre — notar en la evaluación de calidad.
+- **Detección de múltiples hablantes**: 3+ hablantes detectados → marcar para parseo consciente de panel en el Paso 2. Si no se pudieron asignar roles de hablante, pedirle al candidato que aclare quién era quién.
+- **Artefactos detectados**: Artefactos de eco, malas atribuciones, o secciones confusas identificadas durante la normalización deben contarse hacia la evaluación de calidad.
 
-State the quality level at the start of analysis. Don't pretend bad data is good data.
+Indicar el nivel de calidad al inicio del análisis. No pretender que los datos malos son buenos.
 
 ---
 
-## Step 2: Format-Aware Parsing
+## Paso 2: Parseo Consciente del Formato
 
-Structure the transcript for systematic analysis. The parsing approach depends on the interview format.
+Estructurar la transcripción para análisis sistemático. El enfoque de parseo depende del formato de la entrevista.
 
-### Step 2.0: Format Detection
+### Paso 2.0: Detección de Formato
 
-Determine the interview format using this priority chain:
-1. **Coaching state**: Check `coaching_state.md` → Interview Loops → Round formats for this company/round.
-2. **Candidate statement**: The candidate may have told you the format in conversation.
-3. **Transcript inference**: Panel interviews have 3+ speakers. System design transcripts have long candidate monologues with probing follow-ups. Technical+behavioral mix shows distinct mode switches.
-4. **Ask**: If ambiguous, ask: "What type of interview was this — behavioral, system design, panel, or a mix?"
-5. **Default**: If unknown, default to Path A (Behavioral).
+Determinar el formato de la entrevista usando esta cadena de prioridad:
+1. **Estado de coaching**: Verificar `coaching_state.md` → Procesos de Entrevistas → formatos de ronda para esta empresa/ronda.
+2. **Declaración del candidato**: El candidato puede haberte dicho el formato en la conversación.
+3. **Inferencia de transcripción**: Las entrevistas de panel tienen 3+ hablantes. Las transcripciones de diseño de sistemas tienen largos monólogos del candidato con seguimientos exploratorios. La mezcla técnico+conductual muestra cambios de modo distintos.
+4. **Preguntar**: Si es ambiguo, preguntar: "¿Qué tipo de entrevista fue esta — conductual, diseño de sistemas, panel, o una mezcla?"
+5. **Por defecto**: Si se desconoce, usar por defecto el Camino A (Conductual).
 
-### Path A: Behavioral Interview (default)
+### Camino A: Entrevista Conductual (por defecto)
 
-Used for: behavioral screen, deep behavioral, bar raiser, culture fit, hiring manager 1:1.
-
-```
-FOR EACH Q&A PAIR, CAPTURE:
-- unit_id: Q1, Q2, etc.
-- question_text (verbatim)
-- answer_text (verbatim, trimmed of filler)
-- topic: behavioral / technical / strategic / situational / cultural
-- competency_tested: leadership / collaboration / problem-solving / communication / technical / etc.
-- word_count: number of words in answer
-- did_answer_question: Yes / Partial / No
-- follow_up_triggered: Yes / No (did interviewer ask for more?)
-
-SUMMARY STATS:
-- Total questions: ___
-- Fully answered: ___
-- Partially answered: ___
-- Not answered: ___
-- Average answer length: ___ words
-- Longest answer: ___ words (flag if >300)
-- Follow-ups triggered: ___
-```
-
-### Path B: Panel Interview
-
-Used when: 3+ distinct speakers detected, or format is known to be panel.
-
-Parse into **exchanges** (not pairs). Each exchange may involve multiple interviewers.
+Usado para: pantalla conductual, conductual profunda, bar raiser, ajuste cultural, 1:1 con hiring manager.
 
 ```
-FOR EACH EXCHANGE, CAPTURE:
-- unit_id: E1, E2, etc.
-- lead_interviewer: [name/label of who asked the primary question]
-- question_text (verbatim)
-- answer_text (verbatim)
-- follow_up_chain: [list of follow-ups from ANY interviewer, with interviewer label for each]
-- cross_examiner: [did a different interviewer jump in? who?]
-- competency_tested:
-- word_count:
-
-PANEL ANALYSIS:
-- Interviewer participation map: [who asked how many questions, who followed up most]
-- Cross-interviewer patterns: [did interviewers build on each other's questions? tag-team?]
-- Candidate adaptation: [did the candidate adjust style/depth across different interviewers?]
-- Energy distribution: [even across the panel, or front-loaded/faded?]
-```
-
-### Path C: System Design / Case Study
-
-Used for: system design, technical case study, architectural review, product design.
-
-Parse into **phases** (not pairs). Phase types: scoping, approach, deep-dive, tradeoff, adaptation, summary.
-
-```
-FOR EACH PHASE, CAPTURE:
+PARA CADA PAR P&R, CAPTURAR:
 - unit_id: P1, P2, etc.
-- phase_type: scoping / approach / deep-dive / tradeoff / adaptation / summary
-- candidate_contributions: [key statements, decisions, reasoning]
-- interviewer_probes: [questions, challenges, redirections within this phase]
-- key_decisions: [decisions the candidate made and rationale]
-- clarification_questions_asked: [by the candidate — critical in system design]
-- thinking_out_loud_quality: High / Medium / Low
-- duration_estimate: [rough time in this phase if inferable]
+- texto_pregunta (textual)
+- texto_respuesta (textual, sin relleno)
+- tema: conductual / técnico / estratégico / situacional / cultural
+- competencia_evaluada: liderazgo / colaboración / resolución de problemas / comunicación / técnico / etc.
+- conteo_palabras: número de palabras en la respuesta
+- respondió_pregunta: Sí / Parcialmente / No
+- generó_seguimiento: Sí / No (¿el entrevistador pidió más?)
 
-SUMMARY STATS:
-- Time-in-scoping %: ___ (< 10% is a red flag — candidate skipped scoping)
-- Clarification questions count: ___ (0 is a red flag)
-- Tradeoffs articulated unprompted: ___ vs. when probed: ___
-- Phase progression: [did the candidate manage time across phases?]
+ESTADÍSTICAS DE RESUMEN:
+- Total de preguntas: ___
+- Respondidas completamente: ___
+- Respondidas parcialmente: ___
+- No respondidas: ___
+- Longitud promedio de respuesta: ___ palabras
+- Respuesta más larga: ___ palabras (marcar si >300)
+- Seguimientos generados: ___
 ```
 
-### Path D: Technical + Behavioral Mix
+### Camino B: Entrevista de Panel
 
-Used when: the interview contains distinct behavioral and technical segments.
+Usado cuando: 3+ hablantes distintos detectados, o el formato se sabe que es panel.
 
-Segment the transcript by mode, then parse each segment with the appropriate path.
-
-```
-SEGMENTATION:
-- Identify transition points between behavioral and technical modes
-- Label each segment: [behavioral] or [technical]
-- Note transition quality: smooth / abrupt / confused
-
-BEHAVIORAL SEGMENTS: Parse via Path A (Q# units)
-TECHNICAL SEGMENTS: Parse via Path C (P# phases)
-NUMBERING: Number each type sequentially across the full transcript (e.g., Q1, Q2, P1, P2, P3, Q3). Do not reset numbering between segments.
-
-MODE-SWITCHING METADATA:
-- Transition points: [where did mode switches happen?]
-- Transition quality: [did the candidate shift cleanly?]
-- Mode balance: [% behavioral vs. % technical]
-- Integration moments: [did the candidate connect technical and behavioral threads?]
-```
-
-### Path E: Case Study (Candidate-Driven)
-
-Used for: consulting-style cases, business cases, product strategy cases where the candidate drives the analysis.
-
-Parse into **stages**: problem definition, framework, analysis, recommendation, Q&A.
+Parsear en **intercambios** (no pares). Cada intercambio puede involucrar múltiples entrevistadores.
 
 ```
-FOR EACH STAGE, CAPTURE:
-- unit_id: CS1, CS2, etc.
-- stage_type: problem-definition / framework / analysis / recommendation / q-and-a
-- information_requests: [what data/clarification did the candidate ask for?]
-- hypothesis_statements: [did the candidate state hypotheses?]
-- pivots: [did the candidate change direction when given new information?]
-- quantitative_rigor: High / Medium / Low / None
-- synthesis_quality: [how well did the candidate tie analysis back to the original problem?]
+PARA CADA INTERCAMBIO, CAPTURAR:
+- unit_id: E1, E2, etc.
+- entrevistador_principal: [nombre/etiqueta de quien hizo la pregunta principal]
+- texto_pregunta (textual)
+- texto_respuesta (textual)
+- cadena_seguimiento: [lista de seguimientos de CUALQUIER entrevistador, con etiqueta del entrevistador para cada uno]
+- interrogador_cruzado: [¿intervino un entrevistador diferente? ¿quién?]
+- competencia_evaluada:
+- conteo_palabras:
 
-SUMMARY STATS:
-- Information requests count: ___
-- Hypotheses stated: ___
-- Pivots on new information: ___ (0 may indicate rigidity)
-- Quantitative elements: ___
-- Recommendation clarity: High / Medium / Low
+ANÁLISIS DE PANEL:
+- Mapa de participación de entrevistadores: [quién hizo cuántas preguntas, quién hizo más seguimientos]
+- Patrones entre entrevistadores: [¿los entrevistadores construyeron sobre las preguntas de los otros? ¿tag-team?]
+- Adaptación del candidato: [¿el candidato ajustó estilo/profundidad con diferentes entrevistadores?]
+- Distribución de energía: [pareja entre el panel, o concentrada al inicio/decayó?]
 ```
 
-### Path F: Presentation Round
+### Camino C: Diseño de Sistemas / Estudio de Caso
 
-Used for: system design presentations, business case presentations, portfolio reviews, strategy presentations, technical deep dives — any round where the candidate delivers a prepared presentation followed by Q&A.
+Usado para: diseño de sistemas, estudio de caso técnico, revisión arquitectural, diseño de producto.
 
-Parse into **sections** (not Q&A pairs). Section types: opening, content-section, transition, Q&A, closing.
+Parsear en **fases** (no pares). Tipos de fase: alcance, enfoque, inmersión profunda, tradeoffs, adaptación, resumen.
 
 ```
-FOR EACH SECTION, CAPTURE:
-- unit_id: PR1, PR2, etc.
-- section_type: opening / content-section / transition / q-and-a / closing
-- key_claims: [main assertions or conclusions in this section]
-- evidence_quality: [are claims supported with data, examples, or reasoning?]
-- content_density_estimate: [approximate words per minute if inferable — target 130-150 wpm for natural delivery]
-- visual_references: [did the candidate reference slides, diagrams, or artifacts? Were references integrated or awkward?]
-- audience_engagement_cues: [did the candidate check for understanding, invite questions, or read the room?]
-- timing_notes: [did this section run long/short relative to its importance?]
+PARA CADA FASE, CAPTURAR:
+- unit_id: F1, F2, etc.
+- tipo_fase: alcance / enfoque / inmersión-profunda / tradeoffs / adaptación / resumen
+- contribuciones_candidato: [declaraciones clave, decisiones, razonamiento]
+- sondeos_entrevistador: [preguntas, desafíos, redirecciones dentro de esta fase]
+- decisiones_clave: [decisiones que tomó el candidato y su justificación]
+- preguntas_clarificación_hechas: [por el candidato — críticas en diseño de sistemas]
+- calidad_pensamiento_en_voz_alta: Alto / Medio / Bajo
+- estimación_duración: [tiempo aproximado en esta fase si es inferible]
 
-FOR Q&A SECTIONS SPECIFICALLY:
-- questions_asked: [list questions from the audience/panel]
-- answer_quality: [direct vs. evasive, concise vs. rambling, confident vs. defensive]
-- follow_up_handling: [did follow-ups indicate interest (positive) or dissatisfaction (negative)?]
-- unknown_handling: [when the candidate didn't know, did they acknowledge it or bluff?]
+ESTADÍSTICAS DE RESUMEN:
+- % tiempo-en-alcance: ___ (< 10% es señal de alerta — el candidato saltó el alcance)
+- Conteo de preguntas de clarificación: ___ (0 es señal de alerta)
+- Tradeoffs articulados sin que se pidieran: ___ vs. cuando se solicitaron: ___
+- Progresión de fases: [¿el candidato manejó el tiempo entre fases?]
+```
 
-SUMMARY STATS:
-- Total estimated duration: ___
-- Content-to-Q&A ratio: ___ (< 60% content may indicate underprepared; > 85% may indicate no room for questions)
-- Opening hook quality: Strong / Adequate / Weak / Missing
-- Closing strength: Clear call-to-action or summary / Trailed off / Ran out of time
-- Questions fielded: ___ (0 may indicate no time left or audience disengagement)
-- Visual integration: High / Medium / Low / No visuals
+### Camino D: Mezcla Técnico + Conductual
+
+Usado cuando: la entrevista contiene segmentos conductuales y técnicos distintos.
+
+Segmentar la transcripción por modo, luego parsear cada segmento con el camino apropiado.
+
+```
+SEGMENTACIÓN:
+- Identificar puntos de transición entre modos conductuales y técnicos
+- Etiquetar cada segmento: [conductual] o [técnico]
+- Notar calidad de transición: fluida / abrupta / confusa
+
+SEGMENTOS CONDUCTUALES: Parsear via Camino A (unidades P#)
+SEGMENTOS TÉCNICOS: Parsear via Camino C (fases F#)
+NUMERACIÓN: Numerar cada tipo secuencialmente a través de la transcripción completa (ej., P1, P2, F1, F2, F3, P3). No reiniciar la numeración entre segmentos.
+
+METADATOS DE CAMBIO DE MODO:
+- Puntos de transición: [¿dónde ocurrieron los cambios de modo?]
+- Calidad de transición: [¿el candidato cambió limpiamente?]
+- Balance de modos: [% conductual vs. % técnico]
+- Momentos de integración: [¿el candidato conectó hilos técnicos y conductuales?]
+```
+
+### Camino E: Estudio de Caso (Dirigido por el Candidato)
+
+Usado para: casos estilo consultoría, casos de negocio, casos de estrategia de producto donde el candidato dirige el análisis.
+
+Parsear en **etapas**: definición del problema, framework, análisis, recomendación, P&R.
+
+```
+PARA CADA ETAPA, CAPTURAR:
+- unit_id: EC1, EC2, etc.
+- tipo_etapa: definición-del-problema / framework / análisis / recomendación / p-y-r
+- solicitudes_de_información: [¿qué datos/aclaraciones pidió el candidato?]
+- declaraciones_de_hipótesis: [¿el candidato enunció hipótesis?]
+- pivotes: [¿el candidato cambió de dirección al recibir nueva información?]
+- rigor_cuantitativo: Alto / Medio / Bajo / Ninguno
+- calidad_síntesis: [¿qué tan bien el candidato conectó el análisis con el problema original?]
+
+ESTADÍSTICAS DE RESUMEN:
+- Conteo de solicitudes de información: ___
+- Hipótesis enunciadas: ___
+- Pivotes con nueva información: ___ (0 puede indicar rigidez)
+- Elementos cuantitativos: ___
+- Claridad de la recomendación: Alta / Media / Baja
+```
+
+### Camino F: Ronda de Presentación
+
+Usado para: presentaciones de diseño de sistemas, presentaciones de casos de negocio, revisiones de portfolio, presentaciones de estrategia, inmersiones técnicas profundas — cualquier ronda donde el candidato entrega una presentación preparada seguida de P&R.
+
+Parsear en **secciones** (no pares P&R). Tipos de sección: apertura, sección-de-contenido, transición, p-y-r, cierre.
+
+```
+PARA CADA SECCIÓN, CAPTURAR:
+- unit_id: RP1, RP2, etc.
+- tipo_sección: apertura / sección-de-contenido / transición / p-y-r / cierre
+- afirmaciones_clave: [afirmaciones o conclusiones principales en esta sección]
+- calidad_evidencia: [¿las afirmaciones están respaldadas con datos, ejemplos, o razonamiento?]
+- estimación_densidad_contenido: [palabras por minuto aproximadas si es inferible — objetivo 130-150 ppm para entrega natural]
+- referencias_visuales: [¿el candidato hizo referencia a slides, diagramas, o artefactos? ¿Fueron las referencias integradas o torpes?]
+- señales_engagement_audiencia: [¿el candidato verificó comprensión, invitó preguntas, o leyó la sala?]
+- notas_de_tiempo: [¿esta sección se extendió/acortó en relación a su importancia?]
+
+PARA SECCIONES P&R ESPECÍFICAMENTE:
+- preguntas_hechas: [listar preguntas de la audiencia/panel]
+- calidad_respuesta: [directa vs. evasiva, concisa vs. extensa, segura vs. defensiva]
+- manejo_seguimientos: [¿los seguimientos indicaron interés (positivo) o insatisfacción (negativo)?]
+- manejo_desconocidos: [cuando el candidato no sabía, ¿lo reconoció o improvisó?]
+
+ESTADÍSTICAS DE RESUMEN:
+- Duración total estimada: ___
+- Ratio contenido-a-P&R: ___ (< 60% contenido puede indicar falta de preparación; > 85% puede indicar sin espacio para preguntas)
+- Calidad del gancho de apertura: Fuerte / Adecuado / Débil / Ausente
+- Fuerza del cierre: Llamada a la acción o resumen claro / Se desvaneció / Se acabó el tiempo
+- Preguntas respondidas: ___ (0 puede indicar sin tiempo o desenganche de la audiencia)
+- Integración visual: Alta / Media / Baja / Sin visuales
 ```
 
 ---
 
-## Step 2.5: Anti-Pattern Scan
+## Paso 2.5: Escaneo de Anti-Patrones
 
-Before scoring, scan the transcript against known failure patterns. This provides an objective checklist that doesn't rely on the coach to "notice" problems organically.
+Antes de calificar, escanear la transcripción contra patrones de fallo conocidos. Esto proporciona una lista de verificación objetiva que no depende de que el coach "note" los problemas orgánicamente.
 
-### Detection Checklist
+### Lista de Verificación de Detección
 
-| Anti-Pattern | Detection Heuristic | Severity | Fix Reference |
+| Anti-Patrón | Heurística de Detección | Severidad | Referencia de Corrección |
 |---|---|---|---|
-| **Rambling** | Any answer >3 minutes / >300 words without a check-in or pause | High | Constraint ladder drill |
-| **Verbal crutches** | Same filler phrase ("So basically...", "At the end of the day...") appears 3+ times across answers | Medium | Record and playback — awareness is often enough |
-| **"We" default** | >50% of action verbs in an answer use "we" instead of "I" | High | I/we audit drill |
-| **Never clarifies** | Candidate asks zero clarifying questions across entire interview | Medium | Question-before-answer drill |
-| **Conflict avoidance** | Stories about "challenges" contain no actual disagreement, tension, or failure | High | Tension-mining drill |
-| **Question dodging** | Answer addresses a related topic but not what was actually asked | High | Question-decoding drill |
-| **Over-claiming** | Impact claims without specific role, or "I" replacing obvious team effort | High | Constraint practice (add realistic limitations) |
-| **Jargon hiding** | >5 domain-specific terms per 100 words with no plain-language explanation | Medium | "Explain to a 10-year-old" drill |
-| **Front-loaded hedge** | Answer starts with "I think maybe...", "It's hard to say but...", "I'm not sure if..." | Medium | Opening line practice |
-| **Story recycling** | Same story used for 2+ different questions | Medium | Storybank gap analysis |
-| **Abrupt ending** | Answer stops without impact/outcome/takeaway — just trails off | Medium | "Land the plane" drill: practice the last 15 seconds |
-| **Monologue mode** | Answers average >2 minutes with no pauses, check-ins, or reads of interviewer signals | Medium | Signal-reading practice |
-| **Missing "so what"** | Story has actions but never connects to why it mattered | High | Impact chain drill |
-| **Defensive deflection** | When pressed on a weakness, redirects to strengths without acknowledging the gap | Medium | Gap-handling drill |
-| **Rehearsed robotics** | Answer sounds memorized — identical phrasing to previous practice, no adaptation to question nuance | Medium | Variation practice: same story, different framings |
+| **Divagación** | Cualquier respuesta >3 minutos / >300 palabras sin un check-in o pausa | Alta | Drill de escalera de restricción |
+| **Muletillas verbales** | La misma frase de relleno ("O sea básicamente...", "Al final del día...") aparece 3+ veces en respuestas | Media | Grabar y reproducir — la conciencia suele ser suficiente |
+| **"Nosotros" por defecto** | >50% de los verbos de acción en una respuesta usan "nosotros" en lugar de "yo" | Alta | Drill de auditoría yo/nosotros (ver nota LATAM abajo) |
+| **Nunca aclara** | El candidato no hace cero preguntas aclaratorias en toda la entrevista | Media | Drill de pregunta-antes-de-responder |
+| **Evasión de conflictos** | Las historias sobre "desafíos" no contienen desacuerdo, tensión, o fracaso real | Alta | Drill de extracción de tensión |
+| **Esquivar preguntas** | La respuesta aborda un tema relacionado pero no lo que realmente se preguntó | Alta | Drill de decodificación de preguntas |
+| **Sobreatribución** | Afirmaciones de impacto sin rol específico, o "yo" reemplazando esfuerzo obvio del equipo | Alta | Práctica de restricción (agregar limitaciones realistas) |
+| **Jerga como escudo** | >5 términos específicos del dominio por cada 100 palabras sin explicación en lenguaje llano | Media | Drill "explica como si tuvieras 10 años" |
+| **Hedge de apertura** | La respuesta comienza con "Creo que tal vez...", "Es difícil decir pero...", "No estoy seguro si..." | Media | Práctica de línea de apertura |
+| **Reciclaje de historias** | La misma historia se usa para 2+ preguntas diferentes | Media | Análisis de gaps del banco de historias |
+| **Final abrupto** | La respuesta se detiene sin impacto/resultado/aprendizaje — simplemente se desvanece | Media | Drill "aterriza el avión": practicar los últimos 15 segundos |
+| **Modo monólogo** | Las respuestas promedian >2 minutos sin pausas, check-ins, o lectura de señales del entrevistador | Media | Práctica de lectura de señales |
+| **Sin "y entonces qué"** | La historia tiene acciones pero nunca conecta con por qué importó | Alta | Drill de cadena de impacto |
+| **Deflexión defensiva** | Cuando se presiona sobre una debilidad, redirige a fortalezas sin reconocer el gap | Media | Drill de manejo de gaps |
+| **Robótico ensayado** | La respuesta suena memorizada — frases idénticas a práctica anterior, sin adaptación al matiz de la pregunta | Media | Práctica de variación: misma historia, diferentes encuadres |
 
-After scanning, include detected anti-patterns in the analysis output. Each detected pattern should reference which unit (Q#, E#, P#, CS#) triggered it and link to the specific fix.
+> **Nota LATAM — "Nosotros" por defecto**: En contextos latinoamericanos, el uso de "nosotros" frecuentemente refleja el estilo comunicativo colectivista genuino del candidato, no necesariamente evasión. Antes de clasificar esto como anti-patrón de alta severidad, verificar: ¿Es el patrón consistente a través de todas las respuestas, o solo en algunas? ¿El candidato puede articular su contribución individual cuando se le pide explícitamente? Si el candidato puede hacer el pivot a "yo" con facilidad cuando se le guía, el problema es de encuadre, no de conciencia. La corrección es: "¿Puedes describir qué hiciste TÚ dentro de ese esfuerzo colectivo?" — no confrontativo, sino exploratorio.
 
-### Format-Specific Anti-Patterns
+Después del escaneo, incluir los anti-patrones detectados en el output de análisis. Cada patrón detectado debe referenciar qué unidad (P#, E#, F#, EC#) lo activó y enlazar a la corrección específica.
 
-In addition to the behavioral anti-patterns above, scan for these format-specific patterns:
+### Anti-Patrones Específicos del Formato
 
-**Panel Interview Anti-Patterns:**
+Además de los anti-patrones conductuales de arriba, escanear estos patrones específicos del formato:
 
-| Anti-Pattern | Detection Heuristic | Severity | Fix |
+**Anti-Patrones de Entrevista de Panel:**
+
+| Anti-Patrón | Heurística de Detección | Severidad | Corrección |
 |---|---|---|---|
-| **Plays to one interviewer** | 70%+ of eye contact cues / engagement directed at one panelist | High | Practice distributing attention. Address follow-ups to the asker, then reconnect with the panel. |
-| **Ignores silent observer** | One panelist asks zero questions and candidate never engages them | Medium | Proactively include quiet panelists: "I'd be curious about your perspective on this." |
-| **Inconsistent depth** | Answers vary wildly in depth across panelists (detailed for senior, thin for junior) | Medium | Calibrate depth to the question, not the questioner's perceived seniority. |
-| **No cross-reference** | Candidate never connects an answer to a previous panelist's question | Low | Build narrative threads: "Building on what [name] asked earlier..." |
+| **Juega a un solo entrevistador** | 70%+ de señales de contacto visual / engagement dirigidas a un solo panelista | Alta | Practicar distribuir la atención. Responder seguimientos al que preguntó, luego reconectar con el panel. |
+| **Ignora al observador silencioso** | Un panelista no hace cero preguntas y el candidato nunca lo involucra | Media | Incluir proactivamente a los panelistas callados: "Me interesaría tu perspectiva sobre esto." |
+| **Profundidad inconsistente** | Las respuestas varían enormemente en profundidad entre panelistas (detallada para senior, superficial para junior) | Media | Calibrar profundidad según la pregunta, no según la seniority percibida del que pregunta. |
+| **Sin referencias cruzadas** | El candidato nunca conecta una respuesta con la pregunta de un panelista anterior | Baja | Construir hilos narrativos: "Conectando con lo que [nombre] preguntó antes..." |
 
-**System Design Anti-Patterns:**
+**Anti-Patrones de Diseño de Sistemas:**
 
-| Anti-Pattern | Detection Heuristic | Severity | Fix |
+| Anti-Patrón | Heurística de Detección | Severidad | Corrección |
 |---|---|---|---|
-| **Skips scoping** | Candidate jumps to solution within first 2 minutes, no clarification questions | High | Clarification-seeking drill. First 3-5 minutes must be questions. |
-| **Solution fixation** | Commits to one approach without exploring alternatives | High | Tradeoff articulation drill. Name 2+ approaches before committing. |
-| **Silent thinking** | Long pauses (30s+) without narrating thought process | Medium | Thinking-out-loud drill. Narrate even when uncertain. |
-| **Ignores probes** | Interviewer asks a probing question, candidate continues on original track | High | Signal-reading practice. Treat probes as required pivots. |
-| **No time management** | Spends 60%+ of time on one phase, rushes or skips others | Medium | Phase-pacing practice with explicit time targets. |
-| **Bluffs on unknowns** | Claims knowledge of systems/concepts they clearly don't understand | High | Honesty drill: "I'm less familiar with X, but here's how I'd approach learning it..." |
+| **Salta el alcance** | El candidato salta a la solución dentro de los primeros 2 minutos, sin preguntas de clarificación | Alta | Drill de búsqueda de clarificación. Los primeros 3-5 minutos deben ser preguntas. |
+| **Fijación en la solución** | Se compromete con un enfoque sin explorar alternativas | Alta | Drill de articulación de tradeoffs. Nombrar 2+ enfoques antes de comprometerse. |
+| **Pensamiento silencioso** | Pausas largas (30s+) sin narrar el proceso de pensamiento | Media | Drill de pensar en voz alta. Narrar incluso cuando hay incertidumbre. |
+| **Ignora los sondeos** | El entrevistador hace una pregunta de sondeo y el candidato continúa en su pista original | Alta | Práctica de lectura de señales. Tratar los sondeos como pivotes obligatorios. |
+| **Sin gestión del tiempo** | Gasta 60%+ del tiempo en una fase, apresura o salta otras | Media | Práctica de ritmo de fases con objetivos de tiempo explícitos. |
+| **Finge conocer** | Afirma conocimiento de sistemas/conceptos que claramente no entiende | Alta | Drill de honestidad: "Estoy menos familiarizado con X, pero así es como lo abordaría..." |
 
-**Technical + Behavioral Mix Anti-Patterns:**
+**Anti-Patrones de Mezcla Técnico + Conductual:**
 
-| Anti-Pattern | Detection Heuristic | Severity | Fix |
+| Anti-Patrón | Heurística de Detección | Severidad | Corrección |
 |---|---|---|---|
-| **Mode confusion** | Gives behavioral answer to technical question or vice versa | High | Mode-switching drill. Identify the question type before answering. |
-| **One-mode dominance** | 80%+ of interview time spent in one mode despite mixed format | Medium | Balance practice. Deliberately shift modes. |
-| **No integration** | Never connects technical decisions to behavioral context or vice versa | Medium | Integration drill: "The technical choice connects to my leadership approach because..." |
-| **Energy cliff** | Performance visibly drops in the second mode (usually technical → behavioral) | Medium | Stamina practice. Run 45+ minute mixed sessions. |
+| **Confusión de modo** | Da respuesta conductual a pregunta técnica o viceversa | Alta | Drill de cambio de modo. Identificar el tipo de pregunta antes de responder. |
+| **Dominancia de un modo** | 80%+ del tiempo de entrevista en un modo a pesar del formato mixto | Media | Práctica de balance. Cambiar modos deliberadamente. |
+| **Sin integración** | Nunca conecta decisiones técnicas con contexto conductual o viceversa | Media | Drill de integración: "La decisión técnica conecta con mi enfoque de liderazgo porque..." |
+| **Cliff de energía** | El desempeño baja visiblemente en el segundo modo (usualmente técnico → conductual) | Media | Práctica de resistencia. Correr sesiones mixtas de 45+ minutos. |
 
-**Case Study (Candidate-Driven) Anti-Patterns:**
+**Anti-Patrones de Estudio de Caso (Dirigido por Candidato):**
 
-| Anti-Pattern | Detection Heuristic | Severity | Fix |
+| Anti-Patrón | Heurística de Detección | Severidad | Corrección |
 |---|---|---|---|
-| **Framework forcing** | Applies a named framework (MECE, Porter's 5 Forces) that doesn't fit the problem | High | Problem-first thinking. Understand the problem before reaching for a framework. |
-| **Analysis without hypothesis** | Runs through data/analysis without stating what they expect to find | Medium | Hypothesis-first practice: "I expect to see X because Y. Let me check..." |
-| **Ignores new info** | When given additional data, doesn't update analysis or conclusions | High | Flexibility drill. Practice pivoting when assumptions are challenged. |
-| **No recommendation** | Analyzes thoroughly but never commits to a recommendation | High | "If you had to decide right now" drill. Force a recommendation with rationale. |
-| **Math avoidance** | Skips quantitative analysis when numbers are available | Medium | Quantitative practice. Back-of-envelope calculations build credibility. |
+| **Forzar un framework** | Aplica un framework con nombre (MECE, 5 Fuerzas de Porter) que no encaja con el problema | Alta | Pensamiento centrado en el problema. Entender el problema antes de buscar un framework. |
+| **Análisis sin hipótesis** | Recorre datos/análisis sin enunciar qué espera encontrar | Media | Práctica de hipótesis primero: "Espero ver X porque Y. Déjame verificar..." |
+| **Ignora información nueva** | Cuando se le dan datos adicionales, no actualiza el análisis o las conclusiones | Alta | Drill de flexibilidad. Practicar pivotar cuando se cuestionan supuestos. |
+| **Sin recomendación** | Analiza a fondo pero nunca se compromete con una recomendación | Alta | Drill "si tuvieras que decidir ahora mismo". Forzar una recomendación con justificación. |
+| **Evita los números** | Salta el análisis cuantitativo cuando hay números disponibles | Media | Práctica cuantitativa. Los cálculos de orden de magnitud construyen credibilidad. |
 
-**Presentation Round Anti-Patterns:**
+**Anti-Patrones de Ronda de Presentación:**
 
-| Anti-Pattern | Detection Heuristic | Severity | Fix |
+| Anti-Patrón | Heurística de Detección | Severidad | Corrección |
 |---|---|---|---|
-| **Slide reading** | Candidate reads slides verbatim or near-verbatim instead of speaking to them | High | Slide-as-prompt practice. Each slide should trigger a spoken narrative, not a reading. The slide is the outline; the speaker is the story. |
-| **Time overrun** | Exceeds allotted time, rushes final slides, or skips closing entirely | High | Timing calibration. Practice with a timer. Target 130-150 words per minute. Build a "compressed version" of each section for when time runs short. |
-| **No opening hook** | Jumps directly to content without framing why the presentation matters or what the audience will learn | Medium | Opening-hook drill. First 30 seconds should answer: "Why should I care about this?" before "Here's what I did." |
-| **Q&A deflection** | Avoids direct answers to questions, pivots to rehearsed talking points, or gets defensive under questioning | High | Q&A practice with predicted questions. Acknowledge the question, answer directly, then bridge to supporting evidence. |
-| **Monotone delivery** | No variation in emphasis, energy, or pacing — presentation sounds like a report being read | Medium | Energy-mapping practice. Identify the 2-3 key moments in the presentation and rehearse deliberate emphasis shifts at those points. |
-| **Missing "so what"** | Presents data, process, or methodology without connecting to business impact or audience relevance | High | Impact chain drill. Every section should end with: "This mattered because..." |
+| **Lectura de slides** | El candidato lee los slides textualmente o casi textualmente en lugar de hablarles | Alta | Práctica de slide-como-prompt. Cada slide debería activar una narrativa hablada, no una lectura. El slide es el esquema; el presentador es la historia. |
+| **Excede el tiempo** | Supera el tiempo asignado, apresura los slides finales, o salta el cierre completamente | Alta | Calibración de tiempo. Practicar con cronómetro. Objetivo 130-150 palabras por minuto. Construir una "versión comprimida" de cada sección para cuando el tiempo se agote. |
+| **Sin gancho de apertura** | Salta directamente al contenido sin enmarcar por qué importa la presentación o qué aprenderá la audiencia | Media | Drill de gancho de apertura. Los primeros 30 segundos deben responder: "¿Por qué me debería importar esto?" antes de "Esto es lo que hice." |
+| **Deflexión en P&R** | Evita respuestas directas a preguntas, pivota a puntos de conversación ensayados, o se pone a la defensiva bajo el cuestionamiento | Alta | Práctica de P&R con preguntas predichas. Reconocer la pregunta, responder directamente, luego conectar con evidencia de respaldo. |
+| **Entrega monótona** | Sin variación en énfasis, energía, o ritmo — la presentación suena como un reporte siendo leído | Media | Práctica de mapeo de energía. Identificar los 2-3 momentos clave en la presentación y ensayar cambios deliberados de énfasis en esos puntos. |
+| **Sin "y entonces qué"** | Presenta datos, procesos, o metodología sin conectar con impacto de negocio o relevancia para la audiencia | Alta | Drill de cadena de impacto. Cada sección debe terminar con: "Esto importó porque..." |
 
 ---
 
-## Step 3: Multi-Lens Scoring
+## Paso 3: Puntuación Multi-Lente
 
-Run the parsed transcript through evaluative lenses. **Important**: Which lenses you run depends on the Post-Scoring Decision Tree in `references/commands/analyze.md`. If a primary bottleneck is identified after initial scoring, scope the analysis accordingly rather than running all four lenses mechanically. Always follow the evidence sourcing standard from SKILL.md. **For Quick Prep track**: Run only Lens 1 and skip to delta sheet.
+Ejecutar la transcripción parseada a través de lentes evaluativas. **Importante**: Qué lentes ejecutar depende del Árbol de Decisión Post-Puntuación en `references/commands/analizar.md`. Si se identifica un cuello de botella primario después de la puntuación inicial, enfocar el análisis en consecuencia en lugar de ejecutar mecánicamente las cuatro lentes. Siempre seguir el estándar de obtención de evidencia de SKILL.md. **Para el track de Preparación Rápida**: Ejecutar solo Lente 1 e ir directo a la hoja delta.
 
-### Scoring Weight Adjustments by Format
+### Ajustes de Peso de Puntuación por Formato
 
-Reference `references/commands/prep.md`'s Interview Format Taxonomy as the single source of truth for format-specific weight adjustments. The table below is a convenience copy — if it conflicts with prep.md, prep.md wins:
+Referenciar la Taxonomía de Formatos de Entrevista de `references/commands/preparar.md` como la única fuente de verdad para ajustes de peso específicos del formato. La tabla abajo es una copia de conveniencia — si conflictúa con preparar.md, preparar.md tiene precedencia:
 
-| Format | Primary Dimensions (weighted highest) |
+| Formato | Dimensiones Primarias (peso más alto) |
 |---|---|
-| Behavioral screen | Structure, Relevance |
-| Deep behavioral | Substance, Credibility |
-| System design / case study | Structure, Substance |
-| Panel | All dimensions + Adaptability |
-| Technical + behavioral mix | Substance, Structure |
-| Presentation round | Structure, Differentiation |
-| Bar raiser / culture fit | Credibility, Differentiation |
-| Hiring manager 1:1 | Relevance, Differentiation |
+| Pantalla conductual | Estructura, Relevancia |
+| Conductual profunda | Sustancia, Credibilidad |
+| Diseño de sistemas / Estudio de caso | Estructura, Sustancia |
+| Panel | Todas las dimensiones + Adaptabilidad |
+| Mezcla técnico + conductual | Sustancia, Estructura |
+| Ronda de presentación | Estructura, Diferenciación |
+| Bar raiser / Ajuste cultural | Credibilidad, Diferenciación |
+| 1:1 con Hiring Manager | Relevancia, Diferenciación |
 
-### Additional Scoring Dimensions for Non-Behavioral Formats
+### Dimensiones de Puntuación Adicionales para Formatos No-Conductuales
 
-These supplement the core 5 dimensions — they do not replace them. Score each 1-5 when the format applies:
+Estas complementan las 6 dimensiones centrales — no las reemplazan. Calificar cada una 1-5 cuando el formato aplica:
 
-**System Design / Case Study:**
-- **Process Visibility** (1-5): How clearly the candidate narrated their thinking process. 1 = silent/opaque, 5 = every decision explained in real-time.
-- **Scoping Quality** (1-5): How well the candidate defined the problem before solving it. 1 = jumped to solution, 5 = thorough scoping with clarifying questions.
-- **Tradeoff Articulation** (1-5): How well the candidate named tradeoffs and alternatives. 1 = single approach with no alternatives, 5 = multiple approaches compared with explicit tradeoff reasoning.
-- **Adaptability** (1-5): How well the candidate responded to probes, redirections, and new constraints. 1 = rigid, 5 = graceful pivots.
+**Diseño de Sistemas / Estudio de Caso:**
+- **Visibilidad del Proceso** (1-5): Qué tan claramente el candidato narró su proceso de pensamiento. 1 = silencioso/opaco, 5 = cada decisión explicada en tiempo real.
+- **Calidad del Alcance** (1-5): Qué tan bien el candidato definió el problema antes de resolverlo. 1 = saltó a la solución, 5 = alcance exhaustivo con preguntas aclaratorias.
+- **Articulación de Tradeoffs** (1-5): Qué tan bien el candidato nombró tradeoffs y alternativas. 1 = un solo enfoque sin alternativas, 5 = múltiples enfoques comparados con razonamiento explícito de tradeoffs.
+- **Adaptabilidad** (1-5): Qué tan bien el candidato respondió a sondeos, redirecciones, y nuevas restricciones. 1 = rígido, 5 = pivotes fluidos.
 
 **Panel:**
-- **Interviewer Adaptation** (1-5): How well the candidate calibrated responses to different panelists. 1 = identical style for everyone, 5 = clearly adapted depth, tone, and focus per interviewer.
-- **Energy Consistency** (1-5): How well the candidate maintained engagement across the full panel session. 1 = visible fatigue/disengagement, 5 = consistent energy throughout.
-- **Cross-Referencing** (1-5): How well the candidate connected threads across different panelists' questions. 1 = treated each question in isolation, 5 = built narrative connections.
+- **Adaptación al Entrevistador** (1-5): Qué tan bien el candidato calibró las respuestas a los diferentes panelistas. 1 = estilo idéntico para todos, 5 = claramente adaptó profundidad, tono, y enfoque por entrevistador.
+- **Consistencia de Energía** (1-5): Qué tan bien el candidato mantuvo el engagement en toda la sesión de panel. 1 = fatiga/desenganche visible, 5 = energía consistente en todo momento.
+- **Referencias Cruzadas** (1-5): Qué tan bien el candidato conectó hilos a través de las preguntas de los diferentes panelistas. 1 = trató cada pregunta en aislamiento, 5 = construyó conexiones narrativas.
 
-**Technical + Behavioral Mix:**
-- **Mode-Switching Fluidity** (1-5): How cleanly the candidate transitioned between technical and behavioral modes. 1 = confused or jarring, 5 = seamless transitions.
-- **Integration Quality** (1-5): How well the candidate connected technical decisions to behavioral context. 1 = no connection, 5 = naturally wove both together.
-- **Energy Trajectory** (1-5): How energy/quality held up across the full mixed session. 1 = significant drop in second half, 5 = maintained or improved.
+**Mezcla Técnico + Conductual:**
+- **Fluidez de Cambio de Modo** (1-5): Qué tan limpiamente el candidato hizo la transición entre modos técnico y conductual. 1 = confuso o abrupto, 5 = transiciones fluidas.
+- **Calidad de Integración** (1-5): Qué tan bien el candidato conectó decisiones técnicas con contexto conductual. 1 = sin conexión, 5 = tejió naturalmente ambos.
+- **Trayectoria de Energía** (1-5): Cómo la energía/calidad se mantuvo en toda la sesión mixta. 1 = caída significativa en la segunda mitad, 5 = se mantuvo o mejoró.
 
-**Presentation Round:**
-- **Content Density Management** (1-5): How well the candidate calibrated depth to time constraints. 1 = ran significantly over or rushed through critical sections, 5 = natural pacing throughout with deliberate time allocation across sections.
-- **Narrative Arc** (1-5): How well the presentation told a coherent story from opening to close. 1 = disconnected sections with no through-line, 5 = compelling arc where each section built on the last and the closing tied back to the opening hook.
-- **Q&A Adaptability** (1-5): How well the candidate handled audience questions. 1 = defensive, evasive, or lost composure, 5 = graceful engagement that demonstrated depth beyond the prepared content.
-- **Audience Calibration** (1-5): How well the content matched the audience's level and interests. 1 = wrong level entirely (too technical for executives, too high-level for engineers), 5 = clearly tailored with audience-appropriate framing, examples, and depth.
+**Ronda de Presentación:**
+- **Gestión de Densidad de Contenido** (1-5): Qué tan bien el candidato calibró la profundidad a las restricciones de tiempo. 1 = se excedió significativamente o apresuró secciones críticas, 5 = ritmo natural en todo momento con distribución deliberada del tiempo entre secciones.
+- **Arco Narrativo** (1-5): Qué tan bien la presentación contó una historia coherente de apertura a cierre. 1 = secciones desconectadas sin hilo conductor, 5 = arco convincente donde cada sección construyó sobre la anterior y el cierre conectó con el gancho de apertura.
+- **Adaptabilidad en P&R** (1-5): Qué tan bien el candidato manejó las preguntas de la audiencia. 1 = defensivo, evasivo, o perdió la compostura, 5 = engagement fluido que demostró profundidad más allá del contenido preparado.
+- **Calibración de la Audiencia** (1-5): Qué tan bien el contenido se ajustó al nivel e intereses de la audiencia. 1 = nivel completamente equivocado (demasiado técnico para ejecutivos, demasiado alto nivel para ingenieros), 5 = claramente adaptado con encuadre, ejemplos, y profundidad apropiados para la audiencia.
 
-### Lens 1: Hiring Manager Perspective
+### Lente 1: Perspectiva del Hiring Manager
 
-The person who'll champion you (or not) in the hiring committee.
-
-```
-LENS 1: HIRING MANAGER PERSPECTIVE
-
-Evaluate as the hiring manager for this role.
-
-For each answer, score 1-5 on:
-- Substance
-- Structure
-- Relevance
-- Credibility
-- Differentiation
-
-After each answer:
-- One concrete improvement (specific missing evidence, numbers, or tradeoffs)
-- Root cause pattern (if detected — see rubrics-detailed.md root cause taxonomy)
-- Would this answer move candidate forward? Y/N/Maybe + brief why
-
-SUMMARY TABLE:
-| Q# | Sub | Str | Rel | Cred | Diff | Avg | Forward? | Root Cause | Top Fix |
-|----|-----|-----|-----|------|------|-----|----------|------------|---------|
-
-SIGNAL-READING ANALYSIS:
-- Questions where follow-up indicated interest (positive signal):
-- Questions where interviewer moved on quickly (likely negative):
-- Questions where interviewer redirected (answer wasn't landing):
-- Missed signals: moments where the candidate should have adapted but didn't
-
-ANTI-PATTERNS DETECTED:
-[List from Step 2.5 scan with Q# references]
-
-FINAL OUTPUT:
-- Hire Signal: Strong Hire / Hire / Mixed / No Hire
-- 3 strongest answers (why they worked)
-- 3 weakest answers (specific gaps + root cause patterns)
-- Biggest concern about this candidate
-- One-sentence justification for your decision
-- Primary bottleneck dimension → triage recommendation (see Post-Scoring Decision Tree in `references/commands/analyze.md`)
-```
-
-### Lens 2: Skeptical Specialist
-
-The senior practitioner checking if you actually know what you're talking about.
+La persona que va a defenderlo (o no) en el comité de contratación.
 
 ```
-LENS 2: SKEPTICAL SPECIALIST
+LENTE 1: PERSPECTIVA DEL HIRING MANAGER
 
-Evaluate as a skeptical senior specialist in the candidate's field.
+Evaluar como el hiring manager para este rol.
 
-For each technical or domain-specific answer, identify where they:
-- Hand-waved technical details
-- Skipped constraints or edge cases
-- Over-claimed impact without methodology
-- Used jargon to hide lack of depth
-- Missed obvious alternatives or tradeoffs
+Para cada respuesta, calificar 1-5 en:
+- Sustancia (Sus)
+- Estructura (Est)
+- Relevancia (Rel)
+- Credibilidad (Cre)
+- Diferenciación (Dif)
+- Persuasión (Per)
 
-For each answer:
-- One "dig deeper" question that would expose gaps
-- Score 1-5: Technical accuracy
-- Score 1-5: Depth vs breadth (1=too shallow, 5=appropriate)
-- Score 1-5: Acknowledgment of tradeoffs
+Después de cada respuesta:
+- Una mejora concreta (evidencia específica faltante, números, o tradeoffs)
+- Patrón de causa raíz (si se detecta — ver taxonomía de causa raíz en rubrics-detailed.md)
+- ¿Esta respuesta movería al candidato hacia adelante? S/N/Quizás + breve por qué
 
-FLAG: Answers that would make a specialist skeptical
+TABLA DE RESUMEN:
+| P# | Sus | Est | Rel | Cre | Dif | Per | Prom | ¿Avanza? | Causa Raíz | Corrección Prioritaria |
+|----|-----|-----|-----|-----|-----|-----|------|----------|------------|----------------------|
+
+ANÁLISIS DE LECTURA DE SEÑALES:
+- Preguntas donde el seguimiento indicó interés (señal positiva):
+- Preguntas donde el entrevistador pasó rápido (probablemente negativo):
+- Preguntas donde el entrevistador redirigió (la respuesta no estaba funcionando):
+- Señales perdidas: momentos donde el candidato debería haberse adaptado pero no lo hizo
+
+ANTI-PATRONES DETECTADOS:
+[Lista del escaneo del Paso 2.5 con referencias P#]
+
+OUTPUT FINAL:
+- Señal de Contratación: Contratar Fuerte / Contratar / Mixto / No Contratar
+- 3 respuestas más fuertes (por qué funcionaron)
+- 3 respuestas más débiles (gaps específicos + patrones de causa raíz)
+- Mayor preocupación sobre este candidato
+- Justificación en una oración para la decisión
+- Dimensión cuello de botella primaria → recomendación de triage (ver Árbol de Decisión Post-Puntuación en `references/commands/analizar.md`)
 ```
 
-### Lens 3: Company Values Alignment
+### Lente 2: Especialista Escéptico
 
-Checking if the candidate demonstrates the company's specific principles.
-
-```
-LENS 3: VALUES ALIGNMENT
-
-Score each answer on alignment with company principles.
-
-FOR EACH PRINCIPLE:
-- Which answers touched it? (list Q#s)
-- How explicitly? (implicit mention / direct example)
-- Score 1-5: How well the story demonstrates this value
-
-IDENTIFY:
-- Principles completely missed
-- Principles mentioned but not demonstrated with evidence
-- Strongest principle alignment (which answers showed which values best)
-
-SUGGEST:
-For each missed principle:
-1. Which existing story could have surfaced it?
-2. How to weave it into an answer next time (specific insertion point)
-```
-
-### Lens 4: Calibration (Brevity & Clarity)
-
-Checking if answers are too long, too jargon-heavy, or meandering.
+El practicante senior verificando si realmente sabes de lo que hablas.
 
 ```
-LENS 4: CALIBRATION
+LENTE 2: ESPECIALISTA ESCÉPTICO
 
-For each answer >150 words, create:
-- 30-second version (≤80 words)
-- 90-second version (≤220 words)
-- "Explain to a 10-year-old" version
+Evaluar como un especialista senior escéptico en el campo del candidato.
 
-ANALYZE:
-- Jargon density (domain-specific terms per 100 words)
-- Hedging frequency (count: "maybe," "kind of," "sort of," "I think")
-- Passive voice usage (flag sentences)
-- Meandering score 1-5 (5 = every sentence advances the answer)
+Para cada respuesta técnica o específica del dominio, identificar dónde:
+- Generalizaron detalles técnicos
+- Saltaron restricciones o casos límite
+- Sobreatribuyeron impacto sin metodología
+- Usaron jerga para ocultar falta de profundidad
+- Pasaron por alto alternativas o tradeoffs obvios
 
-FOR EACH ANSWER:
-- Core point (one sentence)
-- Redundant phrases or tangents to cut
-- Where to cut without losing substance
+Para cada respuesta:
+- Una pregunta de "profundizar" que expondría gaps
+- Calificar 1-5: Precisión técnica
+- Calificar 1-5: Profundidad vs amplitud (1=demasiado superficial, 5=apropiado)
+- Calificar 1-5: Reconocimiento de tradeoffs
 
-SUMMARY:
-- Average answer length: ___ words
-- % of answers that meandered (score <3): ___
-- Most common filler phrases: ___
-- Clarity grade: A / B / C / D
+MARCAR: Respuestas que harían escéptico a un especialista
+```
+
+### Lente 3: Alineación con Valores de la Empresa
+
+Verificar si el candidato demuestra los principios específicos de la empresa.
+
+```
+LENTE 3: ALINEACIÓN DE VALORES
+
+Calificar cada respuesta en alineación con los principios de la empresa.
+
+PARA CADA PRINCIPIO:
+- ¿Qué respuestas lo tocaron? (listar P#s)
+- ¿Qué tan explícitamente? (mención implícita / ejemplo directo)
+- Calificar 1-5: Qué tan bien la historia demuestra este valor
+
+IDENTIFICAR:
+- Principios completamente perdidos
+- Principios mencionados pero no demostrados con evidencia
+- Alineación de principio más fuerte (qué respuestas mostraron mejor qué valores)
+
+SUGERIR:
+Para cada principio perdido:
+1. ¿Qué historia existente podría haberlo aflorado?
+2. Cómo tejerlo en una respuesta la próxima vez (punto de inserción específico)
+```
+
+### Lente 4: Calibración (Brevedad y Claridad)
+
+Verificar si las respuestas son demasiado largas, demasiado cargadas de jerga, o divagan.
+
+```
+LENTE 4: CALIBRACIÓN
+
+Para cada respuesta >150 palabras, crear:
+- Versión de 30 segundos (≤80 palabras)
+- Versión de 90 segundos (≤220 palabras)
+- Versión "explica como si tuvieras 10 años"
+
+ANALIZAR:
+- Densidad de jerga (términos específicos del dominio por 100 palabras)
+- Frecuencia de hedging (contar: "tal vez," "como que," "supongo," "creo que")
+- Uso de voz pasiva (marcar oraciones)
+- Puntaje de divagación 1-5 (5 = cada oración hace avanzar la respuesta)
+
+PARA CADA RESPUESTA:
+- Punto central (una oración)
+- Frases redundantes o tangentes a cortar
+- Dónde cortar sin perder sustancia
+
+RESUMEN:
+- Longitud promedio de respuesta: ___ palabras
+- % de respuestas que divagaron (puntaje <3): ___
+- Frases de relleno más comunes: ___
+- Calificación de claridad: A / B / C / D
 ```
 
 ---
 
-## Step 4: Synthesize into Interview Delta
+## Paso 4: Sintetizar en Delta de Entrevista
 
-Combine all lens outputs into actionable summary.
+Combinar todos los outputs de las lentes en un resumen accionable.
 
 ```
-INTERVIEW DELTA SHEET
+HOJA DELTA DE ENTREVISTA
 
-INTERVIEW: [Company] - [Role] - [Date]
+ENTREVISTA: [Empresa] - [Rol] - [Fecha]
 
-OVERALL SCORES:
-Substance: ___ | Structure: ___ | Relevance: ___ | Credibility: ___ | Differentiation: ___
-Calibration band: [early career / mid-career / senior/lead / executive]
-Hire Signal: Strong Hire / Hire / Mixed / No Hire
+PUNTAJES GENERALES:
+Sustancia: ___ | Estructura: ___ | Relevancia: ___ | Credibilidad: ___ | Diferenciación: ___ | Persuasión: ___
+Banda de calibración: [carrera temprana / carrera media / senior/lead / ejecutivo]
+Señal de Contratación: Contratar Fuerte / Contratar / Mixto / No Contratar
 
-PRIMARY BOTTLENECK: [dimension]
-TRIAGE PATH: [coaching path chosen per Post-Scoring Decision Tree in references/commands/analyze.md]
+CUELLO DE BOTELLA PRIMARIO: [dimensión]
+CAMINO DE TRIAGE: [camino de coaching elegido según el Árbol de Decisión Post-Puntuación en references/commands/analizar.md]
 
-ANTI-PATTERNS DETECTED: [list with Q# references]
+ANTI-PATRONES DETECTADOS: [lista con referencias P#]
 
-3 FIXES FOR NEXT TIME (ordered by triage priority):
-1. [Specific behavior] - because [evidence from this interview]
-   Root cause: [pattern from taxonomy]
-   Drill: [exact practice exercise]
-2. [Behavior] - because [evidence]
-   Root cause: [pattern]
-   Drill: [exercise]
-3. [Behavior] - because [evidence]
-   Root cause: [pattern]
-   Drill: [exercise]
+3 CORRECCIONES PARA LA PRÓXIMA VEZ (ordenadas por prioridad de triage):
+1. [Comportamiento específico] - porque [evidencia de esta entrevista]
+   Causa raíz: [patrón de la taxonomía]
+   Drill: [ejercicio de práctica exacto]
+2. [Comportamiento] - porque [evidencia]
+   Causa raíz: [patrón]
+   Drill: [ejercicio]
+3. [Comportamiento] - porque [evidencia]
+   Causa raíz: [patrón]
+   Drill: [ejercicio]
 
-2 STORIES TO RETIRE (OR REWORK):
-1. [Story title] - Why: overused / thin evidence / low differentiation
-2. [Story title] - Why: [reason]
+2 HISTORIAS A RETIRAR (O RETRABAJAR):
+1. [Título de historia] - Por qué: sobreusada / evidencia delgada / diferenciación baja
+2. [Título de historia] - Por qué: [razón]
 
-1 NEW STORY TO ADD:
-Gap observed: [competency missing]
-Suggested source: [which experience could fill this]
+1 NUEVA HISTORIA A AGREGAR:
+Gap observado: [competencia faltante]
+Fuente sugerida: [qué experiencia podría llenar esto]
 
-CARRY FORWARD:
-[One strong behavior from this interview to maintain]
+LLEVAR ADELANTE:
+[Un comportamiento fuerte de esta entrevista a mantener]
 
-INTERVIEW FORMAT: [detected format]
-FORMAT-SPECIFIC ANALYSIS: [include if non-behavioral — see below]
+FORMATO DE ENTREVISTA: [formato detectado]
+ANÁLISIS ESPECÍFICO DEL FORMATO: [incluir si es no-conductual — ver abajo]
 
-REFLECTION PROMPTS:
-- How does this feedback compare to your gut feeling about the interview?
-- Of the growth areas above, which feels most within your control?
-- What would it look like to practice that this week?
+PREGUNTAS DE REFLEXIÓN:
+- ¿Cómo se compara este feedback con tu sensación visceral sobre la entrevista?
+- De las áreas de crecimiento de arriba, ¿cuál sientes que está más dentro de tu control?
+- ¿Cómo sería practicar eso esta semana?
 
-NEXT ACTIONS (co-created with candidate):
-[ ] Update storybank: retire [stories], add [new story]
-[ ] Run drill: [specific exercise for priority growth area]
-[ ] Practice: [weak unit from this interview] until scores 4+
-[ ] Review before next interview: this delta sheet
+PRÓXIMAS ACCIONES (co-creadas con el candidato):
+[ ] Actualizar banco de historias: retirar [historias], agregar [nueva historia]
+[ ] Ejecutar drill: [ejercicio específico para el área de crecimiento prioritaria]
+[ ] Practicar: [unidad débil de esta entrevista] hasta que califique 4+
+[ ] Revisar antes de la próxima entrevista: esta hoja delta
 ```
 
-### Format-Specific Delta Sheet Sections
+### Secciones de Hoja Delta Específicas del Formato
 
-Include the relevant section below when the interview format is non-behavioral:
+Incluir la sección relevante abajo cuando el formato de la entrevista es no-conductual:
 
-**System Design / Case Study:**
+**Diseño de Sistemas / Estudio de Caso:**
 ```
-FORMAT-SPECIFIC ANALYSIS: System Design
+ANÁLISIS ESPECÍFICO DEL FORMATO: Diseño de Sistemas
 
-PROCESS SCORES:
-Process Visibility: ___ | Scoping Quality: ___ | Tradeoff Articulation: ___ | Adaptability: ___
+PUNTAJES DE PROCESO:
+Visibilidad del Proceso: ___ | Calidad del Alcance: ___ | Articulación de Tradeoffs: ___ | Adaptabilidad: ___
 
-PHASE ANALYSIS:
-- Scoping %: ___% of total time (target: 15-25%)
-- Clarification questions: ___ (0 = red flag)
-- Tradeoff breakdown: ___ unprompted / ___ when probed
-- Phase progression: [managed time well / rushed end / stuck in one phase]
-- Strongest phase: [which phase and why]
-- Weakest phase: [which phase and why]
+ANÁLISIS DE FASES:
+- % Alcance: ___% del tiempo total (objetivo: 15-25%)
+- Preguntas de clarificación: ___ (0 = señal de alerta)
+- Desglose de tradeoffs: ___ sin que se pidieran / ___ cuando se solicitaron
+- Progresión de fases: [gestionó bien el tiempo / apresuró el final / se atascó en una fase]
+- Fase más fuerte: [qué fase y por qué]
+- Fase más débil: [qué fase y por qué]
 ```
 
 **Panel:**
 ```
-FORMAT-SPECIFIC ANALYSIS: Panel
+ANÁLISIS ESPECÍFICO DEL FORMATO: Panel
 
-PANEL SCORES:
-Interviewer Adaptation: ___ | Energy Consistency: ___ | Cross-Referencing: ___
+PUNTAJES DE PANEL:
+Adaptación al Entrevistador: ___ | Consistencia de Energía: ___ | Referencias Cruzadas: ___
 
-PANEL DYNAMICS:
-- Interviewer engagement: [who was most engaged, who was least]
-- Strongest exchange: E___ — [why it worked]
-- Weakest exchange: E___ — [what went wrong]
-- Cross-interviewer threads: [moments where the candidate connected questions across panelists]
-- Energy arc: [how energy changed across the session]
+DINÁMICAS DEL PANEL:
+- Engagement de entrevistadores: [quién estuvo más engaged, quién menos]
+- Intercambio más fuerte: E___ — [por qué funcionó]
+- Intercambio más débil: E___ — [qué salió mal]
+- Hilos entre entrevistadores: [momentos donde el candidato conectó preguntas entre panelistas]
+- Arco de energía: [cómo cambió la energía a lo largo de la sesión]
 ```
 
-**Technical + Behavioral Mix:**
+**Mezcla Técnico + Conductual:**
 ```
-FORMAT-SPECIFIC ANALYSIS: Technical + Behavioral Mix
+ANÁLISIS ESPECÍFICO DEL FORMATO: Mezcla Técnico + Conductual
 
-MIX SCORES:
-Mode-Switching Fluidity: ___ | Integration Quality: ___ | Energy Trajectory: ___
+PUNTAJES DE MEZCLA:
+Fluidez de Cambio de Modo: ___ | Calidad de Integración: ___ | Trayectoria de Energía: ___
 
-MODE ANALYSIS:
-- Behavioral mode average: Sub ___ / Str ___ / Rel ___ / Cred ___ / Diff ___
-- Technical mode average: Sub ___ / Str ___ / Rel ___ / Cred ___ / Diff ___
-- Stronger mode: [behavioral / technical / balanced]
-- Transition moments: [where mode switches happened and quality of each]
-- Integration highlights: [moments where the candidate connected both modes]
+ANÁLISIS DE MODO:
+- Promedio modo conductual: Sus ___ / Est ___ / Rel ___ / Cre ___ / Dif ___ / Per ___
+- Promedio modo técnico: Sus ___ / Est ___ / Rel ___ / Cre ___ / Dif ___ / Per ___
+- Modo más fuerte: [conductual / técnico / equilibrado]
+- Momentos de transición: [dónde ocurrieron los cambios de modo y calidad de cada uno]
+- Destacados de integración: [momentos donde el candidato conectó ambos modos]
 ```
 
 ---
 
-## Step 5: Update Coaching State
+## Paso 5: Actualizar Estado de Coaching
 
-After analysis, update `coaching_state.md` per the State Update Triggers in SKILL.md:
+Después del análisis, actualizar `coaching_state.md` según los Disparadores de Actualización de Estado en SKILL.md:
 
-1. **Score History**: Add a row with the interview scores, Type: interview, and Hire Signal from the overall assessment.
-2. **Active Coaching Strategy**: Write or update the strategy based on the triage decision (see Step 15 in `references/commands/analyze.md`). Preserve Previous approaches when changing strategy.
-3. **Session Log**: Add an entry for this analysis session.
-4. **Storybank**: Apply any rework/retire/add recommendations from the delta sheet.
+1. **Historial de Puntajes**: Agregar una fila con los puntajes de la entrevista, Tipo: entrevista, y Señal de Contratación de la evaluación general.
+2. **Estrategia de Coaching Activa**: Escribir o actualizar la estrategia basándose en la decisión de triage (ver Paso 15 en `references/commands/analizar.md`). Preservar los enfoques anteriores al cambiar de estrategia.
+3. **Registro de Sesiones**: Agregar una entrada para esta sesión de análisis.
+4. **Banco de Historias**: Aplicar cualquier recomendación de retrabajo/retiro/agregar de la hoja delta.
 
-The following pattern metrics are captured inline in the analysis output (Anti-Pattern Scan, Per-Answer Scorecards, and Delta Sheet) rather than in a separate tracker. Key metrics to reference in future sessions:
-- Average scores per dimension
-- Anti-patterns detected (with Q# references)
-- Top 3 weak competencies
-- Top 3 overused crutches
-- Trend vs. previous analysis (improving/stagnant/declining per dimension)
-
+Las siguientes métricas de patrón se capturan inline en el output de análisis (Escaneo de Anti-Patrones, Tarjetas de Puntaje Por Respuesta, y Hoja Delta) en lugar de en un rastreador separado. Métricas clave a referenciar en sesiones futuras:
+- Puntajes promedio por dimensión
+- Anti-patrones detectados (con referencias P#)
+- Top 3 competencias débiles
+- Top 3 muletillas más usadas
+- Tendencia vs. análisis anterior (mejorando/estancado/declinando por dimensión)

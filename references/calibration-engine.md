@@ -1,228 +1,228 @@
-# Calibration Engine
+# Motor de Calibración
 
-Centralizes calibration logic for scoring accuracy, root cause tracking, and learning from outcomes. Referenced by `progress`, `analyze`, `feedback`, and `practice`.
+Centraliza la lógica de calibración para precisión de puntuación, seguimiento de causas raíz, y aprendizaje de resultados. Referenciado por `progreso`, `analizar`, `retroalimentacion`, y `practicar`.
 
 ---
 
-## Section 1: Calibration Metadata Schema
+## Sección 1: Esquema de Metadatos de Calibración
 
-The Calibration State section in `coaching_state.md` tracks:
+La sección Estado de Calibración en `coaching_state.md` rastrea:
 
 ```markdown
-## Calibration State
+## Estado de Calibración
 
-### Calibration Status
-- Current calibration: [uncalibrated / calibrating / calibrated / miscalibrated]
-- Last calibration check: [date]
-- Data points available: [N] real interviews with outcomes
+### Estado de Calibración
+- Calibración actual: [sin calibrar / calibrando / calibrado / mal calibrado]
+- Último chequeo de calibración: [fecha]
+- Puntos de datos disponibles: [N] entrevistas reales con resultados
 
-### Scoring Drift Log
-| Date | Dimension | Direction | Evidence | Adjustment |
+### Registro de Drift de Puntuación
+| Fecha | Dimensión | Dirección | Evidencia | Ajuste |
 
-### Calibration Adjustments
-| Date | Trigger | What Changed | Rationale |
+### Ajustes de Calibración
+| Fecha | Disparador | Qué Cambió | Razón |
 
-### Cross-Dimension Root Causes (active)
-| Root Cause | Affected Dimensions | First Detected | Status | Treatment |
+### Causas Raíz Transversales (activas)
+| Causa Raíz | Dimensiones Afectadas | Primera Detección | Estado | Tratamiento |
 
-### Unmeasured Factor Investigations
-| Date | Trigger | Hypothesis | Investigation | Finding | Action |
+### Investigaciones de Factores No Medidos
+| Fecha | Disparador | Hipótesis | Investigación | Hallazgo | Acción |
 ```
 
-**Status definitions:**
-- **Uncalibrated**: Fewer than 3 real interview outcomes. Not enough data for calibration. The system operates normally but cannot verify its own accuracy.
-- **Calibrating**: 3+ outcomes exist, first calibration check in progress. System is building its accuracy model.
-- **Calibrated**: Calibration check completed, practice scores reasonably predict outcomes (correlation exists). System confidence is high.
-- **Miscalibrated**: Practice scores do not predict outcomes, or external feedback consistently contradicts coach scoring. System is actively investigating and adjusting.
+**Definiciones de estado:**
+- **Sin calibrar**: Menos de 3 resultados reales de entrevista. No hay suficientes datos para calibración. El sistema opera normalmente pero no puede verificar su propia precisión.
+- **Calibrando**: Existen 3+ resultados, primer chequeo de calibración en curso. El sistema está construyendo su modelo de precisión.
+- **Calibrado**: Chequeo de calibración completado, los puntajes de práctica predicen razonablemente los resultados (existe correlación). La confianza del sistema es alta.
+- **Mal calibrado**: Los puntajes de práctica no predicen resultados, o la retroalimentación externa contradice consistentemente la puntuación del coach. El sistema está investigando y ajustando activamente.
 
 ---
 
-## Section 2: Scoring Drift Detection Protocol
+## Sección 2: Protocolo de Detección de Drift de Puntuación
 
-Runs during `progress` when 3+ real interview outcomes exist in the Outcome Log.
+Se ejecuta durante `progreso` cuando existen 3+ resultados reales de entrevista en el Registro de Resultados.
 
-### Step 1: Build Outcome-Score Matrix
-For each real interview with a known outcome, pull:
-- The most recent practice scores before that interview (from Score History)
-- The interview analysis scores (if a transcript was analyzed)
-- The outcome (advanced / rejected / offer)
-- Any recruiter/interviewer feedback received
+### Paso 1: Construir la Matriz Resultado-Puntaje
+Para cada entrevista real con un resultado conocido, obtener:
+- Los puntajes de práctica más recientes antes de esa entrevista (del Historial de Puntajes)
+- Los puntajes de análisis de entrevista (si se analizó una transcripción)
+- El resultado (avanzó / rechazado / oferta)
+- Cualquier retroalimentación recibida del reclutador/entrevistador
 
-### Step 2: Check for Systematic Drift Per Dimension
-For each of the 5 dimensions:
-- Compare average practice scores for interviews where the candidate advanced vs. where they were rejected
-- Look for dimensions where practice scores are consistently HIGH but outcomes are poor (the system is over-scoring)
-- Look for dimensions where practice scores are LOW but outcomes are good (the system is under-scoring or the dimension doesn't matter for this candidate's targets)
+### Paso 2: Verificar Drift Sistemático por Dimensión
+Para cada una de las 6 dimensiones:
+- Comparar puntajes promedio de práctica para entrevistas donde el candidato avanzó vs. donde fue rechazado
+- Buscar dimensiones donde los puntajes de práctica son consistentemente ALTOS pero los resultados son pobres (el sistema está sobrevalorando)
+- Buscar dimensiones donde los puntajes de práctica son BAJOS pero los resultados son buenos (el sistema está subvalorando o la dimensión no importa para los objetivos de este candidato)
 
-### Step 3: Check for Feedback Contradictions
-Cross-reference external feedback with coach scores:
-- If recruiter feedback says "great storytelling, hard to follow" but the coach scored Structure at 4, that's a drift signal
-- If feedback says "polished but generic" but the coach scored Differentiation at 3+, that's a drift signal
-- Weight external feedback higher than internal scoring — the interviewer is the ground truth
+### Paso 3: Verificar Contradicciones con Retroalimentación
+Cruzar la retroalimentación externa con los puntajes del coach:
+- Si la retroalimentación del reclutador dice "gran narrativa, difícil de seguir" pero el coach puntuó Estructura en 4, eso es una señal de drift
+- Si la retroalimentación dice "pulido pero genérico" pero el coach puntuó Diferenciación en 3+, eso es una señal de drift
+- Pesar la retroalimentación externa más alto que la puntuación interna — el entrevistador es la verdad objetiva
 
-### Step 4: Generate Drift Report
-For each dimension showing drift:
-- **Direction**: Over-scoring or under-scoring
-- **Evidence**: Specific interviews where the prediction failed
-- **Magnitude**: How far off (e.g., "Structure scores averaged 3.8 but 3 of 4 rejections cited unclear answers")
-- **Proposed adjustment**: Concrete change (e.g., "Tighten Structure scoring by 0.5 — what I've been scoring as 4 is landing as 3 with real interviewers")
+### Paso 4: Generar Reporte de Drift
+Para cada dimensión que muestre drift:
+- **Dirección**: Sobrevalorando o subvalorando
+- **Evidencia**: Entrevistas específicas donde la predicción falló
+- **Magnitud**: Cuán lejos está (ej., "Los puntajes de Estructura promediaron 3.8 pero 3 de 4 rechazos citaron respuestas poco claras")
+- **Ajuste propuesto**: Cambio concreto (ej., "Ajustar puntuación de Estructura hacia abajo 0.5 — lo que he estado puntuando como 4 está aterrizando como 3 con entrevistadores reales")
 
-### Step 5: Present to Candidate
-Frame drift corrections as improved predictive accuracy, NOT as goalpost-moving:
-- "I've been scoring your Structure at 4, but interviewer feedback consistently suggests it's landing at 3. I'm recalibrating so my scores better predict how real interviewers will evaluate you. This isn't a downgrade — it's a more accurate picture."
-- Record the adjustment in the Scoring Drift Log and Calibration Adjustments tables
+### Paso 5: Presentar al Candidato
+Enmarcar las correcciones de drift como mayor precisión predictiva, NO como mover las metas:
+- "He estado puntuando tu Estructura en 4, pero la retroalimentación de entrevistadores consistentemente sugiere que está aterrizando en 3. Estoy recalibrando para que mis puntajes predigan mejor cómo te evaluarán los entrevistadores reales. Esto no es una degradación — es una imagen más precisa."
+- Registrar el ajuste en las tablas Registro de Drift de Puntuación y Ajustes de Calibración
 
 ---
 
-## Section 3: Cross-Dimension Root Cause Tracking
+## Sección 3: Seguimiento de Causas Raíz Transversales
 
-### Lifecycle
+### Ciclo de Vida
 
-**Detection**: When the same root cause appears in 2+ consecutive sessions (or across 2+ answers in the same session), it graduates from "per-answer observation" to "active root cause" in the Calibration State table.
+**Detección**: Cuando la misma causa raíz aparece en 2+ sesiones consecutivas (o en 2+ respuestas en la misma sesión), se gradúa de "observación por respuesta" a "causa raíz activa" en la tabla de Estado de Calibración.
 
-Example: "Conflict avoidance" detected in Session 3 (affecting Substance on Q2 and Q5) and Session 4 (affecting Substance on Q1 and Differentiation on Q3) → create entry:
+Ejemplo: "Evasión de conflicto" detectada en la Sesión 3 (afectando Sustancia en P2 y P5) y la Sesión 4 (afectando Sustancia en P1 y Diferenciación en P3) → crear entrada:
 
-| Root Cause | Affected Dimensions | First Detected | Status | Treatment |
+| Causa Raíz | Dimensiones Afectadas | Primera Detección | Estado | Tratamiento |
 |---|---|---|---|---|
-| Conflict avoidance | Substance, Differentiation | Session 3 | Active | Tension-mining drill on top 3 stories |
+| Evasión de conflicto | Sustancia, Diferenciación | Sesión 3 | Activa | Ejercicio de minería de tensión en las 3 historias principales |
 
-**Unified Treatment**: Prescribe ONE intervention targeting the root cause itself, not each affected dimension separately. "Conflict avoidance" gets tension-mining drills — not separate Substance drills AND Differentiation drills. This is more efficient and addresses the actual problem.
+**Tratamiento Unificado**: Prescribir UNA intervención que apunte a la causa raíz misma, no a cada dimensión afectada por separado. "Evasión de conflicto" obtiene ejercicios de minería de tensión — no ejercicios separados de Sustancia Y ejercicios de Diferenciación. Esto es más eficiente y aborda el problema real.
 
-**Progress Tracking**: In subsequent sessions, check whether ALL affected dimensions are improving in tandem. If Substance improves but Differentiation doesn't, the root cause may be partially resolved or the treatment needs adjustment.
+**Seguimiento de Progreso**: En sesiones posteriores, verificar si TODAS las dimensiones afectadas están mejorando en conjunto. Si Sustancia mejora pero Diferenciación no, la causa raíz puede estar parcialmente resuelta o el tratamiento necesita ajuste.
 
-**Resolution Criteria**: A root cause is resolved when:
-- All affected dimensions show 1+ point sustained improvement over 3+ sessions
-- The pattern no longer appears in new analyses
-- Update status to "Resolved" with date and what worked
+**Criterios de Resolución**: Una causa raíz se resuelve cuando:
+- Todas las dimensiones afectadas muestran mejora sostenida de 1+ punto durante 3+ sesiones
+- El patrón ya no aparece en nuevos análisis
+- Actualizar el estado a "Resuelta" con la fecha y qué funcionó
 
 ---
 
-## Section 4: Temporal Decay for Intelligence Data
+## Sección 4: Decaimiento Temporal para Datos de Inteligencia
 
-Apply these freshness rules when referencing intelligence data in prep, progress, or any workflow:
+Aplicar estas reglas de frescura cuando se referencien datos de inteligencia en `preparar`, `progreso`, o cualquier flujo de trabajo:
 
-| Data Type | Current | Historical | Archive |
+| Tipo de Datos | Actual | Histórico | Archivo |
 |---|---|---|---|
-| **Question Bank entries** | < 3 months old | 3-6 months old — flag as "historical, may not reflect current process" | > 6 months old — archive only, don't weight in predictions |
-| **Effective/Ineffective Patterns** | < 3 months old | 3+ months old — re-test before relying. "This pattern was confirmed 4 months ago. Let's check if it still holds." | N/A — patterns don't expire, but confidence decays |
-| **Company Patterns** | < 6 months old | > 6 months old — flag: "Company data is from [date]. Processes and culture may have changed." | > 12 months — treat as background context only |
-| **Recruiter/Interviewer Feedback** | Current loop (active interview process) = high-signal | Closed loops = context only, not actionable | N/A |
+| **Entradas del Banco de Preguntas** | < 3 meses | 3-6 meses — marcar como "histórico, puede no reflejar el proceso actual" | > 6 meses — solo archivo, no ponderar en predicciones |
+| **Patrones Efectivos/Inefectivos** | < 3 meses | 3+ meses — re-probar antes de confiar. "Este patrón fue confirmado hace 4 meses. Verifiquemos si aún se mantiene." | N/A — los patrones no expiran, pero la confianza decae |
+| **Patrones de Empresa** | < 6 meses | > 6 meses — marcar: "Los datos de la empresa son de [fecha]. Los procesos y la cultura pueden haber cambiado." | > 12 meses — tratar solo como contexto de fondo |
+| **Retroalimentación de Reclutador/Entrevistador** | Proceso actual de entrevista (activo) = alta señal | Procesos cerrados = solo contexto, no accionable | N/A |
 
-**Application**: When referencing intelligence data, check its age. If stale, note it:
-- "The last data point for this company is 5 months old — their process may have changed."
-- "This effective pattern was confirmed in [month]. Worth re-testing to make sure it still holds."
+**Aplicación**: Al referenciar datos de inteligencia, verificar su antigüedad. Si está desactualizado, anotarlo:
+- "El último punto de datos para esta empresa tiene 5 meses — su proceso puede haber cambiado."
+- "Este patrón efectivo fue confirmado en [mes]. Vale la pena re-probarlo para asegurarse de que aún se mantiene."
 
 ---
 
-## Section 5: Role-Drill Integration with Core Dimensions
+## Sección 5: Integración de Ejercicios de Rol con Dimensiones Centrales
 
-Role-specific drills (from `references/role-drills.md`) use native scoring axes that don't map 1:1 to the core 5 dimensions. This section provides the explicit mapping so role-drill performance feeds into trend analysis and calibration.
+Los ejercicios específicos por rol (de `references/role-drills.md`) usan ejes de puntuación nativos que no mapean 1:1 a las 6 dimensiones centrales. Esta sección proporciona el mapeo explícito para que el desempeño en ejercicios de rol alimente el análisis de tendencias y la calibración.
 
-### Mapping Table
+### Tabla de Mapeo
 
-| Role | Drill Axis | Maps To Core Dimension(s) |
+| Rol | Eje del Ejercicio | Mapea a Dimensión(es) Central(es) |
 |---|---|---|
-| PM | Acknowledging tension | Credibility |
-| PM | Specific evidence | Substance |
-| PM | Decision rationale | Substance + Structure |
-| PM | Stakeholder awareness | Relevance |
-| PM | Trade-off articulation | Substance + Differentiation |
-| Engineer | Depth of understanding | Substance + Credibility |
-| Engineer | Explaining technical decisions | Structure |
-| Engineer | Acknowledging constraints | Credibility |
-| Engineer | Systems thinking | Substance |
-| Designer | Rationale clarity | Structure |
-| Designer | User evidence | Substance + Credibility |
-| Designer | Design trade-offs | Substance + Differentiation |
-| Designer | Process articulation | Structure |
-| Data Science | Statistical rigor | Substance + Credibility |
-| Data Science | Business translation | Relevance + Structure |
-| Data Science | Methodology defense | Credibility + Differentiation |
-| Research | Evidence quality | Substance |
-| Research | Insight articulation | Differentiation |
-| Research | Stakeholder translation | Relevance + Structure |
-| Marketing | Metric articulation | Substance + Credibility |
-| Marketing | Creative rationale | Differentiation + Structure |
-| Operations | Process thinking | Structure |
-| Operations | Scale articulation | Substance |
-| Operations | Constraint navigation | Credibility + Differentiation |
+| PM | Reconocer tensión | Credibilidad |
+| PM | Evidencia específica | Sustancia |
+| PM | Razón de la decisión | Sustancia + Estructura |
+| PM | Conciencia de stakeholders | Relevancia |
+| PM | Articulación de trade-offs | Sustancia + Diferenciación |
+| Ingeniero | Profundidad de comprensión | Sustancia + Credibilidad |
+| Ingeniero | Explicar decisiones técnicas | Estructura |
+| Ingeniero | Reconocer restricciones | Credibilidad |
+| Ingeniero | Pensamiento sistémico | Sustancia |
+| Diseñador | Claridad de razón | Estructura |
+| Diseñador | Evidencia de usuario | Sustancia + Credibilidad |
+| Diseñador | Trade-offs de diseño | Sustancia + Diferenciación |
+| Diseñador | Articulación del proceso | Estructura |
+| Ciencia de Datos | Rigor estadístico | Sustancia + Credibilidad |
+| Ciencia de Datos | Traducción de negocio | Relevancia + Estructura |
+| Ciencia de Datos | Defensa de metodología | Credibilidad + Diferenciación |
+| Investigación | Calidad de evidencia | Sustancia |
+| Investigación | Articulación de insight | Diferenciación |
+| Investigación | Traducción a stakeholders | Relevancia + Estructura |
+| Marketing | Articulación de métricas | Sustancia + Credibilidad |
+| Marketing | Razón creativa | Diferenciación + Estructura |
+| Operaciones | Pensamiento de proceso | Estructura |
+| Operaciones | Articulación de escala | Sustancia |
+| Operaciones | Navegación de restricciones | Credibilidad + Diferenciación |
 
-### After Scoring a Role Drill
+### Después de Puntuar un Ejercicio de Rol
 
-1. Score using the native drill axes (as defined in role-drills.md)
-2. Map each axis score to core dimensions using the table above
-3. When a drill axis maps to multiple core dimensions, use the axis score for both (blended input)
-4. Record the blended scores in Score History alongside the native drill scores
-5. This ensures role-drill performance feeds into trend analysis, calibration checks, and graduation criteria
-
----
-
-## Section 6: Learning from Successes
-
-When the Outcome Log shows "advanced" or "offer":
-
-### Step 1: Validate Fit Assessment
-If a fit assessment was recorded in Interview Loops:
-- Was the verdict correct? (Did a "Strong Fit" actually advance? Did a "Stretch" actually get rejected?)
-- What signals drove the assessment? Were they accurate?
-- Update fit assessment heuristics based on what actually predicted outcomes
-
-### Step 2: Track Dimension-Outcome Correlation (Positive)
-- Which dimension scores coincide with advancement?
-- Is there a minimum threshold? (e.g., "Every advancement had Differentiation 3.5+")
-- Record positive correlations alongside negative ones — the system should know what works, not just what fails
-
-### Step 3: Track Story Success
-- Update storybank Notes for stories used in successful interviews: "Contributed to advancement at [Company], Round [N]"
-- If a story has been part of 2+ advancements, flag it as a "proven performer"
-- These annotations help future story selection — proven performers get priority in competitive preps
-
-### Step 4: Extract Success Patterns
-When 3+ successes exist, look for commonalities:
-- Same stories used?
-- Same dimensions strong?
-- Same company type or interview format?
-- What was the candidate's emotional state? (from debrief data)
-- Record confirmed success patterns in Interview Intelligence → Effective Patterns
+1. Puntuar usando los ejes nativos del ejercicio (según se define en role-drills.md)
+2. Mapear cada puntaje de eje a dimensiones centrales usando la tabla anterior
+3. Cuando un eje de ejercicio mapea a múltiples dimensiones centrales, usar el puntaje del eje para ambas (entrada combinada)
+4. Registrar los puntajes combinados en el Historial de Puntajes junto a los puntajes nativos del ejercicio
+5. Esto asegura que el desempeño en ejercicios de rol alimente el análisis de tendencias, los chequeos de calibración y los criterios de graduación
 
 ---
 
-## Section 7: Structured Unmeasured Factor Investigation
+## Sección 6: Aprendizaje de los Éxitos
 
-When practice scores don't predict outcomes (high practice scores + rejections, or low practice scores + advancements), investigate factors outside the scoring rubric.
+Cuando el Registro de Resultados muestra "avanzó" u "oferta":
 
-### Step 1: Candidate Debrief Questions
-Ask the candidate about the interviews where prediction failed:
-- "How was your energy level going into [the interview that went well despite low practice scores]?"
-- "Did the conversation feel natural or forced?"
-- "Did you ask good questions at the end? How did the interviewer respond?"
-- "Was anything different about the environment — time of day, format, who was in the room?"
+### Paso 1: Validar la Evaluación de Ajuste
+Si se registró una evaluación de ajuste en los Procesos de Entrevistas:
+- ¿Fue correcta la evaluación? (¿Un "Ajuste Fuerte" avanzó realmente? ¿Un "Límite" fue rechazado realmente?)
+- ¿Qué señales impulsaron la evaluación? ¿Fueron precisas?
+- Actualizar las heurísticas de evaluación de ajuste basándose en lo que realmente predijo los resultados
 
-### Step 2: Common Factor Taxonomy
+### Paso 2: Rastrear Correlación Dimensión-Resultado (Positiva)
+- ¿Qué puntajes de dimensión coinciden con el avance?
+- ¿Hay un umbral mínimo? (ej., "Cada avance tuvo Diferenciación 3.5+")
+- Registrar correlaciones positivas junto a las negativas — el sistema debe saber qué funciona, no solo qué falla
 
-| Factor | Signals | How to Test |
+### Paso 3: Rastrear el Éxito de Historias
+- Actualizar las Notas del banco de historias para historias usadas en entrevistas exitosas: "Contribuyó al avance en [Empresa], Ronda [N]"
+- Si una historia ha sido parte de 2+ avances, marcarla como "ejecutora probada"
+- Estas anotaciones ayudan a la selección futura de historias — las ejecutoras probadas obtienen prioridad en preparaciones competitivas
+
+### Paso 4: Extraer Patrones de Éxito
+Cuando existen 3+ éxitos, buscar puntos en común:
+- ¿Las mismas historias usadas?
+- ¿Las mismas dimensiones fuertes?
+- ¿El mismo tipo de empresa o formato de entrevista?
+- ¿Cuál era el estado emocional del candidato? (de datos de debrief)
+- Registrar patrones de éxito confirmados en Inteligencia de Entrevistas → Patrones Efectivos
+
+---
+
+## Sección 7: Investigación Estructurada de Factores No Medidos
+
+Cuando los puntajes de práctica no predicen resultados (puntajes altos de práctica + rechazos, o puntajes bajos de práctica + avances), investigar factores fuera de la rúbrica de puntuación.
+
+### Paso 1: Preguntas de Debrief al Candidato
+Preguntar al candidato sobre las entrevistas donde la predicción falló:
+- "¿Cómo estaba tu nivel de energía antes de [la entrevista que salió bien a pesar de puntajes bajos de práctica]?"
+- "¿La conversación se sintió natural o forzada?"
+- "¿Hiciste buenas preguntas al final? ¿Cómo respondió el entrevistador?"
+- "¿Había algo diferente sobre el entorno — hora del día, formato, quién estaba en la sala?"
+
+### Paso 2: Taxonomía de Factores Comunes
+
+| Factor | Señales | Cómo Probar |
 |---|---|---|
-| **Energy/enthusiasm** | Candidate reports feeling "on" vs. "flat"; interviewer feedback mentions "excited about the role" | Practice at different energy levels. Track correlation. |
-| **Rapport** | Candidate found common ground, conversation felt natural, interviewer shared personal stories | Practice with different persona styles. Track which interactions feel natural. |
-| **Pacing/timing** | Answers felt too long or too short relative to the interview format | Time practice answers. Compare to format norms. |
-| **Question quality** | The questions the candidate asked at the end; interviewer engagement with those questions | Practice generating questions. Score them. |
-| **Format comfort** | Performance varies by interview format (behavioral vs. panel vs. system design) | Track scores by format. Identify format-specific gaps. |
-| **Physical/emotional state** | Time of day, sleep, stress level, preparation routine | Note environmental factors in debrief. Look for patterns. |
+| **Energía/entusiasmo** | El candidato reporta sentirse "en zona" vs. "plano"; la retroalimentación del entrevistador menciona "emocionado por el rol" | Practicar con diferentes niveles de energía. Rastrear correlación. |
+| **Rapport** | El candidato encontró terreno común, la conversación se sintió natural, el entrevistador compartió historias personales | Practicar con diferentes estilos de persona. Rastrear qué interacciones se sienten naturales. |
+| **Ritmo/timing** | Las respuestas se sintieron muy largas o muy cortas en relación al formato de entrevista | Cronometrar respuestas de práctica. Comparar con normas del formato. |
+| **Calidad de preguntas** | Las preguntas que el candidato hizo al final; el involucramiento del entrevistador con esas preguntas | Practicar generando preguntas. Puntuarlas. |
+| **Comodidad con el formato** | El desempeño varía según el formato de entrevista (conductual vs. panel vs. diseño de sistema) | Rastrear puntajes por formato. Identificar brechas específicas del formato. |
+| **Estado físico/emocional** | Hora del día, sueño, nivel de estrés, rutina de preparación | Anotar factores ambientales en debrief. Buscar patrones. |
 
-### Step 3: Hypothesis Testing
-1. Form a specific hypothesis: "Energy level is driving outcomes more than content quality"
-2. Design a targeted drill or tracking approach: "For the next 3 practice sessions, vary energy level and see if scores change"
-3. Track results explicitly in the Unmeasured Factor Investigations table
+### Paso 3: Prueba de Hipótesis
+1. Formular una hipótesis específica: "El nivel de energía está impulsando los resultados más que la calidad del contenido"
+2. Diseñar un ejercicio específico o enfoque de seguimiento: "Para las próximas 3 sesiones de práctica, variar el nivel de energía y ver si los puntajes cambian"
+3. Rastrear resultados explícitamente en la tabla de Investigaciones de Factores No Medidos
 
-### Step 4: Resolution
-- **Confirmed**: The factor is real. Add it to Effective Patterns (or Ineffective Patterns). Integrate into coaching: "Before your next interview, do a 10-minute warmup — your energy level matters as much as your content."
-- **Inconclusive**: Not enough data. Continue tracking.
-- **Closed**: The hypothesis didn't hold. Remove from active investigation.
+### Paso 4: Resolución
+- **Confirmado**: El factor es real. Agregarlo a Patrones Efectivos (o Patrones Inefectivos). Integrar en el coaching: "Antes de tu próxima entrevista, haz un calentamiento de 10 minutos — tu nivel de energía importa tanto como tu contenido."
+- **Inconcluso**: Datos insuficientes. Continuar rastreando.
+- **Cerrado**: La hipótesis no se sostuvo. Remover de la investigación activa.
 
 ---
 
-## Integration with Story Mapping Engine
+## Integración con el Motor de Mapeo de Historias
 
-- When scoring drift adjusts a dimension score, flag stories in the storybank whose strength ratings were heavily influenced by that dimension. They may need re-evaluation. Example: "Your Substance scores have been recalibrated down by 0.5. S003 and S007 were rated based on Substance evidence — consider re-scoring them."
-- When calibration shows Differentiation predicts advancement, upgrade earned-secret-aware selection in the story mapping engine from conditional to default mode.
-- When calibration links a specific dimension to rejections (e.g., "every rejection correlates with Credibility < 3"), elevate story mapping gaps in that dimension's competencies to "Calibration-Urgent" priority level.
+- Cuando el ajuste de drift de puntuación afecta una dimensión, marcar historias en el banco de historias cuyas calificaciones de fortaleza fueron fuertemente influenciadas por esa dimensión. Pueden necesitar re-evaluación. Ejemplo: "Tus puntajes de Sustancia han sido recalibrados hacia abajo en 0.5. H003 y H007 fueron calificadas basándose en evidencia de Sustancia — considera volver a puntuarlas."
+- Cuando la calibración muestra que la Diferenciación predice el avance, actualizar la selección consciente del secreto ganado en el motor de mapeo de historias de modo condicional a predeterminado.
+- Cuando la calibración vincula una dimensión específica a rechazos (ej., "cada rechazo correlaciona con Credibilidad < 3"), elevar los gaps de mapeo de historias en las competencias de esa dimensión a nivel de prioridad "Calibración-Urgente".

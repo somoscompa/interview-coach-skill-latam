@@ -1,159 +1,159 @@
-# Story Mapping Engine
+# Motor de Mapeo de Historias
 
-Consolidates story mapping logic into a single protocol. Referenced by `prep` (step 8), `stories` (gap analysis), and `progress` (storybank health).
+Consolida la lógica de mapeo de historias en un único protocolo. Referenciado por `preparar` (paso 8), `historias` (análisis de gaps), y `progreso` (salud del banco de historias).
 
 ---
 
-## Section 1: Story-Question Fit Scoring
+## Sección 1: Puntuación de Ajuste Historia-Pregunta
 
-Replace bare `Q1 -> S###` with a 4-level fit classification:
+Reemplazar el simple `P1 -> H###` con una clasificación de ajuste de 4 niveles:
 
-| Fit Level | Definition |
+| Nivel de Ajuste | Definición |
 |---|---|
-| **Strong Fit** | Primary skill matches the competency being tested. Story strength 4+. Domain aligns with the target company/role. Earned secret is relevant to the question. |
-| **Workable** | Secondary skill matches the competency, OR primary skill matches but story strength is 3, OR domain is adjacent but not direct. Can work with framing guidance. |
-| **Stretch** | No direct skill match but the story can be reframed to address the competency. Story strength 2+. Requires significant bridging in delivery. |
-| **Gap** | No story addresses this competency at any fit level. Trigger gap-handling protocol (see Gap-Handling Module in `references/cross-cutting.md`). |
+| **Ajuste Fuerte** | La habilidad primaria coincide con la competencia evaluada. Fortaleza de historia 4+. El dominio se alinea con la empresa/rol objetivo. El earned secret es relevante para la pregunta. |
+| **Funciona** | La habilidad secundaria coincide con la competencia, O la habilidad primaria coincide pero la fortaleza de la historia es 3, O el dominio es adyacente pero no directo. Puede funcionar con orientación de encuadre. |
+| **Forzado** | No hay coincidencia directa de habilidad pero la historia puede reencuadrarse para abordar la competencia. Fortaleza de historia 2+. Requiere un puente significativo en la entrega. |
+| **Gap** | Ninguna historia aborda esta competencia en ningún nivel de ajuste. Activar el protocolo de manejo de gaps (ver Módulo de Manejo de Gaps en `references/cross-cutting.md`). |
 
-### Fit Scoring Factor Priority Stack
+### Pila de Prioridad de Factores de Puntuación de Ajuste
 
-When evaluating a story-question match, weigh these factors in order:
+Al evaluar una coincidencia historia-pregunta, ponderar estos factores en orden:
 
-1. **Competency match** (highest weight) — Primary skill match > Secondary skill match > Reframe match. A story whose primary skill directly addresses the tested competency is always preferred.
-2. **Strength score** (high weight) — Stories rated 4-5 > 3 > 2. A strength-5 story with a secondary skill match may outperform a strength-3 story with a primary skill match.
-3. **Company/role alignment** (medium weight) — Does the story's domain match the target company? Is the earned secret relevant to what this company values? Stories from the same industry or with transferable context get a boost.
-4. **Freshness** (medium weight) — Has this story been used in prior rounds at this company? Has it been used 3+ times in the current job search? Fresh stories signal range.
-5. **Variety** (portfolio constraint) — Applied at the portfolio level, not per-question. Penalizes using the same story twice in one interview prep.
+1. **Coincidencia de competencia** (peso más alto) — Coincidencia de habilidad primaria > Coincidencia de habilidad secundaria > Coincidencia por reencuadre. Una historia cuya habilidad primaria aborda directamente la competencia evaluada siempre se prefiere.
+2. **Puntaje de fortaleza** (peso alto) — Historias calificadas 4-5 > 3 > 2. Una historia de fortaleza 5 con una coincidencia de habilidad secundaria puede superar a una historia de fortaleza 3 con una coincidencia de habilidad primaria.
+3. **Alineación de empresa/rol** (peso medio) — ¿El dominio de la historia coincide con la empresa objetivo? ¿Es el earned secret relevante para lo que esta empresa valora? Las historias del mismo sector o con contexto transferible reciben un impulso.
+4. **Frescura** (peso medio) — ¿Se ha usado esta historia en rondas anteriores con esta empresa? ¿Se ha usado 3+ veces en la búsqueda de empleo actual? Las historias frescas señalan amplitud.
+5. **Variedad** (restricción de portafolio) — Aplicada a nivel de portafolio, no por pregunta. Penaliza usar la misma historia dos veces en una preparación de entrevista.
 
-### Mapping Output Format
+### Formato de Output del Mapeo
 
-For each question-story mapping, state:
-- **Fit level**: Strong Fit / Workable / Stretch / Gap
-- **Why**: One line explaining the match (e.g., "Primary skill (leadership) directly matches competency. Strength 4. Domain aligned (B2B SaaS).")
-- **Bridging guidance** (Workable/Stretch only): How to frame the story to better address the competency. (e.g., "Foreground the cross-functional coordination element — it's a secondary skill in this story but it's what the question is testing.")
+Para cada mapeo pregunta-historia, indicar:
+- **Nivel de ajuste**: Ajuste Fuerte / Funciona / Forzado / Gap
+- **Por qué**: Una línea explicando la coincidencia (ej., "La habilidad primaria (liderazgo) aborda directamente la competencia. Fortaleza 4. Dominio alineado (SaaS B2B).")
+- **Orientación de puente** (solo Funciona/Forzado): Cómo enmarcar la historia para abordar mejor la competencia. (ej., "Destacar el elemento de coordinación interfuncional — es una habilidad secundaria en esta historia pero es lo que la pregunta evalúa.")
 
 ---
 
-## Section 2: Portfolio Optimization Protocol
+## Sección 2: Protocolo de Optimización de Portafolio
 
-7-step process replacing question-by-question mapping:
+Proceso de 7 pasos que reemplaza el mapeo pregunta por pregunta:
 
-### Step 1: Generate Candidate Mappings
-For each predicted question, identify ALL stories that could work (Strong Fit, Workable, or Stretch). Build a matrix:
+### Paso 1: Generar Mapeos Candidatos
+Para cada pregunta predicha, identificar TODAS las historias que podrían funcionar (Ajuste Fuerte, Funciona, o Forzado). Construir una matriz:
 
 ```
-           Q1    Q2    Q3    Q4    Q5    Q6    Q7
-S001       SF    --    W     --    --    St    --
-S002       --    SF    --    W     --    --    --
-S003       W     --    SF    SF    --    --    --
-S004       --    --    --    --    SF    --    W
-S005       --    W     --    --    --    SF    --
+           P1    P2    P3    P4    P5    P6    P7
+H001       AF    --    F     --    --    Fo    --
+H002       --    AF    --    F     --    --    --
+H003       F     --    AF    AF    --    --    --
+H004       --    --    --    --    AF    --    F
+H005       --    F     --    --    --    AF    --
 ...
 ```
 
-SF = Strong Fit, W = Workable, St = Stretch, -- = no viable match.
+AF = Ajuste Fuerte, F = Funciona, Fo = Forzado, -- = sin coincidencia viable.
 
-### Step 2: Detect Conflicts
-Identify questions competing for the same best story. A conflict exists when two or more questions have the same story as their highest-fit option.
+### Paso 2: Detectar Conflictos
+Identificar preguntas que compiten por la misma mejor historia. Un conflicto existe cuando dos o más preguntas tienen la misma historia como su opción de mayor ajuste.
 
-### Step 3: Resolve Conflicts
-For each conflict:
-1. Assign the story to the question where it has the highest fit level.
-2. If fit levels are equal, assign to the question where the story's strength matters most (i.e., the harder question or the one with fewer alternative stories).
-3. Cascade to the next-best story for the losing question.
-4. Flag significant downgrades: "Q4 was downgraded from S003 (Strong Fit) to S006 (Workable) due to conflict with Q3. Bridging guidance: [specific framing]."
+### Paso 3: Resolver Conflictos
+Para cada conflicto:
+1. Asignar la historia a la pregunta donde tiene el nivel de ajuste más alto.
+2. Si los niveles de ajuste son iguales, asignar a la pregunta donde la fortaleza de la historia importa más (es decir, la pregunta más difícil o la que tiene menos historias alternativas).
+3. Cascada a la siguiente mejor historia para la pregunta perdedora.
+4. Marcar degradaciones significativas: "P4 fue degradada de H003 (Ajuste Fuerte) a H006 (Funciona) debido a conflicto con P3. Orientación de puente: [encuadre específico]."
 
-### Step 4: Apply Variety Constraint
-No story should appear more than once in the final mapping unless no alternative exists. If a story must be reused:
-- Explain why: "S003 is the only story addressing both leadership and prioritization competencies. No alternative exists for Q4."
-- Suggest framing variation: "For Q3, lead with the decision-making angle. For Q4, lead with the stakeholder management angle."
+### Paso 4: Aplicar Restricción de Variedad
+Ninguna historia debe aparecer más de una vez en el mapeo final a menos que no exista alternativa. Si una historia debe reutilizarse:
+- Explicar por qué: "H003 es la única historia que aborda tanto competencias de liderazgo como de priorización. No existe alternativa para P4."
+- Sugerir variación de encuadre: "Para P3, liderar con el ángulo de toma de decisiones. Para P4, liderar con el ángulo de gestión de stakeholders."
 
-### Step 5: Apply Freshness Constraint
-Check `coaching_state.md` → Interview Loops for stories used in prior rounds at this company.
-- Stories used in a previous round: downgrade by one fit level (Strong Fit → Workable) unless the candidate is asked to go deeper on the same topic.
-- Flag: "S003 was used in Round 1. Using it again in Round 2 signals limited range unless they specifically ask you to elaborate."
+### Paso 5: Aplicar Restricción de Frescura
+Verificar `coaching_state.md` → Procesos de Entrevistas para historias usadas en rondas anteriores con esta empresa.
+- Historias usadas en una ronda anterior: degradar un nivel de ajuste (Ajuste Fuerte → Funciona) a menos que el candidato sea invitado a profundizar en el mismo tema.
+- Marcar: "H003 se usó en la Ronda 1. Usarla de nuevo en la Ronda 2 señala alcance limitado a menos que pidan específicamente elaborar."
 
-### Step 6: Apply Overuse Check
-Flag stories used 3+ times in the current job search (check Use Count in storybank).
-- 3 uses: "S007 has been used in 3 interviews. Consider rotating to a fresher story if alternatives exist."
-- 5+ uses: "S007 is heavily used (5 times). Interviewers in your network may have heard it. Prioritize alternatives."
+### Paso 6: Aplicar Verificación de Sobreuso
+Marcar historias usadas 3+ veces en la búsqueda de empleo actual (verificar Contador de Uso en el banco de historias).
+- 3 usos: "H007 se ha usado en 3 entrevistas. Considera rotar a una historia más fresca si existen alternativas."
+- 5+ usos: "H007 está muy usada (5 veces). Los entrevistadores en tu red pueden haberla escuchado. Priorizar alternativas."
 
-### Step 7: Output Final Mapping
-Produce the final mapping with annotations (see Output Schema below).
-
----
-
-## Section 3: Earned-Secret-Aware Selection
-
-### Default Rule
-Between equally ranked stories (same fit level and similar strength), prefer the one with a stronger earned secret. An earned secret makes a story memorable and drives Differentiation scores.
-
-### Conditional Boost
-When company culture signals prize differentiation (e.g., companies known for "bar raiser" rounds, companies whose values emphasize innovation or unique thinking, or when Calibration State shows Differentiation predicts advancement), boost stories with strong earned secrets by treating them as +1 fit level.
-
-Example: S005 (Workable, strong earned secret) competes with S008 (Workable, no earned secret). Under the conditional boost, S005 is treated as Strong Fit equivalent.
-
-### When Calibration Confirms
-If `coaching_state.md` → Calibration State shows that Differentiation correlates with advancement for this candidate, upgrade this from conditional to default: always prefer stories with stronger earned secrets.
+### Paso 7: Producir Mapeo Final
+Producir el mapeo final con anotaciones (ver Esquema de Output abajo).
 
 ---
 
-## Section 4: Secondary Skill Utilization
+## Sección 3: Selección Consciente del Earned Secret
 
-When no story has the target competency as its Primary Skill:
-1. Check Secondary Skills across the storybank.
-2. A story with the target competency as a Secondary Skill starts at **Workable** fit level.
-3. Provide framing guidance: "This story's primary skill is data-driven decision making, but it also demonstrates influence without authority (secondary). Lead with the influence angle: how you got the engineering team to prioritize without having direct authority over them."
+### Regla Predeterminada
+Entre historias igualmente clasificadas (mismo nivel de ajuste y fortaleza similar), preferir la que tiene un earned secret más fuerte. Un earned secret hace que una historia sea memorable e impulsa los puntajes de Diferenciación/Persuasión.
 
-Secondary skill matches are always Workable at best — never Strong Fit — because the competency isn't the centerpiece of the story.
+### Impulso Condicional
+Cuando las señales de cultura de empresa priorizan la diferenciación (ej., empresas conocidas por rondas "bar raiser", empresas cuyos valores enfatizan la innovación o el pensamiento único, o cuando el Estado de Calibración muestra que la Diferenciación predice el avance), impulsar historias con earned secrets fuertes tratándolas como +1 nivel de ajuste.
+
+Ejemplo: H005 (Funciona, earned secret fuerte) compite con H008 (Funciona, sin earned secret). Bajo el impulso condicional, H005 se trata como equivalente a Ajuste Fuerte.
+
+### Cuando la Calibración Confirma
+Si `coaching_state.md` → Estado de Calibración muestra que la Diferenciación se correlaciona con el avance para este candidato, actualizar de condicional a predeterminado: siempre preferir historias con earned secrets más fuertes.
 
 ---
 
-## Output Schema
+## Sección 4: Utilización de Habilidades Secundarias
 
-Use this schema in `prep` output to replace the current simple story mapping:
+Cuando ninguna historia tiene la competencia objetivo como Habilidad Primaria:
+1. Verificar Habilidades Secundarias a través del banco de historias.
+2. Una historia con la competencia objetivo como Habilidad Secundaria comienza en nivel de ajuste **Funciona**.
+3. Proporcionar orientación de encuadre: "La habilidad primaria de esta historia es la toma de decisiones basada en datos, pero también demuestra influencia sin autoridad (secundaria). Liderar con el ángulo de influencia: cómo lograste que el equipo de ingeniería priorizara sin tener autoridad directa sobre ellos."
+
+Las coincidencias de habilidades secundarias son siempre Funciona en el mejor caso — nunca Ajuste Fuerte — porque la competencia no es el centro de la historia.
+
+---
+
+## Esquema de Output
+
+Usar este esquema en el output de `preparar` para reemplazar el mapeo simple actual de historias:
 
 ```markdown
-## Story Mapping
+## Mapeo de Historias
 
-### Mapping Matrix
-| Question | Primary Story | Fit | Backup Story | Fit | Notes |
+### Matriz de Mapeo
+| Pregunta | Historia Principal | Ajuste | Historia Backup | Ajuste | Notas |
 |----------|--------------|-----|--------------|-----|-------|
-| Q1: [question summary] | S### — [title] | Strong Fit | S### — [title] | Workable | |
-| Q2: [question summary] | S### — [title] | Workable | S### — [title] | Stretch | Bridging: [guidance] |
-| Q3: [question summary] | Gap | — | S### — [title] | Stretch | Gap-handling: Pattern 2 |
+| P1: [resumen de pregunta] | H### — [título] | Ajuste Fuerte | H### — [título] | Funciona | |
+| P2: [resumen de pregunta] | H### — [título] | Funciona | H### — [título] | Forzado | Puente: [orientación] |
+| P3: [resumen de pregunta] | Gap | — | H### — [título] | Forzado | Manejo de gap: Patrón 2 |
 ...
 
-### Portfolio Health
-- Unique stories used: [N] of [M] mapped questions
-- Conflicts resolved: [e.g., "Q3 and Q4 competed for S003 — assigned to Q3 (higher fit), Q4 uses S006"]
-- Strength warnings: [stories rated <3 that appear in mapping — specific guidance for each]
-- Freshness warnings: [stories used in prior rounds at this company]
-- Overuse warnings: [stories used 3+ times in current search]
+### Salud del Portafolio
+- Historias únicas usadas: [N] de [M] preguntas mapeadas
+- Conflictos resueltos: [ej., "P3 y P4 competían por H003 — asignada a P3 (ajuste mayor), P4 usa H006"]
+- Advertencias de fortaleza: [historias calificadas <3 que aparecen en el mapeo — orientación específica para cada una]
+- Advertencias de frescura: [historias usadas en rondas anteriores con esta empresa]
+- Advertencias de sobreuso: [historias usadas 3+ veces en la búsqueda actual]
 
 ### Gaps
-- [Competency]: best available is [story] ([fit level]). Gap-handling: [Pattern 1-4]. Consider developing a new story for this competency.
+- [Competencia]: mejor disponible es [historia] ([nivel de ajuste]). Manejo de gap: [Patrón 1-4]. Considera desarrollar una nueva historia para esta competencia.
 
-### Strength Warnings
-- [Question] -> [Story]: rated strength [N]. [Specific guidance — e.g., "This story needs quantified impact before deployment. Run `stories improve S###` to strengthen it."]
+### Advertencias de Fortaleza
+- [Pregunta] -> [Historia]: fortaleza calificada [N]. [Orientación específica — ej., "Esta historia necesita impacto cuantificado antes del despliegue. Ejecuta `historias mejorar H###` para fortalecerla."]
 ```
 
 ---
 
-## Integration Points
+## Puntos de Integración
 
-### With Calibration Engine (references/calibration-engine.md)
-- When scoring drift adjusts a dimension, flag stories whose strength ratings were driven by that dimension for re-evaluation.
-- When calibration shows Differentiation predicts advancement, upgrade earned-secret-aware selection from conditional to default.
-- When calibration links a specific dimension to rejections, elevate story mapping gaps in that dimension's competencies to "Calibration-Urgent" priority.
+### Con el Motor de Calibración (references/calibration-engine.md)
+- Cuando el ajuste de drift de puntaje ajusta una dimensión, marcar historias cuyas calificaciones de fortaleza fueron impulsadas por esa dimensión para reevaluación.
+- Cuando la calibración muestra que la Diferenciación predice el avance, actualizar la selección consciente del earned secret de condicional a predeterminada.
+- Cuando la calibración vincula una dimensión específica a rechazos, elevar los gaps de mapeo de historias en las competencias de esa dimensión a prioridad "Calibración-Urgente".
 
-### With Prep (references/commands/prep.md)
-- Prep Step 7 runs a storybank health check before mapping.
-- Prep Step 8 invokes this engine for the full mapping protocol.
+### Con Preparar (references/commands/preparar.md)
+- El Paso 7 de `preparar` ejecuta una verificación de salud del banco de historias antes del mapeo.
+- El Paso 8 de `preparar` invoca este motor para el protocolo completo de mapeo.
 
-### With Stories (references/commands/stories.md)
-- Gap analysis in `stories find gaps` uses the fit scoring system to classify gaps.
-- Secondary skills are checked for coverage before declaring a competency a true gap.
+### Con Historias (references/commands/historias.md)
+- El análisis de gaps en `historias encontrar gaps` usa el sistema de puntuación de ajuste para clasificar gaps.
+- Las habilidades secundarias se verifican para cobertura antes de declarar que una competencia es un verdadero gap.
 
-### With Progress (references/commands/progress.md)
-- Storybank health metrics include overuse tracking and freshness risk.
+### Con Progreso (references/commands/progreso.md)
+- Las métricas de salud del banco de historias incluyen seguimiento de sobreuso y riesgo de frescura.

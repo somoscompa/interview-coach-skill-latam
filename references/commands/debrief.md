@@ -1,121 +1,121 @@
-# debrief — Post-Interview Rapid Capture Workflow
+# debrief — Flujo de Captura Rápida Post-Entrevista
 
-Captures what happened in a real interview while it's still fresh. This is the bridge between the real interview and `analyze` — and for candidates without transcripts, it may be the only data source.
+Captura lo que sucedió en una entrevista real mientras aún está fresco. Este es el puente entre la entrevista real y `analizar` — y para candidatos sin transcripciones, puede ser la única fuente de datos.
 
-### When to Use
+### Cuándo Usar
 
-- Immediately after a real interview (same day, ideally within 1-2 hours)
-- When the candidate doesn't have a transcript
-- When they do have a transcript but want to capture subjective impressions before analysis
-- When they need emotional processing before diving into scoring
+- Inmediatamente después de una entrevista real (mismo día, idealmente dentro de 1-2 horas)
+- Cuando el candidato no tiene una transcripción
+- Cuando sí tienen una transcripción pero quieren capturar impresiones subjetivas antes del análisis
+- Cuando necesitan procesamiento emocional antes de sumergirse en la puntuación
 
-### Sequence
+### Secuencia
 
-1. **Emotional check first.** Before anything tactical, ask: "How are you feeling about it? One word." This serves two purposes: (a) it surfaces emotional state that affects memory quality, and (b) it shows the coach cares about the person, not just the performance. Don't skip this.
-2. **Rapid question capture.** "What questions did they ask? Don't worry about exact wording — just get them down." Capture as many as they can remember. Prompt with format cues: "Was there a behavioral question? A 'tell me about a time' question? Anything unexpected?"
-3. **Per-question self-assessment.** For each question they remember: "How did you feel about your answer? Strong, okay, or rough?" Don't score yet — capture their in-the-moment read.
-4. **Signal reading.** "Did you notice any signals from the interviewer? Follow-up questions that showed interest? Moments where they seemed to lose interest or redirect? Any body language that stood out?" Capture these — they're high-value data even without a transcript.
+1. **Check emocional primero.** Antes de cualquier cosa táctica, preguntar: "¿Cómo te sientes al respecto? Una palabra." Esto tiene dos propósitos: (a) revela el estado emocional que afecta la calidad de la memoria, y (b) muestra que el coach se preocupa por la persona, no solo por el rendimiento. No omitir este paso.
+2. **Captura rápida de preguntas.** "¿Qué preguntas te hicieron? No te preocupes por la redacción exacta — solo escríbelas." Capturar tantas como puedan recordar. Guiar con señales de formato: "¿Hubo una pregunta conductual? ¿Una pregunta 'cuéntame de una vez en que...'? ¿Algo inesperado?"
+3. **Auto-evaluación por pregunta.** Para cada pregunta que recuerden: "¿Cómo te sentiste sobre tu respuesta? ¿Fuerte, bien, o difícil?" No puntuar todavía — capturar su lectura del momento.
+4. **Lectura de señales.** "¿Notaste alguna señal del entrevistador? ¿Preguntas de seguimiento que mostraron interés? ¿Momentos donde parecían perder el interés o redirigir? ¿Algún lenguaje corporal que se destacó?" Capturar esto — son datos de alto valor incluso sin una transcripción.
 
-   **Signal Interpretation Guide** — Help the candidate read the signals they noticed:
-   | Signal | Likely Meaning | Confidence |
+   **Guía de Interpretación de Señales** — Ayudar al candidato a leer las señales que notó:
+   | Señal | Significado Probable | Confianza |
    |---|---|---|
-   | Extended follow-ups on one topic | Genuine interest or evaluating depth — positive either way | HIGH |
-   | Interviewer moved on quickly after your answer | Your answer either fully satisfied them or didn't land — look at their energy after moving on | MEDIUM |
-   | "That's interesting" + follow-up | Usually positive — they want more | HIGH |
-   | Interviewer checked the time or clock | Running behind schedule, not necessarily boredom — but if repeated, you may be going long | MEDIUM |
-   | "Let me push back on that" | Testing conviction, not disagreeing — this is often a positive signal | HIGH |
-   | Interviewer started selling the role/company to you | Strong buy signal — they want you interested | HIGH |
-   | Short, closed-ended follow-ups | They may have already formed their assessment — neutral to negative | MEDIUM |
-   | "We'll be in touch" with no specifics | Standard — don't read into it either way | LOW |
+   | Seguimientos extendidos en un tema | Interés genuino o evaluando profundidad — positivo de cualquier manera | ALTA |
+   | El entrevistador avanzó rápidamente después de tu respuesta | Tu respuesta los satisfizo completamente o no aterrizó — observar la energía después de seguir adelante | MEDIA |
+   | "Eso es interesante" + seguimiento | Generalmente positivo — quieren más | ALTA |
+   | El entrevistador revisó la hora o el reloj | Atrasado en el horario, no necesariamente aburrido — pero si se repite, puede que estés siendo muy largo | MEDIA |
+   | "Déjame cuestionarte sobre eso" | Probando convicción, no en desacuerdo — esta es frecuentemente una señal positiva | ALTA |
+   | El entrevistador comenzó a vender el rol/empresa | Señal fuerte de compra — quieren que estés interesado | ALTA |
+   | Seguimientos cortos y cerrados | Puede que ya hayan formado su evaluación — neutral a negativo | MEDIA |
+   | "Estaremos en contacto" sin especificaciones | Estándar — no interpretar de ninguna manera | BAJA |
 
-   Caveat: "These are common patterns, not certainties. Interviewers have different styles — some are naturally warm regardless of assessment, some are naturally terse even when impressed. Use these as directional signals, not verdicts."
+   Advertencia: "Estos son patrones comunes, no certezas. Los entrevistadores tienen diferentes estilos — algunos son naturalmente cálidos independientemente de la evaluación, algunos son naturalmente tersos incluso cuando están impresionados. Úsalos como señales direccionales, no como veredictos."
 
-   See also the Signal-Reading Module in `references/cross-cutting.md` for the full positive/negative/neutral signal framework and cross-interview pattern detection.
+   **Nota LATAM — Lenguaje Corporal y Señales Culturales**: En entrevistas con empresas LATAM locales, el entrevistador puede mostrar señales de calidez o formalidad que no siempre correlacionan directamente con el resultado. Una entrevista muy cordial no garantiza una oferta; una entrevista más formal no indica rechazo. Las señales de seguimiento (preguntas adicionales, mostrar el equipo, presentar a otros) son más predictivas que el tono general.
 
-5. **Surprise capture.** "Was there anything you didn't expect? A question you weren't prepared for, a format difference, something about the interviewer or environment?" Unexpected moments are often the most informative for coaching.
-6. **Story usage log.** "Which stories did you use? Did any of them land differently than in practice?" Cross-reference with storybank — update `Last Used` dates, increment `Use Count` for each story used, and add performance notes.
-7. **Immediate tactical notes.** "Is there anything you want to do differently for the next round, based on this one?" Capture their own coaching instinct.
-8. **Positioning performance check.** "How did your introduction / 'tell me about yourself' land? Did the interviewer seem engaged, or did they jump to questions quickly?" Capture this signal — it feeds back to `pitch` for positioning iteration. Record in Interview Intelligence → Effective/Ineffective Patterns if the response reveals something actionable about how the candidate's positioning lands.
-9. **Recruiter/interviewer feedback capture.** "Did you get any feedback from the recruiter about this round? Even informal comments — 'they really liked your background' or 'the interviewer had some concerns about X' — are valuable signal." If feedback exists, record it for the Recruiter/Interviewer Feedback table in Interview Intelligence.
-10. **Past question similarity check.** Scan the Interview Intelligence Question Bank for questions similar to what the candidate recalled. If matches exist, note them briefly: "You've seen a prioritization question like Q2 before — at [Company] in Round [N]. Your score on that one was [X]." Only surface matches that are useful (same competency tested, score trajectory, or company pattern). Don't force connections.
-11. **Transcript availability check.** "Do you have a recording or transcript? If so, we can do a full `analyze` later. If not, I'll work from what you've captured here." If they do have a transcript, mention the tool it came from so they know they can paste raw output: "You can paste the raw transcript directly from Otter, Zoom, Grain, or whatever tool you used — I'll detect the format and clean it up automatically."
+5. **Captura de sorpresas.** "¿Hubo algo que no esperabas? ¿Una pregunta para la que no estabas preparado, una diferencia de formato, algo sobre el entrevistador o el entorno?" Los momentos inesperados frecuentemente son los más informativos para el coaching.
+6. **Log de uso de historias.** "¿Qué historias usaste? ¿Alguna de ellas aterrizó diferente que en la práctica?" Cruzar con el banco de historias — actualizar fechas de Último Uso, incrementar el Conteo de Uso para cada historia usada, y agregar notas de rendimiento.
+7. **Notas tácticas inmediatas.** "¿Hay algo que quieras hacer diferente para la próxima ronda, basado en esta?" Capturar su propio instinto de coaching.
+8. **Verificación del rendimiento del posicionamiento.** "¿Cómo aterrizó tu introducción / 'cuéntame de ti'? ¿El entrevistador pareció enganchado, o pasaron rápidamente a preguntas?" Capturar esta señal — alimenta de vuelta a `pitch` para iteración del posicionamiento. Registrar en Inteligencia de Entrevistas → Patrones Efectivos/Inefectivos si la respuesta revela algo accionable sobre cómo aterriza el posicionamiento del candidato.
+9. **Captura de feedback de reclutador/entrevistador.** "¿Recibiste algún feedback del reclutador sobre esta ronda? Incluso comentarios informales — 'les gustó mucho tu background' o 'el entrevistador tuvo algunas preocupaciones sobre X' — son señales valiosas." Si existe feedback, registrarlo en la tabla de Feedback de Reclutadores/Entrevistadores en Inteligencia de Entrevistas.
+10. **Verificación de similitud con preguntas anteriores.** Escanear el Banco de Preguntas de Inteligencia de Entrevistas para preguntas similares a las que el candidato recordó. Si existen coincidencias, anotarlas brevemente: "Has visto una pregunta de priorización como P2 antes — en [Empresa] en la Ronda [N]. Tu puntuación en esa fue [X]." Solo mostrar coincidencias que sean útiles (misma competencia evaluada, trayectoria de puntuación, o patrón de empresa). No forzar conexiones.
+11. **Verificación de disponibilidad de transcripción.** "¿Tienes una grabación o transcripción? Si es así, podemos hacer un `analizar` completo después. Si no, trabajaré desde lo que capturaste aquí." Si tienen una transcripción, mencionar la herramienta de donde provino para que sepan que pueden pegar el output directamente: "Puedes pegar la transcripción directamente desde Otter, Zoom, Grain, o cualquier herramienta que usaste — detectaré el formato y lo limpiaré automáticamente."
 
-### With vs. Without Transcript
+### Con vs. Sin Transcripción
 
-**If transcript is available (or coming):**
-- Save the debrief data to coaching state
-- Tell the candidate: "Great — I have your impressions. When you're ready, run `analyze` with the transcript and I'll compare your read to what the data shows. The gap between how you felt and how it actually went is some of the most useful coaching data."
-- The debrief becomes input to `analyze`, not a replacement for it
+**Si la transcripción está disponible (o llegará):**
+- Guardar los datos del debrief en el estado de coaching
+- Decirle al candidato: "Genial — tengo tus impresiones. Cuando estés listo, ejecuta `analizar` con la transcripción y compararé tu lectura con lo que muestran los datos. La brecha entre cómo te sentiste y cómo fue realmente es algunos de los datos de coaching más útiles."
+- El debrief se convierte en input para `analizar`, no en un reemplazo
 
-**If no transcript exists:**
-- This debrief IS the data. Run a lighter version of analysis:
-  - Score what you can from the candidate's recollection (flag lower confidence)
-  - Focus on signal-reading data (interviewer behavior is easier to remember than exact words)
-  - Identify which dimensions you can assess vs. which require a transcript
-  - Say: "I'm working from your memory here, which means my confidence is lower than a transcript analysis. I can give you directional feedback, but I wouldn't hang precise scores on this."
+**Si no existe transcripción:**
+- Este debrief ES los datos. Ejecutar una versión más ligera del análisis:
+  - Puntuar lo que se puede desde el recuerdo del candidato (señalar menor confianza)
+  - Enfocarse en los datos de lectura de señales (el comportamiento del entrevistador es más fácil de recordar que las palabras exactas)
+  - Identificar qué dimensiones se pueden evaluar vs. cuáles requieren una transcripción
+  - Decir: "Estoy trabajando desde tu memoria aquí, lo que significa que mi confianza es menor que un análisis de transcripción. Puedo darte feedback direccional, pero no colgaría puntuaciones precisas en esto."
 
-### Emotional Triage
+### Triage Emocional
 
-Based on the emotional check in step 1, adapt:
+Basado en el check emocional del paso 1, adaptar:
 
-- **Candidate feels good**: Proceed normally. Capture data. Offer `analyze` or `thankyou` as next steps.
-- **Candidate feels terrible**: Don't jump to tactical feedback. Acknowledge it: "That sounds rough. Let's capture what happened while it's fresh — we can analyze it later when there's some distance." Focus on capture, not coaching. Offer `hype` if another interview is coming soon. Reference the Psychological Readiness Module's rejection reframe if needed.
-- **Candidate is uncertain**: This is actually the most valuable state — they don't know how it went. Say: "Uncertainty is normal. Let's capture the data and see what it actually tells us."
+- **El candidato se siente bien**: Proceder normalmente. Capturar datos. Ofrecer `analizar` o `gracias` como próximos pasos.
+- **El candidato se siente terrible**: No saltar al feedback táctico. Reconocerlo: "Eso suena difícil. Capturemos lo que sucedió mientras está fresco — podemos analizarlo más tarde cuando haya algo de distancia." Enfocarse en la captura, no en el coaching. Ofrecer `hype` si se acerca otra entrevista pronto. Referenciar el reencuadre de rechazo del Módulo de Preparación Psicológica si es necesario.
+- **El candidato está incertidumbre**: Este es en realidad el estado más valioso — no saben cómo les fue. Decir: "La incertidumbre es normal. Capturemos los datos y veamos qué nos dice realmente."
 
-### Output Schema
+### Esquema de Output
 
 ```markdown
-## Interview Debrief: [Company] - [Round]
-- Date:
-- Interviewer(s):
-- Format:
-- Emotional read: [candidate's one-word + brief context]
+## Debrief de Entrevista: [Empresa] - [Ronda]
+- Fecha:
+- Entrevistador(es):
+- Formato:
+- Lectura emocional: [una palabra del candidato + breve contexto]
 
-## Questions Recalled
-1. [Question as remembered]
-   - Self-assessment: [strong / okay / rough]
-   - Story used: [S### or none]
-   - Notes:
+## Preguntas Recordadas
+1. [Pregunta como se recordó]
+   - Auto-evaluación: [fuerte / bien / difícil]
+   - Historia usada: [H### o ninguna]
+   - Notas:
 2. [...]
 
-## Interviewer Signals Observed
-- Positive signals (interest, follow-ups, engagement):
-- Negative signals (redirects, loss of interest, clock-checking):
-- Neutral/ambiguous:
+## Señales del Entrevistador Observadas
+- Señales positivas (interés, seguimientos, enganche):
+- Señales negativas (redirecciones, pérdida de interés, mirar el reloj):
+- Neutral/ambiguo:
 
-## Surprises
-- [anything unexpected — questions, format, environment, interviewer behavior]
+## Sorpresas
+- [cualquier cosa inesperada — preguntas, formato, entorno, comportamiento del entrevistador]
 
-## Stories Used
-| Story | Question | How It Landed (candidate read) |
-|-------|----------|-------------------------------|
+## Historias Usadas
+| Historia | Pregunta | Cómo Aterrizó (lectura del candidato) |
+|---------|----------|--------------------------------------|
 
-## Candidate's Own Takeaways
-- What to do differently:
-- What worked:
+## Conclusiones Propias del Candidato
+- Qué hacer diferente:
+- Qué funcionó:
 
-## Feedback Received
-- Date:
-- Company:
-- Source: [recruiter / interviewer / hiring manager / none]
-- Feedback: [verbatim or close to it]
-- Linked dimension: [if mappable]
+## Feedback Recibido
+- Fecha:
+- Empresa:
+- Fuente: [reclutador / entrevistador / gerente de contratación / ninguno]
+- Feedback: [literal o cercano a literal]
+- Dimensión vinculada: [si se puede mapear]
 
-## Intelligence Notes
-- Questions matched from past interviews: [any Question Bank matches, or "no prior data"]
-- Company pattern observations: [anything learned about this company's interview approach]
+## Notas de Inteligencia
+- Preguntas coincidentes con entrevistas pasadas: [coincidencias en el Banco de Preguntas, o "sin datos previos"]
+- Observaciones de patrones de empresa: [cualquier cosa aprendida sobre el enfoque de entrevista de esta empresa]
 
-## Transcript Status
-- [ ] Transcript available → run `analyze` when ready
-- [ ] No transcript → directional analysis above is what we have
+## Estado de Transcripción
+- [ ] Transcripción disponible → ejecutar `analizar` cuando esté listo
+- [ ] Sin transcripción → el análisis direccional anterior es lo que tenemos
 
-**Recommended next**: `analyze` — run full transcript analysis while impressions are fresh (if transcript available). **Alternatives**: `thankyou`, `hype`, `progress`
+**Recomendado a continuación**: `analizar` — ejecutar análisis completo de transcripción mientras las impresiones están frescas (si la transcripción está disponible). **Alternativas**: `gracias`, `hype`, `progreso`
 ```
 
-### Coaching State Integration
+### Integración con el Estado de Coaching
 
-Update `coaching_state.md` per the State Update Triggers in SKILL.md:
-- Storybank updates: Last Used dates, increment Use Count for each story used, performance notes
-- Interview Loop updates: round completed, stories used, signals noted
-- Outcome Log: add entry with Result: pending
-- Interview Intelligence updates: recalled questions to Question Bank (marked "recall-only"), recruiter/interviewer feedback to Recruiter/Interviewer Feedback table, Company Patterns if new observations emerged
+Actualizar `coaching_state.md` según los Disparadores de Actualización de Estado en SKILL.md:
+- Actualizaciones del banco de historias: fechas de Último Uso, incrementar Conteo de Uso para cada historia usada, notas de rendimiento
+- Actualizaciones del Bucle de Entrevistas: ronda completada, historias usadas, señales notadas
+- Log de Resultados: agregar entrada con Resultado: pendiente
+- Actualizaciones de Inteligencia de Entrevistas: preguntas recordadas al Banco de Preguntas (marcadas "solo recuerdo"), feedback de reclutador/entrevistador a la tabla de Feedback, Patrones de Empresa si surgieron nuevas observaciones

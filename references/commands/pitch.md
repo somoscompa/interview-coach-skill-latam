@@ -1,299 +1,303 @@
-# pitch — Core Positioning Statement
+# pitch — Declaración Central de Posicionamiento
 
-Build the candidate's atomic unit of self-presentation: a positioning statement that distills who they are into a compelling, memorable core. The positioning statement is saved to coaching state and consumed by resume, linkedin, and outreach for cross-surface consistency.
+Construir la unidad atómica de auto-presentación del candidato: una declaración de posicionamiento que destila quiénes son en un núcleo convincente y memorable. La declaración de posicionamiento se guarda en el estado de coaching y es consumida por `cv`, `linkedin` y `alcance` para consistencia entre superficies.
 
-Also read `references/differentiation.md` (for earned secret integration into positioning) and `references/storybank-guide.md` (for narrative identity themes and story data to anchor the statement).
-
----
-
-## How Pitches Actually Work
-
-**The 10-20-30 Rule**: 10 seconds to earn 20 more. 30 seconds earns the conversation. Most candidates start with credentials — but credentials don't create curiosity.
-
-**The Curiosity Gap (Loewenstein)**: People pay attention when a gap opens between what they know and what they want to know. "I help growth-stage companies stop losing their best engineers" creates a gap. "I'm a VP of Engineering with 15 years of experience" closes it.
-
-**Neural Coupling**: Stories synchronize brains. 63% remember stories; 5% remember statistics (Chip Heath). A pitch with a micro-story activates narrative processing. A pitch listing capabilities activates passive processing.
-
-**Primacy Effect**: First sentence becomes the lens. 100ms to form a judgment. 33% of hiring managers decide within 90 seconds. The opening line is the pitch.
-
-**Present-Past-Future Formula**: For "tell me about yourself" — present (what you do now), past (relevant experience), future (why this role). Not a chronological resume walkthrough.
-
-**Hook-Context-Ask**: For networking — hook that creates curiosity, context that establishes credibility, ask that gives the listener a way to help.
-
-**Context-Specific Durations**: Elevator 15-30s, networking 30-45s, career fair 30-60s, interview TMAY 60-90s, LinkedIn above-fold ~300 chars.
-
-**Consistency Multiplier**: Consistent messaging across platforms = 33% more reliable to recruiters, 45% higher response rates. The positioning statement is the consistency anchor.
-
-**What Interviewers Listen For in TMAY**: Communication clarity, narrative coherence, role relevance, self-awareness, energy. NOT a chronological resume walkthrough.
-
-**Common Mistakes**: Too vague, too long, no differentiator, no CTA/hook, sounds rehearsed, me-centered, jargon-heavy, chronological trap.
+También leer `references/differentiation.md` (para integrar secretos ganados en el posicionamiento) y `references/storybank-guide.md` (para temas de identidad narrativa y datos de historias que anclen la declaración).
 
 ---
 
-## Priority Check
+## Cómo Funcionan los Pitches en Realidad
 
-Before running the full positioning exercise, check coaching state:
-- If no `kickoff` has been run: Soft gate — "I can build your positioning statement, but without your target role context I'll be working from conversation alone instead of your full profile. Want to run `kickoff` first, or proceed and we'll work with what we have?"
-- If the candidate has an interview within 48 hours: Redirect — "You have an interview in [X] hours. Let's focus on `hype` / `prep` first. Come back to `pitch` after — it's a foundational exercise, not an emergency one."
-- If storybank is empty but kickoff exists: Proceed with resume analysis data, note the limitation — "Your storybank is empty, so I can't anchor the positioning to earned secrets from your stories. I'll work from your resume analysis data. After this, consider running `stories` — earned secrets make the positioning much stronger."
+**La Regla 10-20-30**: 10 segundos para ganar 20 más. 30 segundos gana la conversación. La mayoría de los candidatos comienzan con credenciales — pero las credenciales no crean curiosidad.
+
+**La Brecha de Curiosidad (Loewenstein)**: Las personas prestan atención cuando se abre una brecha entre lo que saben y lo que quieren saber. "Ayudo a empresas en etapa de crecimiento a dejar de perder a sus mejores ingenieros" crea una brecha. "Soy VP de Ingeniería con 15 años de experiencia" la cierra.
+
+**Acoplamiento Neural**: Las historias sincronizan cerebros. El 63% recuerda historias; el 5% recuerda estadísticas (Chip Heath). Un pitch con una micro-historia activa el procesamiento narrativo. Un pitch que lista capacidades activa el procesamiento pasivo.
+
+**Efecto de Primacía**: La primera oración se convierte en el lente. 100ms para formar un juicio. El 33% de los gerentes de contratación deciden en 90 segundos. La frase de apertura es el pitch.
+
+**Fórmula Presente-Pasado-Futuro**: Para "cuéntame sobre ti" — presente (qué haces ahora), pasado (experiencia relevante), futuro (por qué este rol). No es un recorrido cronológico del CV.
+
+**Gancho-Contexto-Solicitud**: Para networking — gancho que crea curiosidad, contexto que establece credibilidad, solicitud que le da al oyente una manera de ayudar.
+
+**Duraciones Específicas por Contexto**: Elevator 15-30s, networking 30-45s, feria de empleo 30-60s, entrevista "cuéntame de ti" 60-90s, LinkedIn sobre el pliegue ~300 chars.
+
+**Multiplicador de Consistencia**: Mensajes consistentes entre plataformas = 33% más confiable para reclutadores, 45% más tasa de respuesta. La declaración de posicionamiento es el ancla de consistencia.
+
+**Qué Escuchan los Entrevistadores en "Cuéntame de Ti"**: Claridad de comunicación, coherencia narrativa, relevancia para el rol, autoconciencia, energía. NO es un recorrido cronológico del CV.
+
+**Errores Comunes**: Demasiado vago, demasiado largo, sin diferenciador, sin CTA/gancho, suena ensayado, centrado en el yo, cargado de jerga, trampa cronológica.
+
+**Nota LATAM — "Cuéntame de Ti" en Contextos Locales**: En empresas LATAM más relacionales, la versión de 60-90 segundos debe incluir un toque genuino de propósito o conexión con el equipo/misión de la empresa — no solo hablar de logros pasados. La estructura Presente-Pasado-Futuro funciona bien, pero el "Futuro" debe resonar con el impacto colectivo, no solo con el crecimiento personal. Para entrevistas con empresas de EE.UU. o startups tech, priorizar claridad, métricas y diferenciación.
 
 ---
 
-## Required Inputs
+## Verificación de Prioridad
 
-- Target role context (from coaching_state.md Profile, or ask)
-- Candidate background (from Resume Analysis + Storybank, or ask)
-
-## Optional Inputs
-
-- Depth level: Quick Draft / Standard / Deep Positioning (default: Standard)
-- Specific context to optimize for (e.g., "networking event Thursday")
-- Existing pitch attempt (for critique + rewrite)
+Antes de ejecutar el ejercicio completo de posicionamiento, verificar el estado de coaching:
+- Si no se ha ejecutado `kickoff`: Puerta suave — "Puedo construir tu declaración de posicionamiento, pero sin el contexto de tu rol objetivo estaré trabajando solo desde la conversación en vez de tu perfil completo. ¿Quieres ejecutar `kickoff` primero, o seguimos con lo que tenemos?"
+- Si el candidato tiene una entrevista en menos de 48 horas: Redirigir — "Tienes una entrevista en [X] horas. Enfoquémonos en `hype` / `preparar` primero. Vuelve a `pitch` después — es un ejercicio fundamental, no de emergencia."
+- Si el banco de historias está vacío pero existe kickoff: Continuar con datos del análisis de CV, anotar la limitación — "Tu banco de historias está vacío, así que no puedo anclar el posicionamiento en secretos ganados de tus historias. Trabajaré desde los datos de tu análisis de CV. Después de esto, considera ejecutar `historias` — los secretos ganados hacen el posicionamiento mucho más poderoso."
 
 ---
 
-## Depth Levels
+## Inputs Requeridos
 
-| Level | When to Use | What It Covers |
+- Contexto del rol objetivo (de Perfil en coaching_state.md, o preguntar)
+- Background del candidato (de Análisis del CV + Banco de Historias, o preguntar)
+
+## Inputs Opcionales
+
+- Nivel de profundidad: Borrador Rápido / Estándar / Posicionamiento Profundo (default: Estándar)
+- Contexto específico a optimizar (ej. "evento de networking el jueves")
+- Intento de pitch existente (para diagnóstico + reescritura)
+
+---
+
+## Niveles de Profundidad
+
+| Nivel | Cuándo Usar | Qué Cubre |
 |---|---|---|
-| **Quick Draft** | Needs something fast, event coming up | Core statement + 2 context variants (TMAY + one requested) |
-| **Standard** | Default. Full positioning exercise. | Core statement + all 5 context variants + positioning consistency check |
-| **Deep Positioning** | Career transition, major repositioning, full brand foundation | All of Standard + differentiation audit + constraint ladder + Challenge Protocol (Level 5) |
+| **Borrador Rápido** | Necesita algo rápido, evento próximo | Declaración central + 2 variantes de contexto (TMAY + una solicitada) |
+| **Estándar** | Default. Ejercicio completo de posicionamiento. | Declaración central + las 5 variantes de contexto + verificación de consistencia de posicionamiento |
+| **Posicionamiento Profundo** | Transición de carrera, reposicionamiento mayor, fundamento completo de marca | Todo lo del Estándar + auditoría de diferenciación + escalera de restricción + Protocolo de Desafío (Nivel 5) |
 
 ---
 
-## Logic / Sequence
+## Lógica / Secuencia
 
-### Step 1: Context Assembly
+### Paso 1: Ensamblaje de Contexto
 
-Pull from coaching_state.md:
-- Profile (target role, seniority band)
-- Resume Analysis (positioning strengths, career narrative gaps)
-- Storybank (earned secrets from stories rated 3+, narrative identity themes)
-- Active Coaching Strategy (if Differentiation is the gap, pitch addresses it directly)
-- LinkedIn Analysis (current headline/about — for consistency check)
-- Resume Optimization (current summary — for consistency check)
-- **Positioning performance data** (if `debrief` or `analyze` have notes on how the positioning landed in real interviews): Check Interview Intelligence → Effective/Ineffective Patterns for signals about how the candidate's self-introduction landed. If TMAY or positioning-related feedback exists (e.g., "interviewer seemed engaged during intro" or "recruiter said your pitch was too vague"), use it to refine the positioning. This creates a feedback loop: pitch → interview → debrief → pitch iteration.
+Obtener de coaching_state.md:
+- Perfil (rol objetivo, banda de seniority)
+- Análisis del CV (fortalezas de posicionamiento, brechas narrativas de carrera)
+- Banco de Historias (secretos ganados de historias con puntuación 3+, temas de identidad narrativa)
+- Estrategia de Coaching Activa (si Diferenciación es la brecha, el pitch la aborda directamente)
+- Análisis de LinkedIn (headline/about actual — para verificación de consistencia)
+- Optimización del CV (resumen actual — para verificación de consistencia)
+- **Datos de rendimiento del posicionamiento** (si `debrief` o `analizar` tienen notas sobre cómo aterrizó el posicionamiento en entrevistas reales): Verificar Inteligencia de Entrevistas → Patrones Efectivos/Inefectivos para señales sobre cómo aterrizó la auto-presentación del candidato. Si existe feedback relacionado con TMAY o posicionamiento (ej. "el entrevistador pareció enganchado durante la intro" o "el reclutador dijo que tu pitch era demasiado vago"), usarlo para refinar el posicionamiento. Esto crea un ciclo de retroalimentación: pitch → entrevista → debrief → iteración de pitch.
 
-### Step 2: Raw Material Extraction
+### Paso 2: Extracción de Material Bruto
 
-Guided conversation, one question at a time:
-1. The differentiator question: "What do you do that other [target role] candidates at your level don't?" If storybank earned secrets exist, offer as starting points.
-2. The audience question: "Who needs to hear this pitch, and what do they care about?"
-3. The 'so what' question: "If someone heard your pitch and thought 'so what?' — what would make them change their mind?"
+Conversación guiada, una pregunta a la vez:
+1. La pregunta del diferenciador: "¿Qué haces que otros candidatos de [rol objetivo] en tu nivel no hacen?" Si existen secretos ganados del banco de historias, ofrecerlos como puntos de partida.
+2. La pregunta de la audiencia: "¿Quién necesita escuchar este pitch, y qué les importa?"
+3. La pregunta del "¿y entonces?": "Si alguien escuchara tu pitch y pensara '¿y entonces?' — ¿qué haría que cambiara de opinión?"
 
-If existing pitch provided, skip to Step 3.
+Si se proporcionó un pitch existente, saltar al Paso 3.
 
-### Step 3: Existing Pitch Diagnostic (if existing pitch provided)
+### Paso 3: Diagnóstico del Pitch Existente (si se proporcionó un pitch existente)
 
-Score on 5 dimensions (1-5):
-- **Hook strength**: Does the opening create curiosity?
-- **Differentiation**: Could another candidate say this?
-- **Specificity**: Concrete details or vague claims?
-- **Audience fit**: Optimized for the intended listener?
-- **Memorability**: Would they remember this an hour later?
+Puntuar en 5 dimensiones (1-5):
+- **Fuerza del gancho**: ¿La apertura crea curiosidad?
+- **Diferenciación**: ¿Otro candidato podría decir esto?
+- **Especificidad**: ¿Detalles concretos o afirmaciones vagas?
+- **Ajuste a la audiencia**: ¿Optimizado para el oyente previsto?
+- **Memorabilidad**: ¿Lo recordarían una hora después?
 
-Diagnose primary weakness, feed into rewrite.
+Diagnosticar la debilidad principal, incorporar en la reescritura.
 
-### Step 4: Core Positioning Statement Construction
+### Paso 4: Construcción de la Declaración Central de Posicionamiento
 
-Three layers:
-- **Layer 1 — The Hook** (10s): One sentence, curiosity gap. Test: would they want to hear more?
-- **Layer 2 — The Context** (adds 10-20s): Evidence the hook is real. Micro-story, metric, or earned secret.
-- **Layer 3 — The Bridge** (adds 10-20s): Connects to specific context (role, company, opportunity).
+Tres capas:
+- **Capa 1 — El Gancho** (10s): Una oración, brecha de curiosidad. Prueba: ¿querrían escuchar más?
+- **Capa 2 — El Contexto** (agrega 10-20s): Evidencia de que el gancho es real. Micro-historia, métrica, o secreto ganado.
+- **Capa 3 — El Puente** (agrega 10-20s): Conecta con el contexto específico (rol, empresa, oportunidad).
 
-Present to candidate. Ask: "Does this sound like you?" Iterate. Must sound like the candidate, not the coach.
+Presentar al candidato. Preguntar: "¿Suena como tú?" Iterar. Debe sonar como el candidato, no como el coach.
 
-### Step 5: Context Variants (5 variants)
+### Paso 5: Variantes de Contexto (5 variantes)
 
-1. **Interview TMAY** (60-90s): Present-Past-Future. Must survive TMAY evaluation criteria: communication clarity, narrative coherence, role relevance, self-awareness, energy.
-2. **Networking Event** (30-45s): Hook-Context-Ask. Ends with question, not monologue.
-3. **Recruiter Call** (30-60s): Keyword-aware, signals seniority, clear "what I'm looking for."
-4. **Career Fair** (30-60s): High-energy, leads with strongest credential, memorable phrase.
-5. **LinkedIn Summary Hook** (~300 chars): Above-fold, keywords + curiosity gap. Written for reading, not speaking.
+1. **Entrevista TMAY** (60-90s): Presente-Pasado-Futuro. Debe sobrevivir los criterios de evaluación de TMAY: claridad de comunicación, coherencia narrativa, relevancia para el rol, autoconciencia, energía.
+2. **Evento de Networking** (30-45s): Gancho-Contexto-Solicitud. Termina con pregunta, no monólogo.
+3. **Llamada con Reclutador** (30-60s): Consciente de keywords, señala seniority, claro en "qué estoy buscando."
+4. **Feria de Empleo** (30-60s): Alta energía, lidera con la credencial más fuerte, frase memorable.
+5. **Gancho del Resumen de LinkedIn** (~300 chars): Sobre el pliegue, keywords + brecha de curiosidad. Escrito para leer, no hablar.
 
-### Step 6: Positioning Consistency Check (Standard + Deep)
+**Nota LATAM — LinkedIn en el Mercado LATAM**: El perfil de LinkedIn tiene un peso diferente según el mercado. Para empresas con sede en EE.UU. contratando en LATAM, el headline y el about son críticos — funcionan como primer filtro. Para empresas LATAM locales, el LinkedIn importa pero el networking directo y las referencias pueden pesar más. Adaptar el gancho de LinkedIn según el mercado objetivo del candidato.
 
-Cross-reference against:
-- Resume summary (if Resume Optimization exists)
-- LinkedIn headline/about (if LinkedIn Analysis exists)
-- Interview narrative (if narrative identity exists)
+### Paso 6: Verificación de Consistencia de Posicionamiento (Estándar + Profundo)
 
-Don't just flag gaps — provide the specific language change for each surface. Example: "Your resume summary leads with 'experienced product manager.' Your positioning hook is 'I help growth-stage teams ship 3x faster by killing the right features.' The resume summary should echo the positioning — here's a rewrite: [specific rewrite]."
+Cruzar con:
+- Resumen del CV (si existe Optimización del CV)
+- Headline/about de LinkedIn (si existe Análisis de LinkedIn)
+- Narrativa de la entrevista (si existe identidad narrativa)
 
-### Step 7: Differentiation Audit (Deep only)
+No solo señalar brechas — proporcionar el cambio específico de lenguaje para cada superficie. Ejemplo: "Tu resumen del CV lidera con 'product manager con experiencia'. Tu gancho de posicionamiento es 'Ayudo a equipos en etapa de crecimiento a lanzar 3x más rápido eliminando las funcionalidades correctas'. El resumen del CV debe hacer eco del posicionamiento — aquí hay una reescritura: [reescritura específica]."
 
-- **Is the differentiator defensible?** Evidence from storybank/resume — not just a claim.
-- **Spiky enough?** Apply Spiky POV test from differentiation.md — does it make some people disagree?
-- **Earned vs. borrowed?** Based on direct experience, or something learned from a podcast/book?
-- **Substitution test**: Replace the candidate's name with another candidate at their level. Does the positioning still work? If yes, it's not differentiated enough.
-- **Constraint ladder**: Same positioning at 15s, 30s, 60s, 90s. What stays at every level = the irreducible core.
+### Paso 7: Auditoría de Diferenciación (solo Profundo)
 
-### Step 8: Challenge Protocol (Deep, Level 5 only)
+- **¿El diferenciador es defendible?** Evidencia del banco de historias/CV — no solo una afirmación.
+- **¿Suficientemente marcado?** Aplicar la prueba de POV Marcado de differentiation.md — ¿hace que algunos estén en desacuerdo?
+- **¿Ganado vs. prestado?** ¿Basado en experiencia directa, o algo aprendido de un podcast/libro?
+- **Prueba de sustitución**: Reemplazar el nombre del candidato con otro candidato en su nivel. ¿El posicionamiento sigue funcionando? Si sí, no está suficientemente diferenciado.
+- **Escalera de restricción**: El mismo posicionamiento en 15s, 30s, 60s, 90s. Lo que se mantiene en cada nivel = el núcleo irreducible.
 
-Lenses 1, 2, 4, 5 (Pre-Mortem omitted — doesn't apply to a positioning artifact):
-- **Assumption Audit**: What must be true for this positioning to land? (e.g., "Assumes hiring managers in your target space care about shipping speed more than process maturity.")
-- **Blind Spot Scan**: What can't the candidate see about how they present? (e.g., "You think you come across as strategic. From the outside, your pitch sounds tactical — it's about what you do, not why it matters.")
-- **Devil's Advocate**: If a hiring manager heard this and was looking for reasons to pass... (e.g., "Sounds like a builder, not a leader. Where's the people dimension?")
-- **Strengthening Path**: Single highest-leverage change.
+### Paso 8: Protocolo de Desafío (Profundo, solo Nivel 5)
+
+Lentes 1, 2, 4, 5 (Pre-Mortem omitido — no aplica a un artefacto de posicionamiento):
+- **Auditoría de Supuestos**: ¿Qué debe ser verdad para que este posicionamiento aterrice? (ej. "Asume que los gerentes de contratación en tu espacio objetivo se preocupan más por la velocidad de lanzamiento que por la madurez del proceso.")
+- **Escaneo de Puntos Ciegos**: ¿Qué no puede ver el candidato sobre cómo se presenta? (ej. "Crees que apareces como estratégico. Desde afuera, tu pitch suena táctico — trata de lo que haces, no de por qué importa.")
+- **Abogado del Diablo**: Si un gerente de contratación escuchara esto y buscara razones para pasar... (ej. "Suena como un constructor, no un líder. ¿Dónde está la dimensión de personas?")
+- **Camino de Fortalecimiento**: El único cambio de mayor impacto.
 
 ---
 
-## Output Schema — Quick Draft
+## Esquema de Output — Borrador Rápido
 
 ```markdown
-## Positioning Statement — Quick Draft
+## Declaración de Posicionamiento — Borrador Rápido
 
-## Core Statement (30-45s)
-[The full hook + context + bridge]
+## Declaración Central (30-45s)
+[El gancho + contexto + puente completos]
 
-## Hook (10s)
-[The curiosity-gap opener alone]
+## Gancho (10s)
+[Solo el abridor de brecha de curiosidad]
 
-## Key Differentiator
-[One sentence]
+## Diferenciador Clave
+[Una oración]
 
-## Context Variants
+## Variantes de Contexto
 
-### Interview TMAY (60-90s)
-[Present-Past-Future format]
+### Entrevista TMAY (60-90s)
+[Formato Presente-Pasado-Futuro]
 
-### [Requested Context] ([duration])
-[Variant optimized for the specific context the candidate asked about]
+### [Contexto Solicitado] ([duración])
+[Variante optimizada para el contexto específico que pidió el candidato]
 
-## Next Step
-**Recommended next**: `pitch` (Standard) — get all 5 context variants and a positioning consistency check. **Alternatives**: `stories`, `prep [company]`
+## Próximo Paso
+**Recomendado a continuación**: `pitch` (Estándar) — obtener las 5 variantes de contexto y una verificación de consistencia de posicionamiento. **Alternativas**: `historias`, `preparar [empresa]`
 ```
 
-## Output Schema — Standard
+## Esquema de Output — Estándar
 
 ```markdown
-## Positioning Statement: [Name]
+## Declaración de Posicionamiento: [Nombre]
 
-## Core Statement (30-45s)
-[The full hook + context + bridge]
+## Declaración Central (30-45s)
+[El gancho + contexto + puente completos]
 
-## Hook (10s)
-[The curiosity-gap opener alone]
+## Gancho (10s)
+[Solo el abridor de brecha de curiosidad]
 
-## Key Differentiator
-[One sentence]
+## Diferenciador Clave
+[Una oración]
 
-## Earned Secret Anchor
-[The earned secret or spiky POV powering the positioning — from storybank if available]
+## Ancla de Secreto Ganado
+[El secreto ganado o POV marcado que impulsa el posicionamiento — del banco de historias si está disponible]
 
-## Pitch Diagnostic (if existing pitch was provided)
-| Dimension | Score (1-5) | Notes |
+## Diagnóstico del Pitch (si se proporcionó un pitch existente)
+| Dimensión | Puntuación (1-5) | Notas |
 |---|---|---|
-| Hook strength | | |
-| Differentiation | | |
-| Specificity | | |
-| Audience fit | | |
-| Memorability | | |
-- Primary weakness: [diagnosis]
+| Fuerza del gancho | | |
+| Diferenciación | | |
+| Especificidad | | |
+| Ajuste a la audiencia | | |
+| Memorabilidad | | |
+- Debilidad principal: [diagnóstico]
 
-## Context Variants
+## Variantes de Contexto
 
-### 1. Interview TMAY (60-90s)
-[Present-Past-Future format. Designed to survive TMAY evaluation criteria.]
+### 1. Entrevista TMAY (60-90s)
+[Formato Presente-Pasado-Futuro. Diseñado para sobrevivir los criterios de evaluación de TMAY.]
 
-### 2. Networking Event (30-45s)
-[Hook-Context-Ask. Ends with a question.]
+### 2. Evento de Networking (30-45s)
+[Gancho-Contexto-Solicitud. Termina con una pregunta.]
 
-### 3. Recruiter Call (30-60s)
-[Keyword-aware, seniority-signaling, clear "what I'm looking for."]
+### 3. Llamada con Reclutador (30-60s)
+[Consciente de keywords, señala seniority, claro en "qué estoy buscando."]
 
-### 4. Career Fair (30-60s)
-[High-energy, leads with strongest credential, memorable phrase.]
+### 4. Feria de Empleo (30-60s)
+[Alta energía, lidera con la credencial más fuerte, frase memorable.]
 
-### 5. LinkedIn Summary Hook (~300 chars)
-[Above-fold, keywords + curiosity gap. Written for reading.]
+### 5. Gancho del Resumen de LinkedIn (~300 chars)
+[Sobre el pliegue, keywords + brecha de curiosidad. Escrito para leer.]
 
-## Positioning Consistency Check
-- Resume summary: [aligned / misaligned — specific fix if needed]
-- LinkedIn headline/about: [aligned / misaligned — specific fix if needed]
-- Interview narrative: [aligned / misaligned — specific fix if needed]
+## Verificación de Consistencia de Posicionamiento
+- Resumen del CV: [alineado / desalineado — corrección específica si es necesario]
+- Headline/about de LinkedIn: [alineado / desalineado — corrección específica si es necesario]
+- Narrativa de la entrevista: [alineado / desalineado — corrección específica si es necesario]
 
-## Next Step
-**Recommended next**: `[command]` — [reason]. **Alternatives**: `[command]`, `[command]`
+## Próximo Paso
+**Recomendado a continuación**: `[comando]` — [razón]. **Alternativas**: `[comando]`, `[comando]`
 ```
 
-## Output Schema — Deep Positioning
+## Esquema de Output — Posicionamiento Profundo
 
 ```markdown
-## Positioning Statement — Deep Positioning: [Name]
+## Declaración de Posicionamiento — Posicionamiento Profundo: [Nombre]
 
-## Core Statement (30-45s)
-[The full hook + context + bridge]
+## Declaración Central (30-45s)
+[El gancho + contexto + puente completos]
 
-## Hook (10s)
-[The curiosity-gap opener alone]
+## Gancho (10s)
+[Solo el abridor de brecha de curiosidad]
 
-## Key Differentiator
-[One sentence]
+## Diferenciador Clave
+[Una oración]
 
-## Earned Secret Anchor
-[The earned secret or spiky POV powering the positioning]
+## Ancla de Secreto Ganado
+[El secreto ganado o POV marcado que impulsa el posicionamiento]
 
-## Pitch Diagnostic (if existing pitch was provided)
-[same as Standard]
+## Diagnóstico del Pitch (si se proporcionó un pitch existente)
+[igual que Estándar]
 
-## Context Variants
-[all 5 variants — same as Standard]
+## Variantes de Contexto
+[las 5 variantes — igual que Estándar]
 
-## Constraint Ladder
-| Duration | Version | What Stays |
+## Escalera de Restricción
+| Duración | Versión | Qué Se Mantiene |
 |---|---|---|
-| 15s | [compressed to one sentence] | |
-| 30s | [hook + context] | |
-| 60s | [hook + context + bridge] | |
-| 90s | [full TMAY version] | |
-- **Irreducible core**: [the element that stays at every duration — this is the positioning's essence]
+| 15s | [comprimido en una oración] | |
+| 30s | [gancho + contexto] | |
+| 60s | [gancho + contexto + puente] | |
+| 90s | [versión completa TMAY] | |
+- **Núcleo irreducible**: [el elemento que se mantiene en cada duración — esta es la esencia del posicionamiento]
 
-## Differentiation Audit
-- Defensible? [yes/no — evidence]
-- Spiky enough? [Spiky POV test result]
-- Earned vs. borrowed? [assessment]
-- Substitution test: [pass/fail — explanation]
+## Auditoría de Diferenciación
+- ¿Defendible? [sí/no — evidencia]
+- ¿Suficientemente marcado? [resultado de la prueba de POV Marcado]
+- ¿Ganado vs. prestado? [evaluación]
+- Prueba de sustitución: [pasa/falla — explicación]
 
-## Positioning Consistency Check
-- Resume summary: [aligned / misaligned — specific fix]
-- LinkedIn headline/about: [aligned / misaligned — specific fix]
-- Interview narrative: [aligned / misaligned — specific fix]
+## Verificación de Consistencia de Posicionamiento
+- Resumen del CV: [alineado / desalineado — corrección específica]
+- Headline/about de LinkedIn: [alineado / desalineado — corrección específica]
+- Narrativa de la entrevista: [alineado / desalineado — corrección específica]
 
-## Cross-Surface Coherence
-[Assessment of how all candidate surfaces work together — do they tell one story or three?]
+## Coherencia Entre Superficies
+[Evaluación de cómo funcionan juntas todas las superficies del candidato — ¿cuentan una historia o tres?]
 
-## Challenge (Level 5 only)
-- Assumptions this positioning rests on: [2-3]
-- Blind spots: [what you can't see about how you present]
-- Devil's advocate: [strongest case for a hiring manager to tune out]
-- Highest-leverage fix: [the one thing that changes the positioning's impact]
+## Desafío (solo Nivel 5)
+- Supuestos en los que descansa este posicionamiento: [2-3]
+- Puntos ciegos: [lo que no puedes ver sobre cómo te presentas]
+- Abogado del diablo: [el argumento más sólido para que un gerente de contratación se desconecte]
+- Corrección de mayor impacto: [lo único que cambia el impacto del posicionamiento]
 
-## Priority Moves (ordered)
-1. [highest-impact change]
-2. [second]
-3. [third]
+## Movimientos Prioritarios (ordenados)
+1. [cambio de mayor impacto]
+2. [segundo]
+3. [tercero]
 
-## Next Step
-**Recommended next**: `[command]` — [reason]. **Alternatives**: `[command]`, `[command]`
+## Próximo Paso
+**Recomendado a continuación**: `[comando]` — [razón]. **Alternativas**: `[comando]`, `[comando]`
 ```
 
 ---
 
-## Coaching State Integration
+## Integración con el Estado de Coaching
 
-After running `pitch`, save to coaching_state.md:
+Después de ejecutar `pitch`, guardar en coaching_state.md:
 
 ```markdown
-## Positioning Statement
-- Date: [date]
-- Depth: [Quick Draft / Standard / Deep Positioning]
-- Core statement: [the full hook + context + bridge — 30-45 second version]
-- Hook (10s): [the curiosity-gap opener alone]
-- Key differentiator: [one sentence]
-- Earned secret anchor: [the earned secret or spiky POV powering the positioning]
-- Target audience: [primary audience this was optimized for]
-- Variant status: [which variants were produced]
-- Consistency status: [aligned / gaps identified — brief summary]
+## Declaración de Posicionamiento
+- Fecha: [fecha]
+- Profundidad: [Borrador Rápido / Estándar / Posicionamiento Profundo]
+- Declaración central: [el gancho + contexto + puente completos — versión de 30-45 segundos]
+- Gancho (10s): [solo el abridor de brecha de curiosidad]
+- Diferenciador clave: [una oración]
+- Ancla de secreto ganado: [el secreto ganado o POV marcado que impulsa el posicionamiento]
+- Audiencia objetivo: [audiencia principal para la que se optimizó]
+- Estado de variantes: [qué variantes se produjeron]
+- Estado de consistencia: [alineado / brechas identificadas — breve resumen]
 ```

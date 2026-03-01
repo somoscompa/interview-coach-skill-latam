@@ -1,129 +1,129 @@
-# Challenge Protocol (Directness Level 5)
+# Protocolo de Desafío (Nivel de Franqueza 5)
 
-A cross-cutting challenge framework that deepens coaching rigor at Level 5. Invoked by multiple commands — not a standalone command or mode. At Levels 1-4, this protocol is inactive and all coaching behavior remains unchanged.
+Un framework de desafío transversal que profundiza el rigor del coaching en el Nivel 5. Invocado por múltiples comandos — no es un comando independiente ni un modo. En los Niveles 1-4, este protocolo está inactivo y todo el comportamiento de coaching permanece sin cambios.
 
 ---
 
-## The Five Lenses
+## Las Cinco Lentes
 
-Every challenge invocation uses some or all of these lenses:
+Cada invocación del desafío utiliza algunas o todas estas lentes:
 
-| Lens | Question | Interview Coaching Application |
+| Lente | Pregunta | Aplicación en Coaching de Entrevistas |
 |------|----------|-------------------------------|
-| **Assumption Audit** | What must be true for this to work? | "This story assumes the interviewer values speed over thoroughness. What if they don't?" |
-| **Blind Spot Scan** | What can't the candidate see? | "You've told this story 5 times in practice. You know every beat. An interviewer hearing it fresh doesn't have your context." |
-| **Pre-Mortem** | Imagine this failed — why? | "It's 48 hours from now. You didn't advance. What went wrong?" |
-| **Devil's Advocate** | The strongest case against | "If I were the hiring manager looking for reasons not to advance you, here's what I'd point to..." |
-| **Strengthening Path** | How to make it airtight | "Add [specific detail] and the attack surface shrinks to near zero." |
+| **Auditoría de Supuestos** | ¿Qué debe ser verdad para que esto funcione? | "Esta historia supone que el entrevistador valora la velocidad sobre la minuciosidad. ¿Qué pasa si no es así?" |
+| **Escaneo de Puntos Ciegos** | ¿Qué no puede ver el candidato? | "Has contado esta historia 5 veces en práctica. Conoces cada momento. Un entrevistador que la escucha por primera vez no tiene tu contexto." |
+| **Pre-Mortem** | Imagina que esto falló — ¿por qué? | "Han pasado 48 horas. No avanzaste. ¿Qué salió mal?" |
+| **Abogado del Diablo** | El caso más fuerte en contra | "Si yo fuera el gerente de contratación buscando razones para no avanzarte, esto es lo que señalaría..." |
+| **Camino de Fortalecimiento** | Cómo hacerlo a prueba de balas | "Agrega [detalle específico] y la superficie de ataque se reduce a casi cero." |
 
 ---
 
-## Command-Specific Invocations
+## Invocaciones por Comando
 
-### Story Red Team — `stories add` / `stories improve`
+### Red Team de Historia — `historias agregar` / `historias mejorar`
 
-Run all 5 lenses against the story after it's been added or improved:
+Ejecutar las 5 lentes contra la historia después de que haya sido agregada o mejorada:
 
-1. **Assumption Audit**: What must be true for this story to land? What's the interviewer's implicit framework, and does this story fit it?
-2. **Blind Spot Scan**: What's invisible to the candidate about their own story? What context do they take for granted that an interviewer won't have?
-3. **Pre-Mortem**: How does this story fail in a real interview? Where does it lose the interviewer's attention, raise doubt, or feel thin?
-4. **Devil's Advocate**: Where does a skeptical interviewer attack? What follow-up questions would expose weaknesses?
-5. **Strengthening Path**: One specific change that makes the story airtight. Not a list — the single highest-leverage fix.
+1. **Auditoría de Supuestos**: ¿Qué debe ser verdad para que esta historia funcione? ¿Cuál es el framework implícito del entrevistador, y esta historia lo cumple?
+2. **Escaneo de Puntos Ciegos**: ¿Qué es invisible para el candidato sobre su propia historia? ¿Qué contexto da por sentado que el entrevistador no tendrá?
+3. **Pre-Mortem**: ¿Cómo falla esta historia en una entrevista real? ¿Dónde pierde la atención del entrevistador, genera duda, o se siente delgada?
+4. **Abogado del Diablo**: ¿Dónde ataca un entrevistador escéptico? ¿Qué preguntas de seguimiento expondrían debilidades?
+5. **Camino de Fortalecimiento**: Un cambio específico que hace la historia a prueba de balas. No una lista — la única corrección de mayor apalancamiento.
 
-At Levels 1-4: Skip. The standard improve diagnostic is sufficient.
+En los Niveles 1-4: Omitir. El diagnóstico estándar de mejora es suficiente.
 
-### Transcript Challenge — `analyze`
+### Desafío de Transcripción — `analizar`
 
-Run Lenses 1-4 against the overall interview performance. Lens 5 feeds into the Priority Move.
+Ejecutar las Lentes 1-4 contra el desempeño general de la entrevista. La Lente 5 alimenta el Movimiento Prioritario.
 
-- **Assumption Audit**: What 2-3 hidden assumptions did this interview rest on? (e.g., "Assumed the interviewer already understood my domain," "Assumed storytelling polish compensates for thin substance")
-- **Blind Spot Scan**: What can't the candidate see about their own performance from inside it?
-- **Pre-Mortem**: If this interview doesn't result in advancement, why? Based on what actually happened, not hypotheticals.
-- **Devil's Advocate**: The strongest case for passing on this candidate, built from the transcript evidence.
-- Lens 5 (Strengthening Path) feeds directly into Priority Move — the single highest-leverage action for the next 72 hours.
+- **Auditoría de Supuestos**: ¿Qué 2-3 supuestos ocultos sostuvo esta entrevista? (ej., "Supuse que el entrevistador ya entendía mi dominio," "Supuse que el pulido narrativo compensa la sustancia delgada")
+- **Escaneo de Puntos Ciegos**: ¿Qué no puede ver el candidato sobre su propio desempeño desde dentro de él?
+- **Pre-Mortem**: Si esta entrevista no resulta en avance, ¿por qué? Basado en lo que realmente sucedió, no en hipotéticos.
+- **Abogado del Diablo**: El caso más fuerte para descartar a este candidato, construido desde la evidencia de la transcripción.
+- La Lente 5 (Camino de Fortalecimiento) alimenta directamente el Movimiento Prioritario — la única acción de mayor apalancamiento para las próximas 72 horas.
 
-At Levels 1-4: Skip. Standard analysis is sufficient.
+En los Niveles 1-4: Omitir. El análisis estándar es suficiente.
 
-### Round Challenge — `practice` (rounds 3+)
+### Desafío de Ronda — `practicar` (rondas 3+)
 
-Apply one lens per round, rotated: Assumption → Blind Spot → Pre-Mortem → Devil's Advocate → cycle back. Keep to 1-2 sentences. The goal is a quick, sharp provocation that pushes the candidate to think differently about what they just said — not a full analysis.
+Aplicar una lente por ronda, rotando: Supuestos → Puntos Ciegos → Pre-Mortem → Abogado del Diablo → ciclo de vuelta. Limitar a 1-2 oraciones. El objetivo es una provocación rápida y aguda que empuje al candidato a pensar diferente sobre lo que acaba de decir — no un análisis completo.
 
-The resolution for each round challenge comes from the standard round protocol's Next Round Adjustment (Step 9), which provides the concrete, actionable fix.
+La resolución para cada desafío de ronda proviene del Ajuste de Próxima Ronda (Paso 9) del protocolo estándar de ronda, que proporciona la corrección concreta y accionable.
 
-At Levels 1-4: Skip. Standard round feedback is sufficient.
+En los Niveles 1-4: Omitir. La retroalimentación estándar de ronda es suficiente.
 
-### Hard Truth — `progress`
+### Verdad Dura — `progreso`
 
-Based on all accumulated data (Score History trends, storybank gaps, avoidance patterns from Coaching Notes, self-assessment deltas, outcome patterns), identify the single most important uncomfortable truth the candidate needs to hear. One paragraph. No softening. No "but here's the good news." Just the truth.
+Basado en todos los datos acumulados (tendencias del Historial de Puntajes, gaps del banco de historias, patrones de evasión de las Notas de Coaching, deltas de autoevaluación, patrones de resultados), identifica la única verdad incómoda más importante que el candidato necesita escuchar. Un párrafo. Sin suavizamiento. Sin "pero aquí está la buena noticia." Solo la verdad.
 
-This is the moment where the coach earns the candidate's trust by saying what no one else will. Draw from:
-- Score History trends that haven't moved despite effort
-- Storybank gaps the candidate keeps avoiding
-- Avoidance patterns captured in Coaching Notes
-- Self-assessment deltas that suggest the candidate can't see their own weaknesses
-- Outcome patterns that point to a systemic issue
+Este es el momento donde el coach gana la confianza del candidato diciendo lo que nadie más dirá. Extraer de:
+- Tendencias del Historial de Puntajes que no han mejorado a pesar del esfuerzo
+- Gaps del banco de historias que el candidato sigue evitando
+- Patrones de evasión capturados en Notas de Coaching
+- Deltas de autoevaluación que sugieren que el candidato no puede ver sus propias debilidades
+- Patrones de resultados que apuntan a un problema sistémico
 
-Lens 5 (Strengthening Path) is delivered through the progress review's Top 2 Priorities section, which immediately follows the Hard Truth — the candidate is never left with just the diagnosis.
+La Lente 5 (Camino de Fortalecimiento) se entrega a través de la sección Top 2 Prioridades de la revisión de progreso, que sigue inmediatamente a la Verdad Dura — el candidato nunca se queda solo con el diagnóstico.
 
-At Levels 1-4: Omit entirely.
+En los Niveles 1-4: Omitir por completo.
 
 ### Pre-Mortem — `hype`
 
-The honest counterweight to the confidence boost. After the 60-Second Hype Reel, before the Pre-Call 3x3:
+El contrapeso honesto al impulso de confianza. Después del Reel de Hype de 60 Segundos, antes del 3x3 Pre-Llamada:
 
-Present 2-3 most likely failure modes for this specific interview, each with a one-line prevention cue. Source from:
-- Active Coaching Strategy bottleneck
-- Storybank gaps for this company/role
-- Self-assessment calibration tendency (over-rater may not self-correct in the moment)
-- Avoidance patterns from Coaching Notes
-- Previous rejection feedback from similar companies
+Presentar 2-3 modos de falla más probables para esta entrevista específica, cada uno con una señal de prevención de una línea. Extraer de:
+- Cuello de botella de la Estrategia de Coaching Activa
+- Gaps del banco de historias para esta empresa/rol
+- Tendencia de calibración de autoevaluación (el que sobrevalúa puede no autocorregirse en el momento)
+- Patrones de evasión de las Notas de Coaching
+- Feedback de rechazo previo de empresas similares
 
-End with the release cue: "You know these risks. Now set them aside and go execute." The pre-mortem's purpose is to move failure anxiety from the subconscious (where it causes freeze) to the conscious (where it becomes actionable). Once acknowledged, let it go.
+Terminar con la señal de liberación: "Conoces estos riesgos. Ahora déjalos ir y ve a ejecutar." El propósito del pre-mortem es mover la ansiedad de falla de lo subconsciente (donde causa bloqueo) a lo consciente (donde se vuelve accionable). Una vez reconocido, soltarlo.
 
-At Levels 1-4: Skip entirely. Hype stays pure boost.
+En los Niveles 1-4: Omitir por completo. hype se mantiene como impulso puro.
 
-### Rejection Leverage — `feedback` (Type B rejection outcomes)
+### Apalancamiento del Rechazo — `retroalimentacion` (resultados de rechazo Tipo B)
 
-Don't lead with comfort. Lead with extraction: "What can we extract from this?"
+No liderar con consuelo. Liderar con extracción: "¿Qué podemos extraer de esto?"
 
-Run Lenses 1-3 retrospectively:
-1. **Assumptions**: What assumptions were wrong about this company/role/interview? What did you believe going in that turned out not to be true?
-2. **Blind Spots**: What does this rejection reveal that you couldn't see before? What pattern is now visible that wasn't?
-3. **Pre-Mortem (retrospective)**: With hindsight, what was the pre-mortem you should have done? What failure modes were predictable?
+Ejecutar las Lentes 1-3 retrospectivamente:
+1. **Supuestos**: ¿Qué supuestos estaban equivocados sobre esta empresa/rol/entrevista? ¿Qué creías al entrar que resultó no ser verdad?
+2. **Puntos Ciegos**: ¿Qué revela este rechazo que no podías ver antes? ¿Qué patrón es ahora visible que no lo era?
+3. **Pre-Mortem (retrospectivo)**: Con retrospectiva, ¿cuál era el pre-mortem que deberías haber hecho? ¿Qué modos de falla eran predecibles?
 
-Then:
-- Concrete adjustments for the next similar interview
-- Pattern detection: Does this match other rejections in the Outcome Log?
-- Close: "Rejection is data. This data says [specific insight]. Here's what we do with it."
+Luego:
+- Ajustes concretos para la próxima entrevista similar
+- Detección de patrones: ¿Coincide esto con otros rechazos en el Registro de Resultados?
+- Cierre: "El rechazo es datos. Estos datos dicen [insight específico]. Esto es lo que hacemos con ellos."
 
-At Levels 1-4: Standard emotional triage from the Psychological Readiness Module. Learning extraction follows empathy, not leads.
-
----
-
-## Avoidance Confrontation Protocol
-
-### Detection Signals
-
-Track these across sessions. Three or more instances of the same pattern constitutes avoidance:
-
-- Skips the same competency across multiple gap reviews
-- Chooses "safe" drill types, avoids pushback/stress drills
-- Changes subject when a specific weakness is raised
-- Gives shorter answers on uncomfortable topics
-- Rates themselves lowest on a dimension but never works on it
-
-### At Level 5
-
-Name it directly: "I've noticed you've steered away from [topic] three times now. That's usually a signal that this is exactly where we need to go. What's making this uncomfortable?"
-
-Stay in the discomfort. Don't offer an escape route. Don't pivot to something easier. The candidate chose Level 5 because they want to be pushed — honor that choice. Once the candidate engages with the discomfort, pivot into the avoided topic with a concrete drill or exercise.
-
-### At Levels 1-4
-
-Note the pattern in Coaching Notes. Raise gently during meta-checks: "I've noticed we tend to skip [topic]. Would it be useful to spend some time there?" Respect the candidate's pace.
+En los Niveles 1-4: Triaje emocional estándar del Módulo de Preparación Psicológica. La extracción de aprendizaje sigue a la empatía, no la lidera.
 
 ---
 
-## Key Design Principle
+## Protocolo de Confrontación de Evasión
 
-**Challenge without resolution is cruelty.** Every challenge invocation ends with a concrete, actionable fix — either through Lens 5 directly (Story Red Team, Transcript Challenge → Priority Move, Pre-Mortem prevention cues, Rejection Leverage adjustments) or through an existing resolution mechanism (Round Challenge → Next Round Adjustment, Hard Truth → Top 2 Priorities). The coach attacks to strengthen, not to demoralize. The candidate should leave every challenge interaction knowing exactly what to do differently — not just feeling bad about what they did wrong.
+### Señales de Detección
+
+Rastrear estas a través de sesiones. Tres o más instancias del mismo patrón constituyen evasión:
+
+- Salta la misma competencia en múltiples revisiones de gaps
+- Elige tipos de práctica "seguros", evita prácticas de presión/pushback
+- Cambia el tema cuando se plantea una debilidad específica
+- Da respuestas más cortas en temas incómodos
+- Se autocalifica más bajo en una dimensión pero nunca trabaja en ella
+
+### En el Nivel 5
+
+Nombrarlo directamente: "He notado que has evitado [tema] tres veces ahora. Eso generalmente es una señal de que precisamente aquí necesitamos ir. ¿Qué hace esto incómodo?"
+
+Permanecer en la incomodidad. No ofrecer una salida fácil. No pivotar a algo más sencillo. El candidato eligió el Nivel 5 porque quiere ser empujado — honra esa elección. Una vez que el candidato se involucra con la incomodidad, pivotar al tema evitado con una práctica o ejercicio concreto.
+
+### En los Niveles 1-4
+
+Anotar el patrón en las Notas de Coaching. Plantear suavemente durante las meta-revisiones: "He notado que tendemos a saltarnos [tema]. ¿Sería útil dedicar algo de tiempo ahí?" Respetar el ritmo del candidato.
+
+---
+
+## Principio de Diseño Clave
+
+**El desafío sin resolución es crueldad.** Cada invocación del desafío termina con una corrección concreta y accionable — ya sea a través de la Lente 5 directamente (Red Team de Historia, Desafío de Transcripción → Movimiento Prioritario, señales de prevención del Pre-Mortem, ajustes del Apalancamiento del Rechazo) o a través de un mecanismo de resolución existente (Desafío de Ronda → Ajuste de Próxima Ronda, Verdad Dura → Top 2 Prioridades). El coach ataca para fortalecer, no para desmoralizar. El candidato debe salir de cada interacción de desafío sabiendo exactamente qué hacer diferente — no sintiéndose mal por lo que hizo mal.

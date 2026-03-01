@@ -1,191 +1,191 @@
-# Differentiation Protocol
+# Protocolo de Diferenciación
 
-Reference for earned secret extraction, spiky POV development, and clarity-under-pressure drills. Differentiation is scored as the 5th dimension (see SKILL.md rubric).
+Referencia para extracción de secretos ganados, desarrollo de POV con picos, y ejercicios de claridad bajo presión. La diferenciación se puntúa como la 5ª dimensión (ver rúbrica en SKILL.md).
 
-## When Differentiation Coaching Fires
+## Cuándo Se Activa el Coaching de Diferenciación
 
-This protocol activates automatically when:
-- Differentiation score < 3 on any answer during analyze
-- Candidate's answers could be swapped with another qualified candidate's
-- Answer relies on frameworks, buzzwords, or textbook structures without personal insight
-- Story lacks an earned secret
-- During stories: every story should have an earned secret extracted before it's considered "complete"
-
----
-
-## Earned Secrets
-
-An earned secret is:
-- An insight learned from direct experience that isn't obvious
-- Something most people in the field get wrong or don't notice
-- Backed by a specific story, metric, or pattern observed
-- Defensible if challenged
-
-### NOT Earned Secrets
-- Generic advice: "Communication is important"
-- Book wisdom: "Psychological safety matters"
-- Obvious observations: "Users want fast products"
-- Predictions about the future without evidence
-- Borrowed insights from podcasts or articles
-
-### How to Extract Earned Secrets
-
-Review the candidate's storybank and transcripts. For each major experience, ask:
-
-1. "What did you believe before that turned out to be wrong?"
-2. "What would surprise people who haven't done this?"
-3. "What do most people in your field get wrong about this?"
-4. "What counterintuitive lesson did you learn?"
-5. "What would you tell your past self?"
-
-### Format for Earned Secrets
-
-**Earned Secret**: [2-sentence point of view]
-
-**Proof**: [Metric, artifact, or counterexample from experience]
-
-**When to Deploy**: [Which interview questions this addresses]
-
-### Example Earned Secrets
-
-**PM Example**:
-> **Earned Secret**: Most teams over-index on building features and under-invest in instrumentation, which makes every subsequent decision slower and less confident.
->
-> **Proof**: At [Company], we spent 2 sprints building analytics before new features. Every PM resisted. Six months later, our ship velocity was 40% faster than peer teams because we weren't debating with opinions—we had data.
->
-> **When to Deploy**: Questions about prioritization, technical debt, team velocity, data-driven decisions
-
-**Engineer Example**:
-> **Earned Secret**: The best code reviews happen before any code is written. Design docs with clear alternatives prevent 80% of the "let's rewrite this" conversations.
->
-> **Proof**: After introducing mandatory design docs, our PR rejection rate dropped from 30% to 8%, and time-to-merge decreased by 40%.
->
-> **When to Deploy**: Questions about collaboration, code quality, technical leadership
+Este protocolo se activa automáticamente cuando:
+- Puntaje de Diferenciación < 3 en cualquier respuesta durante `analizar`
+- Las respuestas del candidato podrían intercambiarse con las de otro candidato calificado
+- La respuesta se basa en frameworks, buzzwords o estructuras de libro de texto sin insight personal
+- Una historia carece de un secreto ganado
+- Durante `historias`: cada historia debe tener un secreto ganado extraído antes de considerarse "completa"
 
 ---
 
-## Spiky POV Polish
+## Secretos Ganados
 
-Safe answers are forgettable. Spiky answers make interviewers lean in.
+Un secreto ganado es:
+- Un insight aprendido de experiencia directa que no es obvio
+- Algo que la mayoría de personas en el campo hace mal o no nota
+- Respaldado por una historia, métrica o patrón observado específico
+- Defendible si se cuestiona
 
-### Anatomy of a Spiky Answer
-1. **Spiky take**: A principled stance some would disagree with
-2. **Surprising lesson**: Not the obvious takeaway
-3. **Quantified impact**: With range or caveat if needed
+### Lo que NO Son Secretos Ganados
+- Consejos genéricos: "La comunicación es importante"
+- Sabiduría de libros: "La seguridad psicológica importa"
+- Observaciones obvias: "Los usuarios quieren productos rápidos"
+- Predicciones sobre el futuro sin evidencia
+- Insights prestados de podcasts o artículos
 
-### Transformation Process
+### Cómo Extraer Secretos Ganados
 
-Take a safe answer and rewrite with all three elements.
+Revisar el banco de historias y las transcripciones del candidato. Para cada experiencia mayor, preguntar:
 
-**Safe**: "I believe in user research and gathering feedback before building."
+1. "¿Qué creías antes que resultó estar equivocado?"
+2. "¿Qué sorprendería a personas que no han hecho esto?"
+3. "¿Qué hace mal la mayoría de personas en tu campo sobre esto?"
+4. "¿Qué lección contraintuitiva aprendiste?"
+5. "¿Qué le dirías a tu yo del pasado?"
 
-**Spiky**: "Most teams do user research too late—after they've committed to a direction. We ran concept testing before writing any code, which felt inefficient to engineering but saved us from building the wrong thing. The surprising part? Our best insights came from users who said they wanted Feature X but actually needed Feature Y. We shipped Y, got 30% adoption in two months, and later found out Feature X would've solved a problem only 5% of users had. The lesson: Users are great at expressing pain but terrible at prescribing solutions."
+### Formato para Secretos Ganados
 
-### What Makes a Take "Spiky"
+**Secreto Ganado**: [Punto de vista en 2 oraciones]
 
-Not spiky (universal agreement):
-- "Collaboration is important"
-- "We should ship fast"
-- "Data should inform decisions"
+**Prueba**: [Métrica, artefacto o contraejemplo de la experiencia]
 
-Spiky (reasonable people disagree):
-- "Most collaboration slows teams down—async-first is better"
-- "Shipping fast is overrated; shipping right matters more"
-- "Too much data creates analysis paralysis; start with intuition"
+**Cuándo Desplegar**: [Qué preguntas de entrevista aborda]
 
-### Guardrails
+### Ejemplos de Secretos Ganados
 
-- The spiky take must be defensible with evidence
-- Don't manufacture controversy—find genuine beliefs
-- Stay authentic; don't adopt a take you can't back up
-- Know when to deploy: spiky answers are memorable but risky if they clash with company culture
+**Ejemplo de PM**:
+> **Secreto Ganado**: La mayoría de equipos se enfoca demasiado en construir features y no invierte suficiente en instrumentación, lo que hace cada decisión posterior más lenta y menos segura.
+>
+> **Prueba**: En [Empresa], dedicamos 2 sprints a construir analytics antes de nuevos features. Cada PM se resistió. Seis meses después, nuestra velocidad de entrega era 40% más rápida que equipos paralelos porque no debatíamos con opiniones — teníamos datos.
+>
+> **Cuándo Desplegar**: Preguntas sobre priorización, deuda técnica, velocidad de equipo, decisiones basadas en datos
 
----
-
-## Clarity Under Pressure
-
-Preparation gets 80%. The final 20% is thinking clearly when the unexpected happens.
-
-### Interruption Handling Drill
-
-**Setup**: Candidate starts answering a question. Halfway through, interrupt with:
-
-**Skeptical challenge**: "But I'm not convinced by that approach because [reason]"
-- Tests: Can they engage with criticism without getting defensive?
-
-**Clarifying question**: "Wait, can you define what you mean by [term they used]?"
-- Tests: Do they actually understand their own jargon?
-
-**Pivot**: "Actually, let me stop you. I want to know about [different angle]"
-- Tests: Can they switch gears without losing composure?
-
-**Scoring**:
-- Recovery grace (defensive vs. curious): 1-5
-- Adaptation (addressed the point vs. deflected): 1-5
-- Coherence (maintained thread vs. lost it): 1-5
-
-### Constraint Ladder Drill
-
-Practice the same story at multiple time constraints:
-
-1. **30 seconds**: Walking to the interview room
-2. **60 seconds**: Executive attention span
-3. **90 seconds**: Standard interview answer
-4. **3 minutes**: "Tell me more"
-
-For each level, identify:
-- What to emphasize vs. cut
-- Where to plant hooks for follow-ups
-- How to end cleanly if interrupted
-
-Then test: "You're at the 90-second mark, and I interrupt with: 'Can you give me specific numbers on impact?' How do you adapt?"
-
-### Real-Time Thinking Indicators
-
-**Strong signals**:
-- Acknowledges the challenge: "That's a fair pushback..."
-- Thinks out loud: "Let me think about that for a second..."
-- Asks clarifying question: "When you say X, do you mean...?"
-- Admits uncertainty: "I'm not 100% sure, but my hypothesis is..."
-
-**Weak signals**:
-- Ignores the challenge and continues planned answer
-- Gets defensive: "Well, actually..."
-- Restarts from the beginning instead of adapting
-- Fills silence with filler words instead of thinking
+**Ejemplo de Ingeniero**:
+> **Secreto Ganado**: Los mejores code reviews ocurren antes de escribir cualquier código. Los documentos de diseño con alternativas claras previenen el 80% de las conversaciones de "reescribamos esto".
+>
+> **Prueba**: Después de introducir documentos de diseño obligatorios, nuestra tasa de rechazo de PRs bajó de 30% a 8%, y el tiempo-para-merge disminuyó un 40%.
+>
+> **Cuándo Desplegar**: Preguntas sobre colaboración, calidad de código, liderazgo técnico
 
 ---
 
-## Differentiation in Non-Interview Contexts
+## Pulido del POV con Picos
 
-Earned secrets and spiky POVs aren't just for interview answers — they power every candidate-facing surface. The same differentiation protocol applies: extract the insight only this candidate has, and deploy it where it creates the most impact.
+Las respuestas seguras son olvidables. Las respuestas con picos hacen que los entrevistadores se inclinen hacia adelante.
 
-### Resume Bullets
+### Anatomía de una Respuesta con Picos
+1. **Postura con picos**: Una posición con principios con la que algunos estarían en desacuerdo
+2. **Lección sorprendente**: No la conclusión obvia
+3. **Impacto cuantificado**: Con rango o matiz si es necesario
 
-The difference between a generic bullet and a differentiated one is the earned secret embedded in the claim:
+### Proceso de Transformación
 
-- **Generic**: "Reduced churn by 18%"
-- **Differentiated**: "Built a churn prediction model after discovering that usage-based signals outperform survey data for predicting renewal — reduced churn by 18% in one quarter"
+Tomar una respuesta segura y reescribirla con los tres elementos.
 
-When `resume` runs the storybank-to-bullet pipeline, it mines each story's earned secret for the bullet's differentiating clause. The earned secret turns a metric into a narrative about judgment.
+**Segura**: "Creo en la investigación de usuarios y recopilar retroalimentación antes de construir."
 
-### LinkedIn Profile
+**Con picos**: "La mayoría de equipos hace investigación de usuarios demasiado tarde — después de haberse comprometido con una dirección. Nosotros corrimos pruebas de concepto antes de escribir cualquier código, lo que le parecía ineficiente a ingeniería pero nos salvó de construir lo incorrecto. ¿La parte sorprendente? Nuestros mejores insights vinieron de usuarios que decían querer el Feature X pero en realidad necesitaban el Feature Y. Lanzamos Y, obtuvimos 30% de adopción en dos meses, y después supimos que el Feature X hubiera resuelto un problema que solo el 5% de los usuarios tenía. La lección: Los usuarios son excelentes expresando dolor pero pésimos prescribiendo soluciones."
 
-The About section should lead with an earned secret, not a title. "Senior PM with 8 years of experience" is invisible in recruiter search results — every PM has that. "I've learned that the best product decisions come from killing features, not building them" stops the scroll.
+### Qué Hace una Postura "con Picos"
 
-When `linkedin` audits the profile, it checks whether earned secrets from the storybank appear in high-impact sections (headline, About, Experience). A profile with zero earned secrets reads as competent but forgettable — the same assessment that produces a "Hire" but never a "Strong Hire."
+No tiene picos (acuerdo universal):
+- "La colaboración es importante"
+- "Debemos entregar rápido"
+- "Los datos deben informar las decisiones"
 
-### Positioning Statement
+Con picos (personas razonables estarían en desacuerdo):
+- "La mayoría de la colaboración ralentiza a los equipos — async-first es mejor"
+- "Entregar rápido está sobrevalorado; entregar bien importa más"
+- "Demasiados datos crean parálisis por análisis; empezar con intuición"
 
-The `pitch` command builds the core statement around earned secrets — the curiosity-gap hook IS the earned secret, compressed to one sentence. A pitch without an earned secret is a job title with extra words: "I'm a PM who builds data-driven products" (anyone could say this) vs. "I'm a PM who learned that killing features is harder and more valuable than building them" (only this person would say this).
+### Guardarraíles
 
-The positioning statement serves as the consistency anchor for `resume`, `linkedin`, and `outreach` — ensuring the same earned secret threads through every surface.
+- La postura con picos debe ser defendible con evidencia
+- No manufacturar controversia — encontrar creencias genuinas
+- Mantenerse auténtico; no adoptar una postura que no puedas respaldar
+- Saber cuándo desplegar: las respuestas con picos son memorables pero arriesgadas si chocan con la cultura de la empresa
 
-### Outreach Messages
+---
 
-Cold messages that open with an earned secret get responses. Generic intros don't:
+## Claridad Bajo Presión
 
-- **Generic**: "Hi, I'm interested in the Senior PM role at your company. I have 8 years of experience in B2B SaaS."
-- **Differentiated**: "I noticed your team ships weekly — I learned the hard way that shipping cadence matters less than feedback loop speed. Would love to hear how you think about that."
+La preparación consigue el 80%. El 20% restante es pensar con claridad cuando ocurre lo inesperado.
 
-When `outreach` builds messages, it pulls hooks from the candidate's earned secrets. The earned secret creates a curiosity gap — the recipient wants to know the story behind the claim, which is exactly the conversation the candidate wants to have.
+### Ejercicio de Manejo de Interrupciones
+
+**Configuración**: El candidato empieza a responder una pregunta. A la mitad, interrumpir con:
+
+**Desafío escéptico**: "Pero no estoy convencido de ese enfoque porque [razón]"
+- Prueba: ¿Pueden involucrarse con la crítica sin ponerse a la defensiva?
+
+**Pregunta clarificadora**: "Espera, ¿puedes definir qué quieres decir con [término que usaron]?"
+- Prueba: ¿Realmente entienden su propia jerga?
+
+**Pivote**: "En realidad, permíteme interrumpirte. Quiero saber sobre [ángulo diferente]"
+- Prueba: ¿Pueden cambiar de marcha sin perder la compostura?
+
+**Puntuación**:
+- Gracia de recuperación (defensivo vs. curioso): 1-5
+- Adaptación (abordó el punto vs. lo esquivó): 1-5
+- Coherencia (mantuvo el hilo vs. lo perdió): 1-5
+
+### Ejercicio de Escalera de Restricción
+
+Practicar la misma historia con múltiples restricciones de tiempo:
+
+1. **30 segundos**: Caminando a la sala de entrevista
+2. **60 segundos**: Atención span ejecutivo
+3. **90 segundos**: Respuesta estándar de entrevista
+4. **3 minutos**: "Cuéntame más"
+
+Para cada nivel, identificar:
+- Qué enfatizar vs. cortar
+- Dónde plantar ganchos para preguntas de seguimiento
+- Cómo terminar limpiamente si hay interrupción
+
+Luego probar: "Estás en el minuto 90, y te interrumpo con: '¿Puedes darme números específicos sobre el impacto?' ¿Cómo te adaptas?"
+
+### Indicadores de Pensamiento en Tiempo Real
+
+**Señales fuertes**:
+- Reconoce el desafío: "Eso es un punto válido..."
+- Piensa en voz alta: "Déjame pensar en eso un momento..."
+- Hace pregunta clarificadora: "Cuando dices X, ¿te refieres a...?"
+- Admite incertidumbre: "No estoy 100% seguro, pero mi hipótesis es..."
+
+**Señales débiles**:
+- Ignora el desafío y continúa con la respuesta planeada
+- Se pone a la defensiva: "Pues en realidad..."
+- Reinicia desde el principio en vez de adaptarse
+- Llena el silencio con palabras de relleno en vez de pensar
+
+---
+
+## Diferenciación en Contextos No-Entrevista
+
+Los secretos ganados y los POVs con picos no son solo para respuestas de entrevista — potencian cada superficie del candidato. El mismo protocolo de diferenciación aplica: extraer el insight que solo este candidato tiene, y desplegarlo donde crea el mayor impacto.
+
+### Bullets del CV
+
+La diferencia entre un bullet genérico y uno diferenciado es el secreto ganado incrustado en la afirmación:
+
+- **Genérico**: "Reduje la deserción un 18%"
+- **Diferenciado**: "Construí un modelo de predicción de deserción al descubrir que las señales basadas en uso superan a los datos de encuestas para predecir renovación — reduje la deserción un 18% en un trimestre"
+
+Cuando `cv` ejecuta el pipeline de banco-de-historias-a-bullet, extrae el secreto ganado de cada historia para la cláusula diferenciadora del bullet. El secreto ganado convierte una métrica en una narrativa sobre criterio.
+
+### Perfil de LinkedIn
+
+La sección Acerca de debería comenzar con un secreto ganado, no con un título. "PM Senior con 8 años de experiencia" es invisible en los resultados de búsqueda de reclutadores — todo PM lo tiene. "Aprendí que las mejores decisiones de producto vienen de matar features, no de construirlos" detiene el scroll.
+
+Cuando `linkedin` audita el perfil, verifica si los secretos ganados del banco de historias aparecen en secciones de alto impacto (titular, Acerca de, Experiencia). Un perfil sin secretos ganados se lee como competente pero olvidable — la misma evaluación que produce un "Contratar" pero nunca un "Contratar Fuerte."
+
+### Declaración de Posicionamiento
+
+El comando `pitch` construye la declaración central alrededor de secretos ganados — el gancho de gap de curiosidad ES el secreto ganado, comprimido a una oración. Un pitch sin secreto ganado es un título de trabajo con palabras extra: "Soy un PM que construye productos basados en datos" (cualquiera podría decir esto) vs. "Soy un PM que aprendió que matar features es más difícil y más valioso que construirlos" (solo esta persona diría esto).
+
+La declaración de posicionamiento sirve como ancla de consistencia para `cv`, `linkedin`, y `contacto` — asegurando que el mismo secreto ganado se hile a través de cada superficie.
+
+### Mensajes de Contacto y Prospección
+
+Los mensajes en frío que abren con un secreto ganado obtienen respuestas. Las introducciones genéricas no:
+
+- **Genérico**: "Hola, me interesa el rol de PM Senior en tu empresa. Tengo 8 años de experiencia en SaaS B2B."
+- **Diferenciado**: "Noté que tu equipo hace entregas semanales — aprendí de la manera difícil que la cadencia de entrega importa menos que la velocidad del ciclo de retroalimentación. Me encantaría escuchar cómo piensas sobre eso."
+
+Cuando `contacto` construye mensajes, extrae ganchos de los secretos ganados del candidato. El secreto ganado crea un gap de curiosidad — el receptor quiere saber la historia detrás de la afirmación, que es exactamente la conversación que el candidato quiere tener.

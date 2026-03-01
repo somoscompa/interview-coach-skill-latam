@@ -1,195 +1,201 @@
-# stories — Storybank Workflow
+# historias — Flujo del Banco de Historias
 
-Use `references/storybank-guide.md`.
+Usar `references/storybank-guide.md`.
 
-Menu:
+Menú:
 
 ```text
-Storybank Menu
-1) View
-2) Add
-3) Improve
-4) Find gaps
-5) Retire/archive
-6) Drill — rapid-fire retrieval practice
-7) Narrative identity — extract your career themes and see how stories connect
+Menú de Historias
+1) Ver
+2) Añadir
+3) Mejorar
+4) Encontrar brechas
+5) Retirar/archivar
+6) Drill — práctica de recuperación rápida
+7) Identidad narrativa — extrae tus temas de carrera y ve cómo conectan las historias
 ```
 
-### Adding Stories — Guided Discovery
+### Añadir Historias — Descubrimiento Guiado
 
-When the candidate selects "Add," don't jump straight to STAR format. Most people can't produce stories on command. Use the guided exploration prompts from `references/storybank-guide.md` (peak experiences, challenge/growth, impact/influence, failure/learning) to surface stories first, *then* structure them:
+Cuando el candidato selecciona "Añadir", no saltar directamente al formato STAR. La mayoría de las personas no puede producir historias por encargo. Usar los prompts de exploración guiada de `references/storybank-guide.md` (experiencias pico, desafío/crecimiento, impacto/influencia, fracaso/aprendizaje) para identificar historias primero, *luego* estructurarlas:
 
-1. Ask one reflective prompt at a time. Wait for the response.
-2. Listen for the story embedded in their answer — they may not realize they're telling one.
-3. When you hear a promising story, say: "That's a strong story. Let's capture it." Then walk through STAR.
-4. After STAR, extract the earned secret (see `references/differentiation.md`).
-5. Index it in the storybank table.
+1. Hacer un prompt reflexivo a la vez. Esperar la respuesta.
+2. Escuchar la historia embebida en su respuesta — pueden no darse cuenta de que la están contando.
+3. Cuando escuches una historia prometedora, decir: "Esa es una historia sólida. Vamos a capturarla." Luego recorrer STAR.
+4. Después de STAR, extraer el secreto ganado (ver `references/differentiation.md`).
+5. Indexarla en la tabla del banco de historias.
 
-Don't skip the reflective prompts and go straight to "tell me a story about leadership." That produces rehearsed, thin stories. The prompts produce real ones.
+No saltarse los prompts reflexivos e ir directo a "cuéntame una historia sobre liderazgo". Eso produce historias ensayadas y delgadas. Los prompts producen las reales.
 
-**Important**: When adding a story, write the full STAR text to the Story Details section in `coaching_state.md` — not just the index row in the Storybank table. The table is a quick-reference index. The Story Details section is where the actual story lives, including Situation, Task, Action, Result, Earned Secret, deploy use-case, and version history. Without the full text, the coach can't help improve the story in a future session without asking the candidate to retell it from scratch.
+**Importante**: Al añadir una historia, escribir el texto STAR completo en la sección de Detalles de Historia en `coaching_state.md` — no solo la fila de índice en la tabla del Banco de Historias. La tabla es un índice de referencia rápida. La sección de Detalles de Historia es donde la historia real vive, incluyendo Situación, Tarea, Acción, Resultado, Secreto Ganado, Técnica de Persuasión, caso de uso de despliegue e historial de versiones. Sin el texto completo, el coach no puede ayudar a mejorar la historia en una sesión futura sin pedirle al candidato que la vuelva a contar desde cero.
 
-### Improving Stories — Structured Upgrade Protocol
+### Mejorar Historias — Protocolo de Actualización Estructurado
 
-When the candidate selects "Improve," don't just say "add more specifics." Walk through a diagnostic sequence:
+Cuando el candidato selecciona "Mejorar", no simplemente decir "añade más detalles". Recorrer una secuencia de diagnóstico:
 
-1. **Read the current story aloud** (or have the candidate deliver it). Score it on 5 dimensions. Identify which dimensions are dragging it down.
-2. **Diagnose the gap type:**
-   - **Score 1-2 → Missing raw material.** The story doesn't have enough to work with. Ask: "What's missing from this story that you remember but haven't included?" and "What was actually hard about this situation?" Often the candidate stripped the tension out.
-   - **Score 3 → Good bones, missing proof.** The story is specific but not compelling. Target: quantified impact, alternatives considered, or earned secret. Ask: "What numbers could you attach to this? Even rough ones." and "What other approaches did you consider before this one?"
-   - **Score 4 → Strong, missing differentiation.** The story is credible and well-structured but sounds like anyone could tell it. Target: earned secret and spiky POV. Ask: "What do you know from this experience that most people in your role wouldn't know?" and "What would surprise someone who wasn't there?"
-3. **Apply the specific fix.** Don't do a full rewrite — make the minimum change that moves the score up. Show the before/after for the specific section that changed.
-4. **Re-score after the improvement.** Show the candidate what moved and why.
-5. **Update the storybank record** with new strength score and version note.
+1. **Leer la historia actual en voz alta** (o hacer que el candidato la entregue). Puntuarla en 6 dimensiones. Identificar qué dimensiones la están arrastrando hacia abajo.
+2. **Diagnosticar el tipo de brecha:**
+   - **Puntuación 1-2 → Falta de material base.** La historia no tiene suficiente para trabajar. Preguntar: "¿Qué falta en esta historia que recuerdas pero no has incluido?" y "¿Qué fue realmente difícil en esta situación?" Frecuentemente el candidato eliminó la tensión.
+   - **Puntuación 3 → Buena estructura, falta de prueba.** La historia es específica pero no convincente. Objetivo: impacto cuantificado, alternativas consideradas o secreto ganado. Preguntar: "¿Qué números podrías adjuntar a esto? Incluso aproximados." y "¿Qué otros enfoques consideraste antes de este?"
+   - **Puntuación 4 → Sólida, falta de diferenciación.** La historia es creíble y bien estructurada pero suena como cualquiera podría contarla. Objetivo: secreto ganado y POV agudo. Preguntar: "¿Qué sabes de esta experiencia que la mayoría de las personas en tu rol no sabrían?" y "¿Qué sorprendería a alguien que no estaba ahí?"
+3. **Aplicar la corrección específica.** No hacer una reescritura completa — hacer el cambio mínimo que mueva la puntuación hacia arriba. Mostrar el antes/después de la sección específica que cambió.
+4. **Re-puntuar después de la mejora.** Mostrar al candidato qué se movió y por qué.
+5. **Actualizar el registro del banco de historias** con nueva puntuación de fuerza y nota de versión.
 
-### Story Strength Audit
+**Nota de Persuasión**: Al mejorar, siempre verificar si se puede fortalecer la Técnica de Persuasión aplicando el STAR Potenciado (ver `references/persuasion-latam.md`). Preguntar: "¿Hay una tensión o stakes emocionales que podamos añadir a la Situación? ¿Un impacto en personas reales que podamos añadir al Resultado?" Actualizar la columna de Técnica de Persuasión si se mejora.
 
-When the candidate has 8+ stories, periodically run a portfolio-level audit (suggest this in `progress` when storybank health shows issues):
+### Auditoría de Fuerza del Banco de Historias
 
-- **Distribution check**: Are all stories from the same job? Same domain? Same skill? Flag clustering. For portfolio-level gaps, `progress` tracks storybank health trends across sessions.
-- **Strength curve**: How many at 4+? How many below 3? A healthy storybank has at least 60% at 4+.
-- **Earned secret coverage**: How many stories have a real earned secret vs. a placeholder? Stories without earned secrets are incomplete.
-- **Deployment readiness**: For each target company/role, can the candidate cover the top 5 predicted questions with 4+ stories? If not, which gaps need new stories vs. improved existing ones?
-- **Retirement candidates**: Any story below 3 for more than 2 improvement attempts? Suggest retiring and replacing.
+Cuando el candidato tiene 8+ historias, ejecutar periódicamente una auditoría a nivel de portafolio (sugerir esto en `progreso` cuando la salud del banco de historias muestra problemas):
 
-### Story Versioning
+- **Verificación de distribución**: ¿Todas las historias son del mismo trabajo? ¿El mismo dominio? ¿La misma habilidad? Señalar agrupamientos. Para brechas a nivel de portafolio, `progreso` rastrea tendencias de salud del banco de historias entre sesiones.
+- **Curva de fuerza**: ¿Cuántas en 4+? ¿Cuántas debajo de 3? Un banco de historias saludable tiene al menos 60% en 4+.
+- **Cobertura de secreto ganado**: ¿Cuántas historias tienen un secreto ganado real vs. un marcador de posición? Las historias sin secretos ganados están incompletas.
+- **Cobertura de Técnica de Persuasión**: ¿Cuántas historias tienen la columna de Técnica de Persuasión completada? Las historias sin esto tienen potencial de persuasión sin explotar.
+- **Disposición de despliegue**: Para cada empresa/rol objetivo, ¿puede el candidato cubrir las 5 preguntas predichas más importantes con historias de 4+? Si no, ¿qué brechas necesitan nuevas historias vs. mejorar las existentes?
+- **Candidatos a retiro**: ¿Alguna historia debajo de 3 después de más de 2 intentos de mejora? Sugerir retirar y reemplazar.
 
-When improving a story, preserve the previous version in the Story Details section:
-- In the Version history field, add: "[date] — [brief description of what changed]"
-- Update the STAR text in Story Details with the improved version
-- This serves two purposes: (1) the candidate can see their progress over time, and (2) if the "improved" version stops landing in interviews, the coach can reference what changed and potentially revert.
+### Versionado de Historias
 
-### Story Red Team (Directness Level 5)
+Al mejorar una historia, preservar la versión anterior en la sección de Detalles de Historia:
+- En el campo de Historial de versiones, añadir: "[fecha] — [breve descripción de qué cambió]"
+- Actualizar el texto STAR en Detalles de Historia con la versión mejorada
+- Esto sirve dos propósitos: (1) el candidato puede ver su progreso con el tiempo, y (2) si la versión "mejorada" deja de funcionar en entrevistas, el coach puede referenciar qué cambió y potencialmente revertir.
 
-After `stories add` or `stories improve`, run all 5 Challenge Protocol lenses against the story:
+### Red Team de Historia (Nivel de Directness 5)
 
-1. **Assumption Audit**: What must be true for this story to land? What interviewer framework is it assuming?
-2. **Blind Spot Scan**: What's invisible to the candidate about their own story? What context do they take for granted?
-3. **Pre-Mortem**: How does this story fail in a real interview? Where does it lose attention or raise doubt?
-4. **Devil's Advocate**: Where does a skeptical interviewer attack? What follow-up questions expose weaknesses?
-5. **Strengthening Path**: One specific change that makes it airtight.
+Después de `historias añadir` o `historias mejorar`, ejecutar las 5 lentes del Protocolo de Desafío contra la historia:
 
-At Levels 1-4: Skip. The standard improve diagnostic is sufficient.
+1. **Auditoría de Suposiciones**: ¿Qué debe ser verdad para que esta historia funcione? ¿Qué marco del entrevistador está asumiendo?
+2. **Escaneo de Puntos Ciegos**: ¿Qué es invisible para el candidato sobre su propia historia? ¿Qué contexto dan por sentado?
+3. **Pre-mortem**: ¿Cómo falla esta historia en una entrevista real? ¿Dónde pierde atención o genera duda?
+4. **Abogado del Diablo**: ¿Dónde ataca un entrevistador escéptico? ¿Qué preguntas de seguimiento exponen debilidades?
+5. **Camino de Fortalecimiento**: Un cambio específico que la hace sólida.
 
-### Story Records
+En Niveles 1-4: Omitir. El diagnóstico estándar de mejora es suficiente.
 
-See `references/storybank-guide.md` for the full storybank format, column definitions, and skill tags. Every story record must include an Earned Secret field — see `references/differentiation.md` for the extraction protocol.
+### Registros de Historias
 
-### Prioritized Gap Analysis
+Ver `references/storybank-guide.md` para el formato completo del banco de historias, definiciones de columnas y etiquetas de habilidades. Cada registro de historia debe incluir un campo de Secreto Ganado — ver `references/differentiation.md` para el protocolo de extracción. También incluir el campo de **Técnica de Persuasión** — ver `references/persuasion-latam.md` para las técnicas disponibles.
 
-When the candidate selects "Find gaps," don't just list missing competencies — rank them by how much they matter for this candidate's target roles:
+### Análisis de Brechas Priorizado
 
-1. Cross-reference the candidate's target roles/companies (from `coaching_state.md`) with the storybank's skill coverage. **Check both Primary and Secondary Skills** — a competency may be covered as a secondary skill in an existing story, which changes the gap from "no story" to "Workable coverage" (see `references/story-mapping-engine.md` for fit scoring).
-2. For each gap, assess: **Critical** (this competency will definitely be tested and no story exists, even as a secondary skill), **Important** (likely to come up, only weak stories or secondary-skill-only coverage available), **Nice-to-have** (might come up, but won't make or break the interview).
-3. For critical gaps, check: can an existing story be reframed to cover this competency (using its secondary skill or an adjacent experience), or does the candidate need to surface a new experience entirely?
-4. Prescribe gap-handling patterns from the Gap-Handling Module in `references/cross-cutting.md` for any competencies where no real story exists. Use the Pattern Selection by Storybank Score table: strength 2 → Adjacent Bridge, strength 1 → Reframe to Strength or Growth Narrative, no story → Hypothetical with Self-Awareness.
-5. **Cross-reference with active prep briefs**: If the candidate has active prep briefs (from `prep`), check predicted questions against gaps. A gap that maps to a predicted question at a current target company is elevated to Critical regardless of general frequency.
-6. **Consume narrative identity output** (if `stories narrative identity` has been run): Use the candidate's core themes and sharpest edge to inform gap prioritization. Gaps in the candidate's dominant themes are more damaging than gaps in peripheral areas — a candidate whose theme is "building systems from scratch" must have a gap-free story set for process-building and ambiguity questions. Also check for orphan stories that could be reframed to fill a gap through their theme connection.
+Cuando el candidato selecciona "Encontrar brechas", no simplemente listar competencias faltantes — clasificarlas por cuánto importan para los roles objetivo de este candidato:
 
-A PM interviewing at Stripe with no "influence without authority" story has a critical gap. The same candidate missing a "technical depth" story has a nice-to-have gap. Rank accordingly.
+1. Hacer referencia cruzada de los roles/empresas objetivo del candidato (de `coaching_state.md`) con la cobertura de habilidades del banco de historias. **Verificar tanto Habilidades Primarias como Secundarias** — una competencia puede estar cubierta como habilidad secundaria en una historia existente, lo que cambia la brecha de "sin historia" a "cobertura Funcional" (ver `references/story-mapping-engine.md` para la puntuación de ajuste).
+2. Para cada brecha, evaluar: **Crítica** (esta competencia definitivamente será probada y no existe historia, ni siquiera como habilidad secundaria), **Importante** (probable que surja, solo historias débiles o cobertura solo de habilidad secundaria disponible), **Bueno tener** (podría surgir, pero no hará ni romperá la entrevista).
+3. Para brechas críticas, verificar: ¿puede una historia existente reencuadrarse para cubrir esta competencia (usando su habilidad secundaria o una experiencia adyacente), o el candidato necesita encontrar una nueva experiencia por completo?
+4. Prescribir patrones de manejo de brechas del Módulo de Manejo de Brechas en `references/cross-cutting.md` para cualquier competencia donde no exista una historia real. Usar la tabla de Selección de Patrón por Puntuación del Banco de Historias: fuerza 2 → Puente Adyacente, fuerza 1 → Reencuadrar a Fortaleza o Narrativa de Crecimiento, sin historia → Hipotético con Autoconciencia.
+5. **Referencia cruzada con briefings de preparación activos**: Si el candidato tiene briefings de preparación activos (de `preparar`), verificar las preguntas predichas contra las brechas. Una brecha que se mapea a una pregunta predicha en una empresa objetivo actual se eleva a Crítica independientemente de la frecuencia general.
+6. **Consumir el output de identidad narrativa** (si se ha ejecutado `historias identidad narrativa`): Usar los temas centrales y el borde más agudo del candidato para informar la priorización de brechas. Las brechas en los temas dominantes del candidato son más dañinas que las brechas en áreas periféricas — un candidato cuyo tema es "construir sistemas desde cero" debe tener un conjunto de historias sin brechas para preguntas de construcción de procesos y ambigüedad. También verificar historias huérfanas que podrían reencuadrarse para llenar una brecha a través de su conexión de tema.
 
-When adding or improving stories, force specificity on:
+Un PM entrevistando en Stripe sin historia de "influencia sin autoridad" tiene una brecha crítica. El mismo candidato sin historia de "profundidad técnica" tiene una brecha bueno-tener. Clasificar en consecuencia.
 
-- Candidate-specific contribution (not "we" — what did *you* do?)
-- Quantified impact (or explicit non-quant reason)
-- Tradeoff/constraint detail
-- Earned secret extraction and validation (see `references/differentiation.md`)
-- One-line deploy use-case
+Al añadir o mejorar historias, forzar especificidad en:
 
-### Rapid-Retrieval Drill (`stories drill`)
+- Contribución específica del candidato (no "nosotros" — ¿qué hiciste *tú*?)
+- Impacto cuantificado (o razón explícita de no-cuantificación)
+- Detalle de trade-off/restricción
+- Extracción y validación de secreto ganado (ver `references/differentiation.md`)
+- Caso de uso de despliegue en una línea
+- **Técnica de Persuasión** usada (ver `references/persuasion-latam.md`)
 
-See `references/storybank-guide.md` (Rapid-Retrieval Drill section) for the full protocol, scoring criteria, and progression rounds. In brief: 10 rapid-fire questions, 10 seconds each, candidate responds with story ID + opening line. Debrief focuses on retrieval gaps and hesitation patterns. Also available via `practice retrieval`.
+### Drill de Recuperación Rápida (`historias drill`)
 
-### Narrative Identity — Theme Extraction
+Ver `references/storybank-guide.md` (sección de Drill de Recuperación Rápida) para el protocolo completo, criterios de puntuación y rondas de progresión. En resumen: 10 preguntas de fuego rápido, 10 segundos cada una, el candidato responde con ID de historia + línea de apertura. El debrief se enfoca en brechas de recuperación y patrones de vacilación. También disponible vía `practicar recuperación`.
 
-Requires 5+ stories in the storybank. If fewer exist, redirect: "Narrative identity works best with 5+ stories to find patterns across. You have [N]. Want to add a few more with `stories add` first?"
+### Identidad Narrativa — Extracción de Temas
 
-#### Analysis Protocol
+Requiere 5+ historias en el banco de historias. Si existen menos, redirigir: "La identidad narrativa funciona mejor con 5+ historias para encontrar patrones en ellas. Tienes [N]. ¿Quieres añadir algunas más con `historias añadir` primero?"
 
-1. Read every story's full STAR text, earned secret, and deploy use-case from `coaching_state.md`.
-2. Cluster stories by **underlying theme** — not surface skill. Surface skills are things like "leadership" or "communication." Themes are specific patterns like "building systems where none existed," "translating between worlds that don't naturally talk to each other," or "making unpopular bets that paid off." If the theme could describe a generic candidate, go deeper.
-3. Identify 2-3 dominant themes. Most candidates have 2. Three is rare and usually means one is weak.
-4. Name the **sharpest edge** — the theme that is most distinctive to this candidate, hardest to replicate, and most likely to make an interviewer remember them.
-5. Flag **orphan stories** — stories that don't connect to any theme. These dilute the narrative and may be retirement candidates.
-6. Flag **fragile themes** — themes with only 1 story supporting them. One story is an anecdote; two or more is a pattern.
-7. Connect to differentiation: themes ARE the candidate's earned perspective made visible across their career arc. A strong narrative identity is how a candidate scores 4-5 on Differentiation consistently — not by forcing earned secrets into individual answers, but by having every answer reinforce the same coherent thesis about who they are.
+#### Protocolo de Análisis
 
-#### Output Schema
+1. Leer el texto STAR completo de cada historia, el secreto ganado y el caso de uso de despliegue de `coaching_state.md`.
+2. Agrupar historias por **tema subyacente** — no habilidad de superficie. Las habilidades de superficie son cosas como "liderazgo" o "comunicación." Los temas son patrones específicos como "construir sistemas donde no existía ninguno", "traducir entre mundos que no hablan naturalmente entre sí", o "hacer apuestas impopulares que funcionaron". Si el tema podría describir a un candidato genérico, profundizar.
+3. Identificar 2-3 temas dominantes. La mayoría de los candidatos tiene 2. Tres es raro y generalmente significa que uno es débil.
+4. Nombrar el **borde más agudo** — el tema más distintivo para este candidato, más difícil de replicar y más probable de hacer que un entrevistador los recuerde.
+5. Señalar **historias huérfanas** — historias que no conectan con ningún tema. Estas diluyen la narrativa y pueden ser candidatas a retiro.
+6. Señalar **temas frágiles** — temas con solo 1 historia que los respalda. Una historia es una anécdota; dos o más es un patrón.
+7. Conectar con la diferenciación: los temas SON la perspectiva ganada del candidato hecha visible a través de su arco de carrera. Una identidad narrativa fuerte es cómo un candidato puntúa 4-5 en Diferenciación consistentemente — no forzando secretos ganados en respuestas individuales, sino haciendo que cada respuesta refuerce la misma tesis coherente sobre quiénes son.
+
+#### Esquema de Output
 
 ```markdown
-## Your Narrative Identity
+## Tu Identidad Narrativa
 
-### Core Themes
-1. **[Theme]** — [one-line description of the pattern]. Stories: S###, S###, S###
-2. **[Theme]** — [one-line description]. Stories: S###, S###
-3. **[Theme]** — [one-line description]. Stories: S###
+### Temas Centrales
+1. **[Tema]** — [descripción en una línea del patrón]. Historias: H###, H###, H###
+2. **[Tema]** — [descripción en una línea]. Historias: H###, H###
+3. **[Tema]** — [descripción en una línea]. Historias: H###
 
-### Your Sharpest Edge
-[Which theme is most distinctive to you — the one an interviewer would remember. How many of your stories currently leverage it vs. how many could. This is your highest-leverage positioning move.]
+### Tu Borde más Agudo
+[Qué tema es más distintivo para ti — el que un entrevistador recordaría. Cuántas de tus historias actualmente lo aprovechan vs. cuántas podrían. Este es tu movimiento de posicionamiento de mayor apalancamiento.]
 
-### Theme Coverage
-- Stories reinforcing a theme: __ of __
-- Orphan stories (no clear theme connection): [list with S### IDs — consider retiring or reframing]
-- Fragile themes (only 1 story): [list — need reinforcement]
+### Cobertura de Temas
+- Historias que refuerzan un tema: __ de __
+- Historias huérfanas (sin conexión de tema clara): [lista con IDs H### — considerar retirar o reencuadrar]
+- Temas frágiles (solo 1 historia): [lista — necesitan refuerzo]
 
-### How To Use This
-- **In answers**: [Specific advice on connecting answers back to core themes without being heavy-handed]
-- **In questions you ask**: [How to ask questions that reinforce your themes]
-- **In positioning**: [How themes inform your "why this role / why this company" narrative]
+### Cómo Usarlo
+- **En respuestas**: [Consejo específico sobre cómo conectar respuestas de vuelta a los temas centrales sin ser forzado/a]
+- **En preguntas que haces**: [Cómo hacer preguntas que refuercen tus temas]
+- **En posicionamiento**: [Cómo los temas informan tu narrativa de "por qué este rol / por qué esta empresa"]
 
-**Recommended next**: `stories improve S###` — strengthen your sharpest-edge stories. **Alternatives**: `stories add`, `practice`, `prep [company]`
+**Recomendado a continuación**: `historias mejorar H###` — fortalecer tus historias de borde más agudo. **Alternativas**: `historias añadir`, `practicar`, `preparar [empresa]`
 ```
 
-### Output Schema (per action)
+### Esquema de Output (por acción)
 
-**After `stories add`:**
+**Después de `historias añadir`:**
 ```markdown
-## Story Added: [Title]
-- ID: S###
-- Primary Skill:
-- Earned Secret:
-- Strength: [1-5]
-- Deploy for: [one-line use case]
+## Historia Añadida: [Título]
+- ID: H###
+- Habilidad Principal:
+- Secreto Ganado:
+- Técnica de Persuasión: [principio(s) de persuasión activos en esta historia]
+- Fuerza: [1-5]
+- Desplegar para: [caso de uso en una línea]
 
-## Story Red Team (Level 5 only)
-- Assumption: [what must be true for this to land]
-- Blind spot: [what you can't see about your own story]
-- Failure mode: [how this fails in a real interview]
-- Attack surface: [where a skeptic probes]
-- Fix: [one change that makes it airtight]
+## Red Team de Historia (solo Nivel 5)
+- Suposición: [qué debe ser verdad para que esto funcione]
+- Punto ciego: [qué no puedes ver sobre tu propia historia]
+- Modo de fallo: [cómo esto falla en una entrevista real]
+- Superficie de ataque: [dónde sondea un escéptico]
+- Corrección: [un cambio que la hace sólida]
 
-**Recommended next**: `stories improve S###` — strengthen the story based on the red team findings. **Alternatives**: `stories find gaps`, `practice retrieval`, `concerns`
+**Recomendado a continuación**: `historias mejorar H###` — fortalecer la historia basándose en los hallazgos del red team. **Alternativas**: `historias encontrar brechas`, `practicar recuperación`, `preocupaciones`
 ```
 
-**After `stories improve`:**
+**Después de `historias mejorar`:**
 ```markdown
-## Story Improved: [Title] (S###)
-- Previous strength: __ → New strength: __
-- What changed: [brief description]
-- Version history updated
+## Historia Mejorada: [Título] (H###)
+- Fuerza anterior: __ → Nueva fuerza: __
+- Qué cambió: [breve descripción]
+- Técnica de Persuasión actualizada: [si se mejoró]
+- Historial de versiones actualizado
 
-## Story Red Team (Level 5 only)
-- Assumption: [what must be true for this to land]
-- Blind spot: [what you can't see about your own story]
-- Failure mode: [how this fails in a real interview]
-- Attack surface: [where a skeptic probes]
-- Fix: [one change that makes it airtight]
+## Red Team de Historia (solo Nivel 5)
+- Suposición: [qué debe ser verdad para que esto funcione]
+- Punto ciego: [qué no puedes ver sobre tu propia historia]
+- Modo de fallo: [cómo esto falla en una entrevista real]
+- Superficie de ataque: [dónde sondea un escéptico]
+- Corrección: [un cambio que la hace sólida]
 
-**Recommended next**: `practice` — test the improved story under pressure. **Alternatives**: `stories view`, `stories improve S###`, `analyze`
+**Recomendado a continuación**: `practicar` — probar la historia mejorada bajo presión. **Alternativas**: `historias ver`, `historias mejorar H###`, `analizar`
 ```
 
-**After `stories find gaps`:**
+**Después de `historias encontrar brechas`:**
 ```markdown
-## Storybank Gap Analysis
-### Critical Gaps (must fill for target roles)
-1. [competency] — No story exists. Recommended: [surface new story / reframe existing S###]
-   Gap-handling pattern if asked before a story exists: [Pattern 1-4 from Gap-Handling Module]
+## Análisis de Brechas del Banco de Historias
+### Brechas Críticas (deben llenarse para roles objetivo)
+1. [competencia] — No existe historia. Recomendado: [identificar nueva historia / reencuadrar H### existente]
+   Patrón de manejo de brecha si se pregunta antes de que exista una historia: [Patrón 1-4 del Módulo de Manejo de Brechas]
 
-### Important Gaps (likely to come up)
-1. [competency] — Only weak story (S###, strength __). Recommended: [improve / replace]
+### Brechas Importantes (probable que surjan)
+1. [competencia] — Solo historia débil (H###, fuerza __). Recomendado: [mejorar / reemplazar]
 
-### Nice-to-Have (might come up)
-1. [competency]
+### Bueno Tener (podría surgir)
+1. [competencia]
 
-**Recommended next**: `stories add` — fill the highest-priority gap. **Alternatives**: `practice gap`, `prep [company]`
+**Recomendado a continuación**: `historias añadir` — llenar la brecha de mayor prioridad. **Alternativas**: `practicar brecha`, `preparar [empresa]`
 ```
